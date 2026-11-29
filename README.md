@@ -1,0 +1,109 @@
+# 🧱 迷你积木编程 (Mini Block Lua)
+
+一个**积木式（Block-based）Lua 代码生成器桌面软件**，用于为 **迷你世界 UGC3.0** 编写脚本。
+拖拽积木即可自动生成可运行的 Lua 脚本，无需手写代码。
+
+基于开源 [Google Blockly](https://github.com/google/blockly) 积木编辑器 + Electron 桌面壳，
+并内置迷你世界 UGC3.0 官方 API（来自 [迷你世界UGC3.0脚本Wiki](https://dev-wiki.mini1.cn/ugc-wiki/)）。
+
+## ✨ 功能
+
+- 🧩 **积木式编程**：拖拽积木拼接，实时生成 Lua 代码
+- 📦 **迷你世界 API 全覆盖**：22 个服务模块（Block / Player / Actor / GameObject / World / Timer / Item / CustomUI / Data / Array / Map …），包含 600+ 个接口积木
+- 🗂️ **二级分类工具箱**：`事件`（游戏 / 玩家 / 方块 / 界面 / 特效 / 对象 / 角色 / 投掷物 / 掉落物…）与 `函数库`（按 22 个模块分组的子分类）
+- 🇨🇳 **全中文界面**：所有积木、模块、函数、事件、参数、枚举均翻译为中文标签（鼠标悬停可查看完整中文说明）
+- ⚡ **触发器事件**：172 个 TriggerEvent 事件积木（玩家点击方块、进入游戏、按键、方块事件、UI 事件…），自动生成 `self:AddTriggerEvent(...)`
+- 🔢 **101 个枚举**：FaceDir、WorldType、KeyCode、RoleAttr、BiomeType… 以下拉框选择（显示中文说明）
+- 🔍 **迷你世界 ID 库**：27,466 个官方 ID（道具/方块、生物、状态、皮肤、附魔、动作、特效、坐骑技能、模型、法术…），按 13 个分类，可搜索名称或 ID，一键复制 ID 或 名称(ID)（数据来自 [sjy1218.com ID 查询](https://www.sjy1218.com/idqianru)）
+- 🔁 **控制流**：if / 循环 / 数学 / 文本 / 变量
+- 📤 **导出**：一键导出 `Script.lua`，直接放入迷你世界脚本组件即可运行
+- 💾 **工程保存**：保存/加载 `.json` 积木工程
+- ✅ **标准结构**：自动生成 `local Script = {}` / `function Script:OnStart()` / `return Script`
+
+## 🚀 运行
+
+```bash
+cd app
+npm install
+npm start
+```
+
+> 需要 Node.js 18+（本机无需管理员权限，可解压使用便携版 Node）。
+
+## 📦 打包为可执行程序
+
+```bash
+cd app
+npm run dist
+```
+
+生成 `app/dist/win-unpacked/迷你积木编程.exe`（免安装的**便携版**文件夹，双击即可运行），
+并已附上 `迷你积木编程-win64-便携版.zip` 压缩包方便分发。
+
+> ⚠️ 说明：本机无管理员权限，无法使用 NSIS 单文件安装包（`portable` 目标）与代码签名；
+> 因此打包采用 `dir` 目标（`win.target = "dir"`，`signAndEditExecutable=false`），
+> 输出为可直接运行的文件夹，功能完全一致。
+
+## 🖱️ 使用方法
+
+1. 左侧工具箱选择积木，拖入中央画布拼接。
+2. 顶部「导出 Lua」把生成的代码保存为 `Script.lua`。
+3. 在迷你世界 3.0 地图中，创建脚本组件，把 `Script.lua` 内容粘贴进去。
+
+## 📁 项目结构
+
+```
+mini-block-lua/
+├─ docs/                 # 从迷你世界Wiki下载的API文档 + api_data.json（解析后的API数据）
+├─ tools/
+│  ├─ parse_api.py       # 解析Wiki HTML -> api_data.json
+│  ├─ api_zh.py          # API 中英文翻译词库（模块/函数/参数/事件）
+│  ├─ gen_blocks.py      # api_data.json -> app/custom.js（积木定义 + 二级工具箱）
+│  ├─ combine_id_library.py  # 13 个 ID JSON -> docs/id_library.json
+│  └─ gen_id_library_js.py   # docs/id_library.json -> app/id_library.js
+└─ app/                  # Electron 桌面应用
+   ├─ main.js            # 主进程（窗口/菜单/文件对话框）
+   ├─ preload.js         # 安全桥接
+   ├─ index.html         # 界面
+   ├─ renderer.js        # Blockly 初始化 + 代码生成 + ID 库面板
+   ├─ generator.js       # Lua 生成器（迷你世界结构 + API 调用）
+   ├─ custom.js          # 自动生成的积木定义/工具箱（勿手改）
+   ├─ id_library.js      # 自动生成的 ID 库数据（勿手改）
+   └─ style.css
+```
+
+## 🔄 重新生成积木（升级API）
+
+```bash
+python tools/parse_api.py     # 重新解析 docs/*.html
+python tools/gen_blocks.py    # 重新生成 app/custom.js
+```
+
+## 📜 生成示例
+
+拖入「当组件启动时」和「当玩家点击任意方块」，在事件下拼上：
+
+- `Block.ReplaceBlock`：`blockid=452`，`x/y/z` = 事件参数 `x/y/z`
+
+即可生成：
+
+```lua
+local Script = {}
+
+function Script:OnStart()
+    self:AddTriggerEvent(TriggerEvent.PlayerClickBlock, self.PlayerClickBlock)
+end
+
+function Script:PlayerClickBlock(event)
+    Block:ReplaceBlock(452, event.x, event.y, event.z)
+end
+
+return Script
+```
+
+## 🙏 致谢
+
+- [Google Blockly](https://github.com/google/blockly) — 开源积木编辑器
+- [迷你世界UGC3.0脚本Wiki](https://dev-wiki.mini1.cn/ugc-wiki/) — API 数据来源
+- [迷你世界触发器文档](https://dev-wiki.mini1.cn/wiki/683568439e5be60034fc169b) — 积木分类参考
+- [sjy1218.com 迷你世界ID查询](https://www.sjy1218.com/idqianru) — ID 库数据来源

@@ -1,0 +1,40 @@
+{
+  "name": "mini-block-lua",
+  "version": "1.0.0",
+  "description": "迷你世界积木编程 - 积木式Lua代码生成器 (Block-based Lua coding for Mini World)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "blockly": "^11.0.0"
+  },
+  "build": {
+    "appId": "com.mini.blocklua",
+    "productName": "迷你积木编程",
+    "files": [
+      "**/*",
+      "!docs/**",
+      "!tools/**",
+      "!node_modules/**/*.map",
+      "!test-output.json",
+      "!renderer.log",
+      "!ui-preview.png",
+      "!capture.log",
+      "!build.log",
+      "!启动迷你积木.bat",
+      "!package-lock.json"
+    ],
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# --- 依赖与构建产物 ---
+app/node_modules/
+app/dist/
+portable-node/
+*.zip
+
+# --- 临时/调试文件 ---
+app/*.log
+app/test-output.json
+app/ui-preview.png
+app/capture.log
+app/build.log
+app/package-lock.json
+
+# --- 工具下载与凭据（绝不提交） ---
+tools/github-tools/*.zip
+tools/github-tools/github-device.json
+tools/github-tools/*.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- 系统 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE ---
+.vscode/
+.idea/

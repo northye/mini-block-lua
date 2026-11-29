@@ -1,0 +1,541 @@
+/* 迷你积木编程 - 渲染逻辑 */
+(function () {
+  'use strict';
+
+  const data = window.MiniBlockData;
+  const BLOCKS = data.BLOCKS;
+  const TOOLBOX = data.TOOLBOX;
+  const eventParams = data.eventParams;
+  const enumData = data.enumData;
+  const eventsByType = data.eventsByType;
+
+  // ---------- 注册自定义积木定义 ----------
+  function registerBlocks() {
+    // 从数据生成的自定义积木
+    for (const type of Object.keys(BLOCKS)) {
+      if (Blockly.Blocks[type]) continue;
+      const d = BLOCKS[type].def;
+      Blockly.Blocks[type] = {
+        init: function () {
+          this.setColour(d.colour != null ? d.colour : 210);
+          const label = d.zh || (d.label || type).replace('TriggerEvent.', '');
+          if (d.kind === 'event') {
+            this.setPreviousStatement(false);
+            this.setNextStatement(true);
+            // hat shape
+            this.appendDummyInput().appendField(new Blockly.FieldLabel('⚡ ' + label));
+            this.appendStatementInput('DO').setCheck(null);
+            this.setTooltip(d.desc || '');
+            this.setDeletable(true);
+          } else if (d.kind === 'hat') {
+            this.setPreviousStatement(false);
+            this.setNextStatement(true);
+            this.appendDummyInput().appendField(new Blockly.FieldLabel('⬛ ' + (d.zh || d.label || '函数')));
+            if (type === 'mini_def') {
+              this.appendDummyInput().appendField('名称')
+                .appendField(new Blockly.FieldTextInput('MyFunc', function (v) {
+                  return /^[A-Za-z_][A-Za-z0-9_]*$/.test(v) ? null : '只能使用字母数字和下划线';
+                }), 'NAME');
+              this.appendStatementInput('DO').setCheck(null);
+            }
+            this.setTooltip(d.desc || '');
+          } else if (d.kind === 'cmd') {
+            this.setPreviousStatement(true);
+            this.setNextStatement(true);
+            this.appendDummyInput().appendField(new Blockly.FieldLabel('▶ ' + label));
+            for (const p of (d.params || [])) {
+              const inp = this.appendValueInput('A_' + p.name);
+              inp.setCheck(null);
+              inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+            }
+            this.setTooltip(d.desc || '');
+          } else if (d.kind === 'expr' || d.kind === 'value') {
+            this.setOutput(true, null);
+            this.appendDummyInput().appendField(new Blockly.FieldLabel('◯ ' + label));
+            for (const p of (d.params || [])) {
+              const inp = this.appendValueInput('A_' + p.name);
+              inp.setCheck(null);
+              inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+            }
+            this.setTooltip(d.desc || '');
+          }
+        }
+      };
+    }
+
+    // ---------- 特殊积木 ----------
+    // 事件参数取值
+    Blockly.Blocks['mini_event_param'] = {
+      init: function () {
+        this.setOutput(true, null);
+        this.appendDummyInput()
+          .appendField('事件参数')
+          .appendField(new Blockly.FieldDropdown(eventParams), 'PARAM');
+        this.setColour(290);
+        this.setTooltip('读取当前事件参数，例如 event.x');
+      }
+    };
+    // 枚举取值（扁平选项，值为完整枚举名；显示中文描述）
+    Blockly.Blocks['mini_enum'] = {
+      init: function () {
+        this.setOutput(true, null);
+        const options = [];
+        for (const ename of Object.keys(enumData)) {
+          for (const v of enumData[ename]) {
+            options.push([ename + ' · ' + (v.desc || v.value), v.value]);
+          }
+        }
+        this.appendDummyInput()
+          .appendField('枚举')
+          .appendField(new Blockly.FieldDropdown(options), 'ENUM');
+        this.setColour(30);
+        this.setTooltip('选择枚举常量，例如 FaceDir.PosX');
+      }
+    };
+    // 位置 {x,y,z}
+    Blockly.Blocks['mini_pos'] = {
+      init: function () {
+        this.setOutput(true, null);
+        this.appendValueInput('A_x').setCheck('Number').appendField('x:');
+        this.appendValueInput('A_y').setCheck('Number').appendField('y:');
+        this.appendValueInput('A_z').setCheck('Number').appendField('z:');
+        this.setColour(30);
+        this.setTooltip('位置坐标表 {x=, y=, z=}');
+      }
+    };
+    // self
+    Blockly.Blocks['mini_self'] = {
+      init: function () {
+        this.setOutput(true, null);
+        this.appendDummyInput().appendField('self (组件)');
+        this.setColour(160);
+        this.setTooltip('当前组件对象');
+      }
+    };
+    // 打印
+    Blockly.Blocks['mini_print'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        this.appendValueInput('VALUE').setCheck(null).appendField('输出:');
+        this.setColour(210);
+        this.setTooltip('在控制台打印');
+      }
+    };
+    // 等待
+    Blockly.Blocks['mini_wait'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        this.appendValueInput('TIME').setCheck('Number').appendField('等待(秒):');
+        this.setColour(210);
+        this.setTooltip('等待指定时间（使用计时器）');
+      }
+    };
+    // 注释
+    Blockly.Blocks['mini_comment'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        this.appendDummyInput().appendField('//').appendField(new Blockly.FieldTextInput('注释'), 'TEXT');
+        this.setColour(290);
+        this.setTooltip('添加注释');
+      }
+    };
+    // 调用自定义函数
+    Blockly.Blocks['mini_call'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        this.appendDummyInput().appendField('调用函数')
+          .appendField(new Blockly.FieldTextInput('MyFunc', function (v) {
+            return /^[A-Za-z_][A-Za-z0-9_]*$/.test(v) ? null : '只能使用字母数字和下划线';
+          }), 'NAME');
+        this.setColour(260);
+        this.setTooltip('调用一个已定义的函数 self:MyFunc()');
+      }
+    };
+  }
+
+  // ---------- 注册 Lua 生成器 ----------
+  function registerGenerators() {
+    window.MiniLua.register(Blockly);
+    // 自定义函数调用
+    Blockly.Lua.forBlock['mini_call'] = function (block) {
+      const name = block.getFieldValue('NAME') || 'MyFunc';
+      return 'self:' + name + '()\n';
+    };
+    // 注释
+    Blockly.Lua.forBlock['mini_comment'] = function (block) {
+      const txt = block.getFieldValue('TEXT') || '';
+      return '-- ' + txt + '\n';
+    };
+  }
+
+  // ---------- 工具箱 ----------
+  function buildToolbox() {
+    // 在函数库模块前插入 常用 分类
+    const common = {
+      kind: 'category', name: '常用', colour: '230', contents: [
+        { kind: 'block', type: 'mini_print' },
+        { kind: 'block', type: 'mini_wait' },
+        { kind: 'block', type: 'mini_comment' },
+        { kind: 'block', type: 'math_number' },
+        { kind: 'block', type: 'text' }
+      ]
+    };
+    const toolbox = [common].concat(TOOLBOX);
+    return {
+      kind: 'categoryToolbox',
+      contents: toolbox
+    };
+  }
+
+  // ---------- 生成代码 ----------
+  function generateCode() {
+    try {
+      const code = window.MiniLua.generate(Blockly, workspace);
+      codeArea.value = code;
+      status.textContent = '✓ 已生成';
+      status.className = 'status ok';
+    } catch (e) {
+      codeArea.value = '-- 生成出错: ' + e.message + '\n-- ' + (e.stack || '').split('\n').slice(0, 4).join('\n-- ');
+      status.textContent = '✗ 生成出错';
+      status.className = 'status err';
+    }
+  }
+
+  // ---------- 初始化 ----------
+  let workspace;
+  const codeArea = document.getElementById('codeArea');
+  const status = document.getElementById('status');
+
+  registerBlocks();
+  registerGenerators();
+
+  const toolbox = buildToolbox();
+
+  workspace = Blockly.inject('blocklyDiv', {
+    toolbox: toolbox,
+    renderer: 'zelos',
+    grid: { spacing: 24, length: 3, colour: '#ccc', snap: true },
+    zoom: { controls: true, wheel: true, startScale: 0.8, maxScale: 2, minScale: 0.4 },
+    move: { scrollbars: true, drag: true, wheel: false },
+    trashcan: true,
+    sounds: false
+  });
+
+  // 默认放置一个启动积木
+  workspace.addChangeListener(function (e) {
+    if (e.isUiEvent) return;
+    generateCode();
+  });
+
+  // 事件
+  const btnNew = document.getElementById('btn-new');
+  const btnOpen = document.getElementById('btn-open');
+  const btnSave = document.getElementById('btn-save');
+  const btnExport = document.getElementById('btn-export');
+  const btnCopy = document.getElementById('btn-copy');
+
+  btnNew.onclick = function () {
+    if (confirm('确定清空当前所有积木？')) {
+      workspace.clear();
+      generateCode();
+    }
+  };
+  btnOpen.onclick = function () {
+    if (window.miniApp) window.miniApp.openProject();
+  };
+  btnSave.onclick = function () {
+    if (window.miniApp) {
+      const state = Blockly.serialization.workspaces.save(workspace);
+      window.miniApp.saveProject(JSON.stringify(state, null, 2));
+    }
+  };
+  btnExport.onclick = function () {
+    if (window.miniApp) window.miniApp.saveLua(codeArea.value);
+  };
+  btnCopy.onclick = function () {
+    navigator.clipboard.writeText(codeArea.value).then(function () {
+      status.textContent = '✓ 已复制';
+      status.className = 'status ok';
+    });
+  };
+
+  // 从主进程接收
+  if (window.miniApp) {
+    window.miniApp.onProjectOpened(function (res) {
+      try {
+        const state = JSON.parse(res.data);
+        Blockly.serialization.workspaces.load(state, workspace);
+        generateCode();
+        status.textContent = '✓ 已导入 ' + res.path;
+        status.className = 'status ok';
+      } catch (e) {
+        status.textContent = '✗ 导入失败';
+        status.className = 'status err';
+      }
+    });
+    window.miniApp.onMenu(function (action) {
+      if (action === 'export') btnExport.click();
+      else if (action === 'import') btnOpen.click();
+      else if (action === 'wiki') {
+        const w = window.open('https://dev-wiki.mini1.cn/ugc-wiki/', '_blank');
+      }
+    });
+  }
+
+  // 初始生成
+  generateCode();
+
+  // 自动布局
+  window.addEventListener('resize', function () {
+    if (window.Blockly && workspace) Blockly.svgResize(workspace);
+  });
+
+  // 暴露生成函数（供测试/外部调用）
+  window.MiniGenerate = generateCode;
+
+  // ========== 迷你世界 ID 库 查询面板 ==========
+  const ID_LIB = window.MiniIDLibrary || { categories: [] };
+  const idModal = document.getElementById('idModal');
+  const idClose = document.getElementById('idClose');
+  const idBtn = document.getElementById('btn-id');
+  const idCat = document.getElementById('idCat');
+  const idSearch = document.getElementById('idSearch');
+  const idTotal = document.getElementById('idTotal');
+  const idStats = document.getElementById('idStats');
+  const idList = document.getElementById('idList');
+
+  // 限制最多渲染的结果条数（避免一次渲染 2 万条卡死）
+  const ID_MAX_RESULTS = 300;
+  let idSearchTimer = null;
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; })
+        .catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // 填充分类下拉
+  function fillIdCategories() {
+    idCat.innerHTML = '';
+    for (const c of ID_LIB.categories) {
+      const opt = document.createElement('option');
+      opt.value = c.name;
+      opt.textContent = c.name + '（' + Object.keys(c.ids).length + '）';
+      idCat.appendChild(opt);
+    }
+    if (ID_LIB.categories.length) {
+      idCat.value = ID_LIB.categories[0].name;
+    }
+    const total = ID_LIB.categories.reduce(function (s, c) { return s + Object.keys(c.ids).length; }, 0);
+    idTotal.textContent = '共 ' + total.toLocaleString() + ' 个 ID';
+  }
+
+  // 当前选中的分类数据
+  function currentCatIds() {
+    const name = idCat.value;
+    const c = ID_LIB.categories.find(function (x) { return x.name === name; });
+    return c ? c.ids : {};
+  }
+
+  // 渲染结果列表
+  function renderIdList(query, copymode) {
+    const ids = currentCatIds();
+    const q = (query || '').trim().toLowerCase();
+    const rows = [];
+    if (!q) {
+      // 无关键词：显示前 ID_MAX_RESULTS 条
+      let i = 0;
+      for (const id in ids) {
+        if (i++ >= ID_MAX_RESULTS) break;
+        rows.push({ id: id, name: ids[id] });
+      }
+      idStats.textContent = '显示前 ' + rows.length + ' 条（输入关键词搜索，共 ' + Object.keys(ids).length + ' 条）';
+    } else {
+      // 名称子串 或 ID 前缀 匹配
+      let count = 0;
+      for (const id in ids) {
+        const name = ids[id];
+        const nameHit = name && name.toLowerCase().indexOf(q) !== -1;
+        const idHit = id.indexOf(q) === 0 || id.toLowerCase().indexOf(q) !== -1;
+        if (nameHit || idHit) {
+          rows.push({ id: id, name: name });
+          if (++count >= ID_MAX_RESULTS) break;
+        }
+      }
+      const total = rows.length;
+      idStats.textContent = total >= ID_MAX_RESULTS
+        ? '找到 ' + total + ' 条（已显示前 ' + ID_MAX_RESULTS + ' 条，请细化关键词）'
+        : '找到 ' + total + ' 条';
+    }
+
+    idList.innerHTML = '';
+    if (!rows.length) {
+      const empty = document.createElement('div');
+      empty.className = 'id-empty';
+      empty.textContent = '未找到匹配的 ID';
+      idList.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const r of rows) {
+      const row = document.createElement('div');
+      row.className = 'id-row';
+      row.title = '点击复制 ' + (copymode === 'id' ? 'ID：' + r.id : '名称(ID)：' + r.name + '(' + r.id + ')');
+      const idSpan = document.createElement('span');
+      idSpan.className = 'id-num';
+      idSpan.textContent = r.id;
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'id-name';
+      nameSpan.textContent = r.name || '（未命名）';
+      const copyHint = document.createElement('span');
+      copyHint.className = 'id-copyhint';
+      copyHint.textContent = copymode === 'id' ? '复制ID' : '复制名称';
+      row.appendChild(idSpan);
+      row.appendChild(nameSpan);
+      row.appendChild(copyHint);
+      row.addEventListener('click', function () {
+        const payload = copymode === 'id' ? r.id : (r.name + '(' + r.id + ')');
+        copyText(payload).then(function (ok) {
+          const old = row.title;
+          row.classList.add('copied');
+          copyHint.textContent = '已复制✓';
+          setTimeout(function () {
+            row.classList.remove('copied');
+            copyHint.textContent = copymode === 'id' ? '复制ID' : '复制名称';
+            row.title = old;
+          }, 900);
+        });
+      });
+      frag.appendChild(row);
+    }
+    idList.appendChild(frag);
+  }
+
+  // 防抖搜索
+  function scheduleSearch() {
+    clearTimeout(idSearchTimer);
+    idSearchTimer = setTimeout(function () {
+      const mode = (document.querySelector('input[name="idcopymode"]:checked') || {}).value || 'id';
+      renderIdList(idSearch.value, mode);
+    }, 150);
+  }
+
+  function openIdModal() {
+    fillIdCategories();
+    idSearch.value = '';
+    renderIdList('', 'id');
+    idModal.hidden = false;
+    document.body.classList.add('modal-open');
+    idSearch.focus();
+  }
+  function closeIdModal() {
+    idModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  if (idBtn) {
+    idBtn.addEventListener('click', openIdModal);
+    idClose.addEventListener('click', closeIdModal);
+    // 点击遮罩关闭
+    idModal.addEventListener('mousedown', function (e) {
+      if (e.target === idModal) closeIdModal();
+    });
+    // Esc 关闭
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !idModal.hidden) closeIdModal();
+    });
+    // 分类切换
+    idCat.addEventListener('change', function () {
+      const mode = (document.querySelector('input[name="idcopymode"]:checked') || {}).value || 'id';
+      renderIdList(idSearch.value, mode);
+    });
+    // 搜索
+    idSearch.addEventListener('input', scheduleSearch);
+    // 复制模式切换
+    document.querySelectorAll('input[name="idcopymode"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        const mode = (document.querySelector('input[name="idcopymode"]:checked') || {}).value || 'id';
+        renderIdList(idSearch.value, mode);
+      });
+    });
+  }
+
+  // 示例：默认生成一个简单示例脚本（首次打开）
+  function loadExample() {
+    const example = {
+      blocks: {
+        languageVersion: 0,
+        blocks: [
+          {
+            type: 'mini_start',
+            x: 40, y: 40,
+            inputs: {
+              DO: {
+                block: {
+                  type: 'mini_comment',
+                  fields: { TEXT: '示例：当玩家点击草块(100)时，替换为钛合金(452)' },
+                  next: {
+                    block: {
+                      type: 'mini_print',
+                      inputs: { VALUE: { block: { type: 'text', fields: { TEXT: '脚本已启动！' } } } }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            type: 'mini_event_PlayerClickBlock',
+            x: 40, y: 300,
+            inputs: {
+              DO: {
+                block: {
+                  type: 'mini_cmd_Block_ReplaceBlock',
+                  inputs: {
+                    A_blockid: { block: { type: 'math_number', fields: { NUM: 452 } } },
+                    A_x: { block: { type: 'mini_event_param', fields: { PARAM: 'x' } } },
+                    A_y: { block: { type: 'mini_event_param', fields: { PARAM: 'y' } } },
+                    A_z: { block: { type: 'mini_event_param', fields: { PARAM: 'z' } } }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    };
+    try {
+      Blockly.serialization.workspaces.load(example, workspace);
+      generateCode();
+    } catch (e) {
+      console.warn('示例加载失败', e);
+    }
+  }
+  loadExample();
+})();
