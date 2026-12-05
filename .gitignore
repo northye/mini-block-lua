@@ -17,6 +17,10 @@ tools/github-tools/*.zip
 tools/github-tools/github-device.json
 tools/github-tools/*.json
 
+# --- 原始资料压缩包（api_extra，大文件，不提交） ---
+docs/api_extra/
+*.7z
+
 # --- Python ---
 __pycache__/
 *.pyc

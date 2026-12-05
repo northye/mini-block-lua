@@ -1,0 +1,4310 @@
+{
+ "GetId": {
+  "desc": "获取对象ID",
+  "mark": "✅"
+ },
+ "Destroy": {
+  "desc": "销毁对象",
+  "mark": "✅"
+ },
+ "AddTag": {
+  "desc": "添加标签",
+  "mark": "✅"
+ },
+ "RemoveTag": {
+  "desc": "移除标签",
+  "mark": "✅"
+ },
+ "HasTag": {
+  "desc": "是否拥有标签",
+  "mark": "✅"
+ },
+ "GetObjType": {
+  "desc": "获取对象类型",
+  "mark": "✅"
+ },
+ "IsValid": {
+  "desc": "对象是否有效",
+  "mark": "✅"
+ },
+ "GetWorldId": {
+  "desc": "获取世界ID",
+  "mark": "☠️"
+ },
+ "PushEvent": {
+  "desc": "推送事件",
+  "mark": "✅"
+ },
+ "PushEventSync": {
+  "desc": "推送事件",
+  "mark": "✅"
+ },
+ "PushCustomEvent": {
+  "desc": "推送自定义事件",
+  "mark": "☠️"
+ },
+ "PushCustomEventSync": {
+  "desc": "推送自定义事件",
+  "mark": "✅"
+ },
+ "PushCloudServerMsg": {
+  "desc": "推送云服务器消息",
+  "mark": "✅"
+ },
+ "AddCustomEvent": {
+  "desc": "添加自定义事件监听",
+  "mark": "✅"
+ },
+ "AddEvent": {
+  "desc": "添加事件监听",
+  "mark": "✅"
+ },
+ "AddCloudSeverEvent": {
+  "desc": "添加云服务器事件监听",
+  "mark": "✅"
+ },
+ "RemoveEvent": {
+  "desc": "移除事件监听",
+  "mark": "✅"
+ },
+ "RemoveCustomEvent": {
+  "desc": "移除自定义事件监听",
+  "mark": "✅"
+ },
+ "RemoveTriggerEvent": {
+  "desc": "移除触发器事件监听",
+  "mark": "✅"
+ },
+ "RemoveCloudSeverEvent": {
+  "desc": "移除云服务器事件监听",
+  "mark": "✅"
+ },
+ "SaveInChunk": {
+  "desc": "保存到区块中",
+  "mark": "✅"
+ },
+ "DoTaskInTime": {
+  "desc": "定时执行任务",
+  "mark": "✅"
+ },
+ "DoPeriodicTask": {
+  "desc": "周期执行任务",
+  "mark": "✅"
+ },
+ "ClearTaskByCmp": {
+  "desc": "清除组件相关任务",
+  "mark": "✅"
+ },
+ "SetTaskIsPauseByCmp": {
+  "desc": "设置组件任务暂停状态",
+  "mark": "✅"
+ },
+ "SetEventIsEnable": {
+  "desc": "设置事件是否启用",
+  "mark": "✅"
+ },
+ "IsEventEnable": {
+  "desc": "事件是否已启用",
+  "mark": "✅"
+ },
+ "SetComponentIndex": {
+  "desc": "设置组件索引",
+  "mark": "✅"
+ },
+ "HasComponent": {
+  "desc": "是否拥有组件",
+  "mark": "✅"
+ },
+ "AddTriggerEvent": {
+  "desc": "添加触发器事件监听",
+  "mark": "✅"
+ },
+ "GetResId": {
+  "desc": "获取资源ID",
+  "mark": "✅"
+ },
+ "GetBlockData": {
+  "desc": "获取方块数据",
+  "mark": "✅"
+ },
+ "SetBlockData": {
+  "desc": "设置方块数据",
+  "mark": "✅"
+ },
+ "PlayAnim": {
+  "desc": "播放动画",
+  "mark": "✅"
+ },
+ "SetTexture": {
+  "desc": "设置贴图",
+  "mark": "✅"
+ },
+ "ShowModel": {
+  "desc": "显示模型",
+  "mark": "✅"
+ },
+ "IsShowModel": {
+  "desc": "是否显示模型",
+  "mark": "✅"
+ },
+ "SetOverlayColor": {
+  "desc": "设置覆盖颜色",
+  "mark": "✅"
+ },
+ "SetCallbackCanPutOntoPos": {
+  "desc": "设置回调-能否放在该位置",
+  "mark": "✅"
+ },
+ "SetCallbackCanPutOntoPlayer": {
+  "desc": "设置回调-能否放在玩家身上",
+  "mark": "✅"
+ },
+ "DisableNonCoreBlockTick": {
+  "desc": "禁用非核心方块Tick更新",
+  "mark": "✅"
+ },
+ "RegisterUsedKeys": {
+  "desc": "注册使用的按键",
+  "mark": "✅"
+ },
+ "SetCollideCheckInterval": {
+  "desc": "设置碰撞检测间隔",
+  "mark": "✅"
+ },
+ "ChangeImportModelRunning": {
+  "desc": "切换导入模型的运行状态",
+  "mark": "✅"
+ },
+ "SetUVAnimSwitch": {
+  "desc": "设置UV动画开关",
+  "mark": "✅"
+ },
+ "SetParticleEffectAsyns": {
+  "desc": "设置粒子特效异步加载",
+  "mark": "✅"
+ },
+ "GetTransferGateId": {
+  "desc": "获取传送门ID",
+  "mark": "✅"
+ },
+ "RegisterContainerType": {
+  "desc": "注册容器类型",
+  "mark": "✅"
+ },
+ "setChangeColorAnim": {
+  "desc": "设置变色动画",
+  "mark": "✅"
+ },
+ "ModOnDestroyContainer": {
+  "desc": "模组销毁容器时的回调",
+  "mark": "✅"
+ },
+ "CheckPosCallPlace": {
+  "desc": "检查位置是否可以放置",
+  "mark": "✅"
+ },
+ "SetCallbackCreateCollideData": {
+  "desc": "设置回调-创建碰撞数据",
+  "mark": "✅"
+ },
+ "SetCallbackGetPhisicMesh": {
+  "desc": "设置回调-获取物理网格",
+  "mark": "✅"
+ },
+ "PrintDevLog": {
+  "desc": "打印开发者日志",
+  "mark": "☠️"
+ },
+ "PrintLog": {
+  "desc": "打印日志",
+  "mark": "☠️"
+ },
+ "DealLog": {
+  "desc": "处理日志",
+  "mark": "☠️"
+ },
+ "PcallErrorInfo": {
+  "desc": "获取Pcall错误信息",
+  "mark": "☠️"
+ },
+ "GetStrFromLine": {
+  "desc": "从文本行获取字符串",
+  "mark": "☠️"
+ },
+ "PcallError": {
+  "desc": "输出Pcall错误",
+  "mark": "☠️"
+ },
+ "IsOpenLog": {
+  "desc": "日志是否开启",
+  "mark": "☠️"
+ },
+ "ModLoad": {
+  "desc": "模组加载日志",
+  "mark": "☠️"
+ },
+ "PrintRunInfo": {
+  "desc": "打印运行信息",
+  "mark": "☠️"
+ },
+ "CreateGameObject": {
+  "desc": "创建游戏对象",
+  "mark": "☠️"
+ },
+ "CreateEditActor": {
+  "desc": "创建编辑器角色",
+  "mark": "☠️"
+ },
+ "CreateGameObjectDefault": {
+  "desc": "创建默认游戏对象",
+  "mark": "☠️"
+ },
+ "FindGameObject": {
+  "desc": "查找游戏对象",
+  "mark": "☠️"
+ },
+ "GetWorldObject": {
+  "desc": "获取世界对象",
+  "mark": "☠️"
+ },
+ "CreatePrefabInstObject": {
+  "desc": "创建预制体实例对象",
+  "mark": "☠️"
+ },
+ "CreatePrefabObject": {
+  "desc": "创建预制体对象",
+  "mark": "☠️"
+ },
+ "DoPackBluePrint": {
+  "desc": "打包蓝图数据",
+  "mark": "🟡"
+ },
+ "SetValueAndBlock": {
+  "desc": "设置值并阻塞",
+  "mark": "🟢"
+ },
+ "RemoveValueAndBlock": {
+  "desc": "移除值并阻塞",
+  "mark": "🟢"
+ },
+ "GetValueAndBlock": {
+  "desc": "获取值并阻塞",
+  "mark": "🟢"
+ },
+ "GetIndexValueAndBlock": {
+  "desc": "获取索引值并阻塞",
+  "mark": "🟢"
+ },
+ "SetRankValueAndBlock": {
+  "desc": "设置排名值并阻塞",
+  "mark": "🟢"
+ },
+ "IncreasesRankValueAndBlock": {
+  "desc": "增加排名值并阻塞",
+  "mark": "🟢"
+ },
+ "GetObjInstanceID": {
+  "desc": "获取对象实例ID",
+  "mark": "☠️"
+ },
+ "_BeginModifyItem": {
+  "desc": "开始修改道具",
+  "mark": "☠️"
+ },
+ "_BeginModifyItemByGridIndex": {
+  "desc": "按格子索引开始修改道具",
+  "mark": "☠️"
+ },
+ "GetGunBaseDesc": {
+  "desc": "获取枪械基础描述",
+  "mark": "🟡"
+ },
+ "CreateItemInstInBackpack": {
+  "desc": "在背包创建道具实例",
+  "mark": "✅"
+ },
+ "SetObjData": {
+  "desc": "设置对象数据",
+  "mark": "🟡"
+ },
+ "GetObjData": {
+  "desc": "获取对象数据",
+  "mark": "🟡"
+ },
+ "GetItemModelComp": {
+  "desc": "获取道具模型组件",
+  "mark": "🟡"
+ },
+ "GetObjDataByGrid": {
+  "desc": "按格子获取对象数据",
+  "mark": "🟡"
+ },
+ "SetObjDataByGrid": {
+  "desc": "按格子设置对象数据",
+  "mark": "🟡"
+ },
+ "CreateBindItemInBackpack": {
+  "desc": "在背包创建绑定道具",
+  "mark": "🟡"
+ },
+ "IsBindItem": {
+  "desc": "是否为绑定道具",
+  "mark": "🟡"
+ },
+ "LevelUpEquipOrGunForPlayer": {
+  "desc": "为玩家升级装备或枪械",
+  "mark": "🟡"
+ },
+ "FreshPowerEquipOrGunForPlayer": {
+  "desc": "为玩家刷新装备/枪械能量",
+  "mark": "🟡"
+ },
+ "EmpowerEquipOrGunForPlayer": {
+  "desc": "为玩家充能装备/枪械",
+  "mark": "🟡"
+ },
+ "SetBlockTextureColor": {
+  "desc": "设置方块贴图颜色",
+  "mark": "✅"
+ },
+ "CreateObsBluePrint": {
+  "desc": "创建方块蓝图",
+  "mark": "🟡"
+ },
+ "PlaceBluePrint": {
+  "desc": "放置蓝图",
+  "mark": "🟡"
+ },
+ "UnbindBluePrintRegion": {
+  "desc": "解除蓝图区域绑定",
+  "mark": "🟡"
+ },
+ "SaveBluePrintRegionData": {
+  "desc": "保存蓝图区域数据",
+  "mark": "🟡"
+ },
+ "BluePrintSaveAsNewId": {
+  "desc": "蓝图另存为新ID",
+  "mark": "🟡"
+ },
+ "BluePrintSetUploadInteral": {
+  "desc": "设置蓝图上传间隔",
+  "mark": "🟡"
+ },
+ "DeleteBluePrint": {
+  "desc": "删除蓝图",
+  "mark": "🟡"
+ },
+ "GetBluePrintBlockInfo": {
+  "desc": "获取蓝图方块信息",
+  "mark": "🟡"
+ },
+ "CaptureAndUploadScreenshot": {
+  "desc": "截屏并上传",
+  "mark": "🟡"
+ },
+ "LoadObsBluePrint": {
+  "desc": "加载方块蓝图",
+  "mark": "🟡"
+ },
+ "UnloadObsBluePrint": {
+  "desc": "卸载方块蓝图",
+  "mark": "🟡"
+ },
+ "StopPlaceObsBluePrint": {
+  "desc": "停止放置方块蓝图",
+  "mark": "🟡"
+ },
+ "GetObsBluePrintStatus": {
+  "desc": "获取方块蓝图状态",
+  "mark": "🟡"
+ },
+ "GetObsBluePrintPos": {
+  "desc": "获取方块蓝图位置",
+  "mark": "🟡"
+ },
+ "VarRunDataRecord": {
+  "desc": "变量运行数据记录",
+  "mark": "🔴"
+ },
+ "SetBlockAll": {
+  "desc": "设置全部方块",
+  "mark": "🔴"
+ },
+ "SetText": {
+  "desc": "设置文本",
+  "mark": "✅"
+ },
+ "SetSize": {
+  "desc": "设置尺寸",
+  "mark": "✅"
+ },
+ "SetRelationSize": {
+  "desc": "设置相对尺寸",
+  "mark": "✅"
+ },
+ "SetScale": {
+  "desc": "设置缩放",
+  "mark": "✅"
+ },
+ "SmoothScaleBy": {
+  "desc": "平滑缩放",
+  "mark": "✅"
+ },
+ "SmoothScaleTo": {
+  "desc": "平滑缩放到",
+  "mark": "✅"
+ },
+ "SetFontSize": {
+  "desc": "设置字体大小",
+  "mark": "✅"
+ },
+ "SetColor": {
+  "desc": "设置颜色",
+  "mark": "✅"
+ },
+ "ShowElement": {
+  "desc": "显示元素",
+  "mark": "✅"
+ },
+ "HideElement": {
+  "desc": "隐藏元素",
+  "mark": "✅"
+ },
+ "RotateElement": {
+  "desc": "旋转元素",
+  "mark": "✅"
+ },
+ "SetAlpha": {
+  "desc": "设置透明度",
+  "mark": "✅"
+ },
+ "SetState": {
+  "desc": "设置状态",
+  "mark": "✅"
+ },
+ "SetPosition": {
+  "desc": "设置位置",
+  "mark": "✅"
+ },
+ "SetRelationPosition": {
+  "desc": "设置相对位置",
+  "mark": "✅"
+ },
+ "SmoothMoveTo": {
+  "desc": "平滑移动到",
+  "mark": "✅"
+ },
+ "SmoothMoveBy": {
+  "desc": "平滑移动",
+  "mark": "✅"
+ },
+ "SmoothRotateTo": {
+  "desc": "平滑旋转到",
+  "mark": "✅"
+ },
+ "SmoothRotateBy": {
+  "desc": "平滑旋转",
+  "mark": "✅"
+ },
+ "PlayElementAnim": {
+  "desc": "播放元素动画",
+  "mark": "✅"
+ },
+ "StopAnim": {
+  "desc": "停止动画",
+  "mark": "✅"
+ },
+ "SetLoaderModel": {
+  "desc": "设置加载模型",
+  "mark": "✅"
+ },
+ "SetLoaderModelScale": {
+  "desc": "设置加载模型缩放",
+  "mark": "✅"
+ },
+ "SetLoaderModelDir": {
+  "desc": "设置加载模型朝向",
+  "mark": "✅"
+ },
+ "SetLoaderModelAct": {
+  "desc": "设置加载模型动作",
+  "mark": "✅"
+ },
+ "TurnSliderToPos": {
+  "desc": "滑动条转到指定位置",
+  "mark": "✅"
+ },
+ "SetSliderDir": {
+  "desc": "设置滑动条方向",
+  "mark": "✅"
+ },
+ "SetSliderBarImg": {
+  "desc": "设置滑动条图片",
+  "mark": "✅"
+ },
+ "CreateElement": {
+  "desc": "创建元素",
+  "mark": "✅"
+ },
+ "CloneElement": {
+  "desc": "克隆元素",
+  "mark": "✅"
+ },
+ "ChangeParent": {
+  "desc": "更换父级",
+  "mark": "✅"
+ },
+ "SetProgressBarValue": {
+  "desc": "设置进度条数值",
+  "mark": "✅"
+ },
+ "SetProgressBarData": {
+  "desc": "设置进度条数据",
+  "mark": "🔴"
+ },
+ "SmoothIncreaseProgress": {
+  "desc": "平滑增加进度",
+  "mark": "✅"
+ },
+ "SetProgressBarResId": {
+  "desc": "设置进度条资源ID",
+  "mark": "✅"
+ },
+ "SmoothChangeProgress": {
+  "desc": "平滑改变进度",
+  "mark": "✅"
+ },
+ "SetSpineAnimID": {
+  "desc": "设置骨骼动画ID",
+  "mark": "✅"
+ },
+ "SetFloatDamageTxt": {
+  "desc": "设置飘字伤害文本",
+  "mark": "✅"
+ },
+ "SetFloatDamageTxtEx": {
+  "desc": "设置飘字伤害文本",
+  "mark": "🔴"
+ },
+ "SyncPicCheckStatus": {
+  "desc": "同步图片勾选状态",
+  "mark": "🔴"
+ },
+ "TurnSliderToIndex": {
+  "desc": "滑动条转到指定索引",
+  "mark": "🔴"
+ },
+ "GetScreenSize": {
+  "desc": "获取屏幕尺寸",
+  "mark": "✅"
+ },
+ "GlobalToLocal": {
+  "desc": "全局坐标转局部坐标",
+  "mark": "🔴"
+ },
+ "SetLoaderModelPosition": {
+  "desc": "设置加载模型位置",
+  "mark": "✅"
+ },
+ "SmoothScaleByEx": {
+  "desc": "平滑缩放",
+  "mark": "✅"
+ },
+ "SetBounceback": {
+  "desc": "设置回弹",
+  "mark": "🔴"
+ },
+ "SetSpineTouch": {
+  "desc": "设置骨骼触摸",
+  "mark": "🔴"
+ },
+ "EnableSetGunMagazine": {
+  "desc": "启用设置枪械弹匣",
+  "mark": "🔴"
+ },
+ "GetProgressBarValue": {
+  "desc": "获取进度条数值",
+  "mark": "✅"
+ },
+ "DeleteElement": {
+  "desc": "删除元素",
+  "mark": "✅"
+ },
+ "SetPositionBindActor": {
+  "desc": "设置位置绑定角色",
+  "mark": "🟢"
+ },
+ "RemovePositionBindActor": {
+  "desc": "移除位置绑定角色",
+  "mark": "🟢"
+ },
+ "SetPositionBandBlock": {
+  "desc": "设置位置绑定方块",
+  "mark": "🟢"
+ },
+ "RemovePositionBandBlock": {
+  "desc": "移除位置绑定方块",
+  "mark": "🟢"
+ },
+ "SetSysSettingBtnVisible": {
+  "desc": "设置系统设置按钮可见性",
+  "mark": "🟡"
+ },
+ "GetElementAttrValue": {
+  "desc": "获取元素属性值",
+  "mark": "🟡"
+ },
+ "GetUIViewAttrValue": {
+  "desc": "获取界面视图属性值",
+  "mark": "🟡"
+ },
+ "SetBeaconBandPos": {
+  "desc": "设置信标绑定位置",
+  "mark": "✅"
+ },
+ "SetBeaconObjId": {
+  "desc": "设置信标对象ID",
+  "mark": "✅"
+ },
+ "SetBeaconOffset": {
+  "desc": "设置信标偏移",
+  "mark": "✅"
+ },
+ "SetBeaconClampType": {
+  "desc": "设置信标约束类型",
+  "mark": "✅"
+ },
+ "SetBeaconRadius": {
+  "desc": "设置信标半径",
+  "mark": "✅"
+ },
+ "SetUrlIcon": {
+  "desc": "设置URL图标",
+  "mark": "🟡"
+ },
+ "SetBeaconMargin": {
+  "desc": "设置信标边距",
+  "mark": "✅"
+ },
+ "CreateElementId": {
+  "desc": "创建元素ID",
+  "mark": "☠️"
+ },
+ "CloneElementId": {
+  "desc": "克隆元素ID",
+  "mark": "☠️"
+ },
+ "SendMsg": {
+  "desc": "发送消息",
+  "mark": "☠️"
+ },
+ "GetActorByObjid": {
+  "desc": "通过迷你号获取角色",
+  "mark": "☠️"
+ },
+ "GetObjTypeByActor": {
+  "desc": "通过角色获取对象类型",
+  "mark": "☠️"
+ },
+ "ChangeCustomModelOld": {
+  "desc": "更换自定义模型",
+  "mark": "☠️"
+ },
+ "OpenInnerItemTips": {
+  "desc": "打开道具提示界面",
+  "mark": "🔴"
+ },
+ "SetCustomRevieInfo": {
+  "desc": "设置自定义评价信息",
+  "mark": "🔴"
+ },
+ "OpenEquipFrame": {
+  "desc": "打开装备界面",
+  "mark": "🔴"
+ },
+ "GetClientInfo": {
+  "desc": "获取客户端信息",
+  "mark": "✅"
+ },
+ "GetMiniCurrency": {
+  "desc": "获取迷你币",
+  "mark": "✅"
+ },
+ "RequestExchangeCoins": {
+  "desc": "请求兑换金币",
+  "mark": "🔴"
+ },
+ "RequestCostCoin": {
+  "desc": "请求消耗金币",
+  "mark": "🔴"
+ },
+ "CheckCustomOrderID": {
+  "desc": "检查自定义订单ID",
+  "mark": "🔴"
+ },
+ "GetPlayerCostStatic": {
+  "desc": "获取玩家消费统计",
+  "mark": "✅"
+ },
+ "GetBuyItemRecoder": {
+  "desc": "获取购买道具记录",
+  "mark": "🔴"
+ },
+ "OpenRewardsFrame": {
+  "desc": "打开奖励界面",
+  "mark": "🔴"
+ },
+ "OpenShopMiniCoinView": {
+  "desc": "打开迷你币商店界面",
+  "mark": "🔴"
+ },
+ "SetDeathFrameVisible": {
+  "desc": "设置死亡界面可见",
+  "mark": "🔴"
+ },
+ "OpenActView": {
+  "desc": "打开活动界面",
+  "mark": "🟡"
+ },
+ "OpenDevGoodsBuyDialog": {
+  "desc": "打开开发者道具购买弹窗",
+  "mark": "✅"
+ },
+ "OpenDevGoodsPage": {
+  "desc": "打开开发者道具页面",
+  "mark": "✅"
+ },
+ "OpenGunUpgradeFrame": {
+  "desc": "打开枪械升级界面",
+  "mark": "🔴"
+ },
+ "CloseGunUpgradeFrame": {
+  "desc": "关闭枪械升级界面",
+  "mark": "🔴"
+ },
+ "OpenShopTryOnView": {
+  "desc": "打开商店试穿界面",
+  "mark": "🟡"
+ },
+ "OpenShopSkinBuyDialog": {
+  "desc": "打开商店皮肤购买弹窗",
+  "mark": "🟡"
+ },
+ "CloseRoleAttrFrame": {
+  "desc": "关闭角色属性界面",
+  "mark": "🔴"
+ },
+ "RefreshItemTips": {
+  "desc": "刷新道具提示",
+  "mark": "🔴"
+ },
+ "SetTriggerOperateDisable": {
+  "desc": "设置触发器操作禁用",
+  "mark": "🔴"
+ },
+ "SetCameraLerpSpeed": {
+  "desc": "设置相机插值速度",
+  "mark": "🔴"
+ },
+ "PlayHandAnim": {
+  "desc": "播放手部动画",
+  "mark": "✅"
+ },
+ "PlayHandToolAnim": {
+  "desc": "播放手持工具动画",
+  "mark": "🔴"
+ },
+ "ShowFishLine": {
+  "desc": "显示鱼线",
+  "mark": "🔴"
+ },
+ "EnableUpdateRun": {
+  "desc": "启用更新运行",
+  "mark": "🔴"
+ },
+ "ChangeViewModeForMod": {
+  "desc": "为模组切换视角模式",
+  "mark": "🟡"
+ },
+ "SetFishLineEndPoint": {
+  "desc": "设置鱼线终点",
+  "mark": "🔴"
+ },
+ "ClearMotion": {
+  "desc": "清除动作",
+  "mark": "✅"
+ },
+ "StopHandAnim": {
+  "desc": "停止手部动画",
+  "mark": "🔴"
+ },
+ "StopHandToolAnim": {
+  "desc": "停止手持工具动画",
+  "mark": "🔴"
+ },
+ "SetHandOrToolAnimSpeed": {
+  "desc": "设置手或工具动画速度",
+  "mark": "🔴"
+ },
+ "SetTaskTraceVisible": {
+  "desc": "设置任务追踪可见",
+  "mark": "🔴"
+ },
+ "GetScreenSpacePos": {
+  "desc": "获取屏幕空间坐标",
+  "mark": "✅"
+ },
+ "GetScreenSpacePosV2": {
+  "desc": "获取屏幕空间坐标V2",
+  "mark": "✅"
+ },
+ "RotateCamera": {
+  "desc": "旋转相机",
+  "mark": "✅"
+ },
+ "ChangeSkinTextureForMod": {
+  "desc": "为模组更换皮肤贴图",
+  "mark": "🔴"
+ },
+ "OpenShopGiveGiftView": {
+  "desc": "打开商店送礼界面",
+  "mark": "🟡"
+ },
+ "SetPolaroidViewVisible": {
+  "desc": "设置拍立得视图可见",
+  "mark": "🔴"
+ },
+ "GetFirstInviter": {
+  "desc": "获取首个邀请人",
+  "mark": "✅"
+ },
+ "HasFriend": {
+  "desc": "是否有好友",
+  "mark": "✅"
+ },
+ "GetMiniVipLevel": {
+  "desc": "获取迷你VIP等级",
+  "mark": "✅"
+ },
+ "SetNoClip": {
+  "desc": "设置穿墙模式",
+  "mark": "🔴"
+ },
+ "OpenTaskMainUI": {
+  "desc": "打开任务主界面",
+  "mark": "🔴"
+ },
+ "OpenTaskTraceUI": {
+  "desc": "打开任务追踪界面",
+  "mark": "🔴"
+ },
+ "SendFriendApply": {
+  "desc": "发送好友申请",
+  "mark": "✅"
+ },
+ "SetShotcutIndex": {
+  "desc": "设置快捷栏索引",
+  "mark": "✅"
+ },
+ "SetCanThrow": {
+  "desc": "设置能否投掷",
+  "mark": "🔴"
+ },
+ "SetCrawl": {
+  "desc": "设置匍匐",
+  "mark": "🟡"
+ },
+ "HasHandheldGun": {
+  "desc": "是否手持枪械",
+  "mark": "🟡"
+ },
+ "GunGetMagazine": {
+  "desc": "获取枪械弹匣",
+  "mark": "🟡"
+ },
+ "GetViewMode": {
+  "desc": "获取视角模式",
+  "mark": "✅"
+ },
+ "OpenInnerView": {
+  "desc": "打开内部界面",
+  "mark": "✅"
+ },
+ "OpenDevGoodsBuyDetailedDialog": {
+  "desc": "打开开发者道具购买详情弹窗",
+  "mark": "✅"
+ },
+ "OpenDevStore": {
+  "desc": "打开开发者商店",
+  "mark": "✅"
+ },
+ "OpenDevStoreTab": {
+  "desc": "打开开发者商店标签页",
+  "mark": "✅"
+ },
+ "PlayAdvertising": {
+  "desc": "播放广告",
+  "mark": "✅"
+ },
+ "PlayAdvertising_OnClient": {
+  "desc": "播放广告",
+  "mark": "🔴"
+ },
+ "GetMallModel": {
+  "desc": "获取商城模型",
+  "mark": "🔴"
+ },
+ "AddMagazine": {
+  "desc": "添加弹匣",
+  "mark": "🟡"
+ },
+ "GetVisibleRange": {
+  "desc": "获取可见范围",
+  "mark": "🟡"
+ },
+ "SetVisibleRange": {
+  "desc": "设置可见范围",
+  "mark": "🟡"
+ },
+ "SetCameraShake": {
+  "desc": "设置相机震动",
+  "mark": "🟡"
+ },
+ "SyncTriggerData": {
+  "desc": "同步触发器数据",
+  "mark": "🔴"
+ },
+ "GetSkinlist": {
+  "desc": "获取皮肤列表",
+  "mark": "🟡"
+ },
+ "SetSkillCD": {
+  "desc": "设置技能冷却",
+  "mark": "✅"
+ },
+ "PayMapShopOrder": {
+  "desc": "支付地图商店订单",
+  "mark": "🔴"
+ },
+ "FinishMapShopOrder": {
+  "desc": "完成地图商店订单",
+  "mark": "🔴"
+ },
+ "CheckMapShopOrder": {
+  "desc": "检查地图商店订单",
+  "mark": "🔴"
+ },
+ "GetMapShopAllNoFinishOrder": {
+  "desc": "获取地图商店所有未完成订单",
+  "mark": "🔴"
+ },
+ "GetSkinSeatInfos": {
+  "desc": "获取皮肤座位信息",
+  "mark": "🟡"
+ },
+ "GetFriendList": {
+  "desc": "获取好友列表",
+  "mark": "✅"
+ },
+ "OpenFriendChatPage": {
+  "desc": "打开好友聊天页面",
+  "mark": "🟡"
+ },
+ "SetSettingEnable": {
+  "desc": "设置设置项启用",
+  "mark": "✅"
+ },
+ "SetSettingAbility": {
+  "desc": "设置设置项能力",
+  "mark": "✅"
+ },
+ "OpenMiniShopPage": {
+  "desc": "打开迷你商店页面",
+  "mark": "🟡"
+ },
+ "OpenMiniShopItemPage": {
+  "desc": "打开迷你商店道具页面",
+  "mark": "🟡"
+ },
+ "OpenMiniShopWarehousePage": {
+  "desc": "打开迷你商店仓库页面",
+  "mark": "🟡"
+ },
+ "GetHorseRealID": {
+  "desc": "获取坐骑真实ID",
+  "mark": "🟡"
+ },
+ "GetPersonInfo": {
+  "desc": "获取个人信息",
+  "mark": "🟡"
+ },
+ "RotateMainModel": {
+  "desc": "旋转主模型",
+  "mark": "✅"
+ },
+ "GetBlockAtlasInfo": {
+  "desc": "获取方块图集信息",
+  "mark": "🟡"
+ },
+ "AddCustomMarker": {
+  "desc": "添加自定义标记",
+  "mark": "🔴"
+ },
+ "DelCustomMarker": {
+  "desc": "删除自定义标记",
+  "mark": "🔴"
+ },
+ "CloseStorageBoxFrame": {
+  "desc": "关闭储物箱界面",
+  "mark": "🔴"
+ },
+ "ClearCustomMarkerByResName": {
+  "desc": "按资源名清除自定义标记",
+  "mark": "🔴"
+ },
+ "SnapShortAndOpenShareFrame": {
+  "desc": "截屏并打开分享界面",
+  "mark": "🔴"
+ },
+ "SetPicAndShare": {
+  "desc": "设置图片并分享",
+  "mark": "🔴"
+ },
+ "SetSkyBoxFilterForMod": {
+  "desc": "为模组设置天空盒滤镜",
+  "mark": "🔴"
+ },
+ "SetHours": {
+  "desc": "设置小时",
+  "mark": "✅"
+ },
+ "SetGravity": {
+  "desc": "设置重力",
+  "mark": "✅"
+ },
+ "PixelMapAddMarker": {
+  "desc": "像素地图添加标记",
+  "mark": "✅"
+ },
+ "PixelMapRefreshMarker": {
+  "desc": "像素地图刷新标记",
+  "mark": "✅"
+ },
+ "PixelMapDelMarker": {
+  "desc": "像素地图删除标记",
+  "mark": "✅"
+ },
+ "PixelMapAddTexture": {
+  "desc": "像素地图添加贴图",
+  "mark": "✅"
+ },
+ "PixelMapRefreshTexture": {
+  "desc": "像素地图刷新贴图",
+  "mark": "✅"
+ },
+ "PixelMapDelTexture": {
+  "desc": "像素地图删除贴图",
+  "mark": "✅"
+ },
+ "SetIsCreateSnow": {
+  "desc": "设置是否生成雪",
+  "mark": "🔴"
+ },
+ "SetInnerViewEnable": {
+  "desc": "设置内部界面启用",
+  "mark": "✅"
+ },
+ "FindNearActorListByObjType": {
+  "desc": "按对象类型查找附近角色列表",
+  "mark": "🟡"
+ },
+ "SetLightByPos": {
+  "desc": "按坐标设置光照",
+  "mark": "✅"
+ },
+ "AddGameTimes": {
+  "desc": "增加游戏次数",
+  "mark": "🟡"
+ },
+ "SetMapIconSettingCfg": {
+  "desc": "设置地图图标设置配置",
+  "mark": "🔴"
+ },
+ "SetChunkRectAlwaysLoaded": {
+  "desc": "设置区块矩形常驻加载",
+  "mark": "🟡"
+ },
+ "SetSkyBoxColorAnim": {
+  "desc": "设置天空盒颜色动画",
+  "mark": "✅"
+ },
+ "SetTimeVanishingSpeed": {
+  "desc": "设置时间流逝速度",
+  "mark": "✅"
+ },
+ "SetSkyBoxTemplate": {
+  "desc": "设置天空盒模板",
+  "mark": "✅"
+ },
+ "SetSkyBoxMaps": {
+  "desc": "设置天空盒贴图",
+  "mark": "✅"
+ },
+ "SetSkyBoxColor": {
+  "desc": "设置天空盒颜色",
+  "mark": "✅"
+ },
+ "SetSkyBoxAttr": {
+  "desc": "设置天空盒属性",
+  "mark": "✅"
+ },
+ "SetSkyBoxAttrWithNoTime": {
+  "desc": "设置天空盒属性",
+  "mark": "✅"
+ },
+ "SetSkyBoxFilter": {
+  "desc": "设置天空盒滤镜",
+  "mark": "✅"
+ },
+ "SetSkyBoxFilterSwitch": {
+  "desc": "设置天空盒滤镜开关",
+  "mark": "🔴"
+ },
+ "SetSkyBoxSwitch": {
+  "desc": "设置天空盒开关",
+  "mark": "✅"
+ },
+ "SetSkyBoxMapsAnim": {
+  "desc": "设置天空盒贴图动画",
+  "mark": "✅"
+ },
+ "SetSkyBoxFilterAnim": {
+  "desc": "设置天空盒滤镜动画",
+  "mark": "✅"
+ },
+ "GetWorldById": {
+  "desc": "通过ID获取世界",
+  "mark": "☠️"
+ },
+ "OnDispathTriggerEvent": {
+  "desc": "分发触发器事件回调",
+  "mark": "🔴"
+ },
+ "OnReportHostTriggerEvent": {
+  "desc": "上报主机触发器事件回调",
+  "mark": "🔴"
+ },
+ "OnCheckServerTime": {
+  "desc": "检查服务器时间回调",
+  "mark": "🔴"
+ },
+ "OnSyncServerTime": {
+  "desc": "同步服务器时间回调",
+  "mark": "🔴"
+ },
+ "DealAutoTestCmd": {
+  "desc": "处理自动化测试命令",
+  "mark": "🔴"
+ },
+ "ExportReportV2": {
+  "desc": "导出报告V2",
+  "mark": "🔴"
+ },
+ "OnSyncInscriptionTableUnlockSpellList": {
+  "desc": "同步铭文表解锁技能列表回调",
+  "mark": "🔴"
+ },
+ "GeneralTaskReported": {
+  "desc": "通用任务上报",
+  "mark": "🔴"
+ },
+ "ReportActivateDataForUin": {
+  "desc": "上报玩家激活数据",
+  "mark": "🟡"
+ },
+ "GetActivateProgress": {
+  "desc": "获取激活进度",
+  "mark": "🟡"
+ },
+ "GetActivateReward": {
+  "desc": "获取激活奖励",
+  "mark": "🟡"
+ },
+ "SendClientReportEvent": {
+  "desc": "发送客户端上报事件",
+  "mark": "🟡"
+ },
+ "ReportOfficeActivateData": {
+  "desc": "上报活动数据",
+  "mark": "🟡"
+ },
+ "SendSeverMsg": {
+  "desc": "发送服务器消息",
+  "mark": "🔴"
+ },
+ "TransmitToMap": {
+  "desc": "传送到地图",
+  "mark": "🔴"
+ },
+ "TransmitToCategoryRoom": {
+  "desc": "传送到分类房间",
+  "mark": "🟡"
+ },
+ "TransmitToCurMapCategoryRoom": {
+  "desc": "传送到当前地图分类房间",
+  "mark": "🟡"
+ },
+ "GetRoomCategory": {
+  "desc": "获取房间分类",
+  "mark": "🟡"
+ },
+ "SetRoomCategory": {
+  "desc": "设置房间分类",
+  "mark": "🟡"
+ },
+ "GetInnerGraphicsOffset_OnClient": {
+  "desc": "获取内部图文偏移",
+  "mark": "🔴"
+ },
+ "RemoveGraphicsByGraphicsID": {
+  "desc": "按图文ID移除图文",
+  "mark": "✅"
+ },
+ "CheckSyncAction": {
+  "desc": "检查同步动作",
+  "mark": "☠️"
+ },
+ "SetActorControl": {
+  "desc": "设置角色控制",
+  "mark": "🔴"
+ },
+ "SetOverlayGravity": {
+  "desc": "设置叠加重力",
+  "mark": "🔴"
+ },
+ "WhitList_StopSkill": {
+  "desc": "白名单停止技能",
+  "mark": "🟡"
+ },
+ "ShowNickName": {
+  "desc": "显示昵称",
+  "mark": "✅"
+ },
+ "PlayAnimByObj": {
+  "desc": "按对象播放动画",
+  "mark": "✅"
+ },
+ "RecoverinitialModel": {
+  "desc": "恢复初始模型",
+  "mark": "✅"
+ },
+ "SetPersistance": {
+  "desc": "设置持久化",
+  "mark": "🟡"
+ },
+ "GetGridGunInfo": {
+  "desc": "获取格子枪械信息",
+  "mark": "🟡"
+ },
+ "GetOrCreatePlanetWorld": {
+  "desc": "获取或创建星球世界",
+  "mark": "☠️"
+ },
+ "KeepChunkLoaded": {
+  "desc": "保持区块加载",
+  "mark": "☠️"
+ },
+ "PreloadChunk": {
+  "desc": "预加载区块",
+  "mark": "☠️"
+ },
+ "IsPlanetRuntimeSupported": {
+  "desc": "星球运行时是否支持",
+  "mark": "☠️"
+ },
+ "GetDefaultSafePos": {
+  "desc": "获取默认安全位置",
+  "mark": "☠️"
+ },
+ "FindRandomSafePos": {
+  "desc": "查找随机安全位置",
+  "mark": "☠️"
+ },
+ "RegisterKeptChunk": {
+  "desc": "注册常驻区块",
+  "mark": "☠️"
+ },
+ "ReleaseKeptChunk": {
+  "desc": "释放常驻区块",
+  "mark": "☠️"
+ },
+ "ReleaseAllKeptChunks": {
+  "desc": "释放所有常驻区块",
+  "mark": "☠️"
+ },
+ "FindObject": {
+  "desc": "查找对象",
+  "mark": "✅"
+ },
+ "FindUIObject": {
+  "desc": "查找UI对象",
+  "mark": "✅"
+ },
+ "FindBlockObject": {
+  "desc": "查找方块对象",
+  "mark": "✅"
+ },
+ "CreatePrefab": {
+  "desc": "创建预制体",
+  "mark": "✅"
+ },
+ "CreatePrefabInst": {
+  "desc": "创建预制体实例",
+  "mark": "✅"
+ },
+ "GetObjectPrefab": {
+  "desc": "获取对象预制体",
+  "mark": "✅"
+ },
+ "FindPlanet": {
+  "desc": "查找星球",
+  "mark": "🟢"
+ },
+ "SetValue": {
+  "desc": "设置值",
+  "mark": "✅"
+ },
+ "GetValue": {
+  "desc": "获取值",
+  "mark": "✅"
+ },
+ "IncreasesValue": {
+  "desc": "增加值",
+  "mark": "✅"
+ },
+ "Remove": {
+  "desc": "移除",
+  "mark": "🟢"
+ },
+ "InsertValue": {
+  "desc": "插入值",
+  "mark": "🟢"
+ },
+ "Sort": {
+  "desc": "排序",
+  "mark": "🟢"
+ },
+ "CreateTmpArray": {
+  "desc": "创建临时数组",
+  "mark": "🟢"
+ },
+ "HasValueByNo": {
+  "desc": "是否包含指定序号的值",
+  "mark": "🟢"
+ },
+ "GetMin": {
+  "desc": "获取最小值",
+  "mark": "🟢"
+ },
+ "Clear": {
+  "desc": "清空",
+  "mark": "🟢"
+ },
+ "GetMax": {
+  "desc": "获取最大值",
+  "mark": "🟢"
+ },
+ "ReplaceValue": {
+  "desc": "替换值",
+  "mark": "🟢"
+ },
+ "GetIndexByValue": {
+  "desc": "按值获取索引",
+  "mark": "🟢"
+ },
+ "RemoveByValues": {
+  "desc": "按多个值移除",
+  "mark": "🟢"
+ },
+ "InsertValues": {
+  "desc": "批量插入值",
+  "mark": "🟢"
+ },
+ "GetSize": {
+  "desc": "获取大小",
+  "mark": "🟢"
+ },
+ "RemoveByValue": {
+  "desc": "按值移除",
+  "mark": "🟢"
+ },
+ "GetAllValue": {
+  "desc": "获取所有值",
+  "mark": "🟢"
+ },
+ "RandomValue": {
+  "desc": "随机取值",
+  "mark": "🟢"
+ },
+ "HasValue": {
+  "desc": "是否包含值",
+  "mark": "🟢"
+ },
+ "GetCountByValue": {
+  "desc": "按值统计数量",
+  "mark": "🟢"
+ },
+ "HasIntersectionByTags": {
+  "desc": "标签是否有交集",
+  "mark": "🟢"
+ },
+ "SetValueAndCallBack": {
+  "desc": "设置值并回调",
+  "mark": "🟢"
+ },
+ "RemoveValueAndCallBack": {
+  "desc": "移除值并回调",
+  "mark": "🟢"
+ },
+ "GetValueAndCallBack": {
+  "desc": "获取值并回调",
+  "mark": "🟢"
+ },
+ "GetIndexValueAndCallback": {
+  "desc": "获取索引值并回调",
+  "mark": "🟢"
+ },
+ "GetNumValuesAndCallback": {
+  "desc": "获取数值并回调",
+  "mark": "🟢"
+ },
+ "GetRangeValuesAndCallback": {
+  "desc": "获取范围值并回调",
+  "mark": "🟢"
+ },
+ "UpdateValueAndCallback": {
+  "desc": "更新值并回调",
+  "mark": "🟢"
+ },
+ "ClearData": {
+  "desc": "清除数据",
+  "mark": "🟢"
+ },
+ "IncreasesRankValueAndCallback": {
+  "desc": "增加排名值并回调",
+  "mark": "🟢"
+ },
+ "GetRangeIndexsAndCallback": {
+  "desc": "获取范围索引并回调",
+  "mark": "🟢"
+ },
+ "GetCols": {
+  "desc": "获取列数",
+  "mark": "🟢"
+ },
+ "GetRows": {
+  "desc": "获取行数",
+  "mark": "🟢"
+ },
+ "RemoveRow": {
+  "desc": "移除行",
+  "mark": "🟢"
+ },
+ "InsertValueByRow": {
+  "desc": "按行插入值",
+  "mark": "🟢"
+ },
+ "GetValuesByCol": {
+  "desc": "按列获取值",
+  "mark": "🟢"
+ },
+ "GetRowIndex": {
+  "desc": "获取行索引",
+  "mark": "🟢"
+ },
+ "GetRowIndexs": {
+  "desc": "获取行索引列表",
+  "mark": "🟢"
+ },
+ "GetColIndex": {
+  "desc": "获取列索引",
+  "mark": "🟢"
+ },
+ "GetTableColKeys": {
+  "desc": "获取表列键",
+  "mark": "🟢"
+ },
+ "UpdateAllValue": {
+  "desc": "更新所有值",
+  "mark": "🟢"
+ },
+ "ObjInTmpGroup": {
+  "desc": "对象是否在临时组中",
+  "mark": "🟢"
+ },
+ "GetNewInviteGroup": {
+  "desc": "获取新邀请组",
+  "mark": "🟢"
+ },
+ "GetAllPlayers": {
+  "desc": "获取所有玩家",
+  "mark": "🟢"
+ },
+ "GetTeamCreatures": {
+  "desc": "获取队伍生物",
+  "mark": "🟢"
+ },
+ "GetAreaMisssile": {
+  "desc": "获取区域内的导弹",
+  "mark": "🟢"
+ },
+ "GetAreaBlocks": {
+  "desc": "获取区域内的方块",
+  "mark": "🟢"
+ },
+ "GetAreaPlayers": {
+  "desc": "获取区域内的玩家",
+  "mark": "🟢"
+ },
+ "GetAreaCreatures": {
+  "desc": "获取区域内生物",
+  "mark": "🟢"
+ },
+ "SplitStrArray": {
+  "desc": "分割字符串数组",
+  "mark": "🟢"
+ },
+ "GetAreaDropItems": {
+  "desc": "获取区域内的掉落物",
+  "mark": "🟢"
+ },
+ "GetTableValuesByCol": {
+  "desc": "按列获取表值",
+  "mark": "🟢"
+ },
+ "GetTableRowIndexs": {
+  "desc": "获取表行索引列表",
+  "mark": "🟢"
+ },
+ "GetTableRowIndex": {
+  "desc": "获取表行索引",
+  "mark": "🟢"
+ },
+ "InsertVarTabValue": {
+  "desc": "插入变量表值",
+  "mark": "🟢"
+ },
+ "SetTableRows": {
+  "desc": "设置表行数",
+  "mark": "🟢"
+ },
+ "GetAreaEntity": {
+  "desc": "获取区域内实体",
+  "mark": "🟢"
+ },
+ "GetAreaObjEntity": {
+  "desc": "获取区域内对象实体",
+  "mark": "🟢"
+ },
+ "GetTeamPlayers": {
+  "desc": "获取队伍玩家",
+  "mark": "🟢"
+ },
+ "GetRelativeActor": {
+  "desc": "获取相对角色",
+  "mark": "🟢"
+ },
+ "GetTeamMobs": {
+  "desc": "获取队伍生物",
+  "mark": "🟢"
+ },
+ "GetTeamLivingActor": {
+  "desc": "获取队伍存活角色",
+  "mark": "🟢"
+ },
+ "GetAreaRelativeActors": {
+  "desc": "获取区域内相对角色",
+  "mark": "🟢"
+ },
+ "InsertValuesToArray": {
+  "desc": "批量插入值到数组",
+  "mark": "🟢"
+ },
+ "SetValueToArray": {
+  "desc": "设置数组值",
+  "mark": "🟢"
+ },
+ "ReplaceValueToArray": {
+  "desc": "替换数组值",
+  "mark": "🟢"
+ },
+ "InsertValueToArray": {
+  "desc": "插入值到数组",
+  "mark": "🟢"
+ },
+ "SetVarTabValue": {
+  "desc": "设置变量表值",
+  "mark": "🟢"
+ },
+ "GetVarTabValue": {
+  "desc": "获取变量表值",
+  "mark": "🟢"
+ },
+ "GetActorsByTags": {
+  "desc": "按标签获取角色",
+  "mark": "🟢"
+ },
+ "MathExtractOpt": {
+  "desc": "数学提取操作",
+  "mark": "🟢"
+ },
+ "MathUnFixedBaseLog": {
+  "desc": "不定底数对数",
+  "mark": "🟢"
+ },
+ "MathXor": {
+  "desc": "异或运算",
+  "mark": "🟢"
+ },
+ "LogicCompareTable": {
+  "desc": "逻辑比较表",
+  "mark": "🟢"
+ },
+ "MathArithmetic": {
+  "desc": "数学运算",
+  "mark": "🟢"
+ },
+ "MathAdd": {
+  "desc": "加法",
+  "mark": "🟢"
+ },
+ "MathSub": {
+  "desc": "减法",
+  "mark": "🟢"
+ },
+ "MathMultiply": {
+  "desc": "乘法",
+  "mark": "🟢"
+ },
+ "MathDivide": {
+  "desc": "除法",
+  "mark": "🟢"
+ },
+ "Round": {
+  "desc": "四舍五入",
+  "mark": "🟢"
+ },
+ "Floor": {
+  "desc": "向下取整",
+  "mark": "🟢"
+ },
+ "Ceil": {
+  "desc": "向上取整",
+  "mark": "🟢"
+ },
+ "Deg": {
+  "desc": "弧度转角度",
+  "mark": "🟢"
+ },
+ "Rad": {
+  "desc": "角度转弧度",
+  "mark": "🟢"
+ },
+ "Abs": {
+  "desc": "绝对值",
+  "mark": "🟢"
+ },
+ "Sqrt": {
+  "desc": "平方根",
+  "mark": "🟢"
+ },
+ "Tostring": {
+  "desc": "转字符串",
+  "mark": "🟢"
+ },
+ "Max": {
+  "desc": "最大值",
+  "mark": "🟢"
+ },
+ "Min": {
+  "desc": "最小值",
+  "mark": "🟢"
+ },
+ "Pow": {
+  "desc": "幂运算",
+  "mark": "🟢"
+ },
+ "Ldexp": {
+  "desc": "二进制指数运算",
+  "mark": "🟢"
+ },
+ "Mod": {
+  "desc": "取模",
+  "mark": "🟢"
+ },
+ "Random": {
+  "desc": "随机数",
+  "mark": "🟢"
+ },
+ "Concat": {
+  "desc": "拼接",
+  "mark": "🟢"
+ },
+ "CompareGreater": {
+  "desc": "大于比较",
+  "mark": "🟢"
+ },
+ "CompareGreaterEqual": {
+  "desc": "大于等于比较",
+  "mark": "🟢"
+ },
+ "CompareLess": {
+  "desc": "小于比较",
+  "mark": "🟢"
+ },
+ "CompareLessEqual": {
+  "desc": "小于等于比较",
+  "mark": "🟢"
+ },
+ "Equal": {
+  "desc": "等于",
+  "mark": "🟢"
+ },
+ "NotEqual": {
+  "desc": "不等于",
+  "mark": "🟢"
+ },
+ "Sin": {
+  "desc": "正弦",
+  "mark": "🟢"
+ },
+ "Cos": {
+  "desc": "余弦",
+  "mark": "🟢"
+ },
+ "Tan": {
+  "desc": "正切",
+  "mark": "🟢"
+ },
+ "TanAngle2Rad": {
+  "desc": "角度转弧度",
+  "mark": "🟢"
+ },
+ "Log10": {
+  "desc": "以10为底对数",
+  "mark": "🟢"
+ },
+ "Log": {
+  "desc": "对数",
+  "mark": "🟢"
+ },
+ "Isnil": {
+  "desc": "是否为空",
+  "mark": "🟢"
+ },
+ "Negate": {
+  "desc": "取反",
+  "mark": "🟢"
+ },
+ "Pow10": {
+  "desc": "10的幂",
+  "mark": "🟢"
+ },
+ "Exp": {
+  "desc": "指数",
+  "mark": "🟢"
+ },
+ "ColorTostring": {
+  "desc": "颜色转字符串",
+  "mark": "🟢"
+ },
+ "V3Tostring": {
+  "desc": "向量转字符串",
+  "mark": "🟢"
+ },
+ "StrToColor": {
+  "desc": "字符串转颜色",
+  "mark": "🟢"
+ },
+ "StrToV3": {
+  "desc": "字符串转向量",
+  "mark": "🟢"
+ },
+ "StrToBool": {
+  "desc": "字符串转布尔",
+  "mark": "🟢"
+ },
+ "ContainStr": {
+  "desc": "是否包含字符串",
+  "mark": "🟢"
+ },
+ "IsPrime": {
+  "desc": "是否为质数",
+  "mark": "🟢"
+ },
+ "IsEven": {
+  "desc": "是否为偶数",
+  "mark": "🟢"
+ },
+ "Isinteger": {
+  "desc": "是否为整数",
+  "mark": "🟢"
+ },
+ "IsNegative": {
+  "desc": "是否为负数",
+  "mark": "🟢"
+ },
+ "IsPositive": {
+  "desc": "是否为正数",
+  "mark": "🟢"
+ },
+ "IsOdd": {
+  "desc": "是否为奇数",
+  "mark": "🟢"
+ },
+ "ModEqualZero": {
+  "desc": "取模等于零",
+  "mark": "🟢"
+ },
+ "DivAndFloor": {
+  "desc": "除法并向下取整",
+  "mark": "🟢"
+ },
+ "RunCmpBaseFn": {
+  "desc": "运行组件基础函数",
+  "mark": "🟢"
+ },
+ "SetComponentProperty": {
+  "desc": "设置组件属性",
+  "mark": "🟢"
+ },
+ "IncreasesComponentProperty": {
+  "desc": "增加组件属性",
+  "mark": "🟢"
+ },
+ "GetComponentProperty": {
+  "desc": "获取组件属性",
+  "mark": "🟢"
+ },
+ "AddComponent": {
+  "desc": "添加组件",
+  "mark": "🟢"
+ },
+ "RemoveComponent": {
+  "desc": "移除组件",
+  "mark": "🟢"
+ },
+ "CallComponentFunction": {
+  "desc": "调用组件函数",
+  "mark": "🟢"
+ },
+ "CallComponentFunctionVar": {
+  "desc": "调用组件函数",
+  "mark": "🟢"
+ },
+ "GetIsHasCmp": {
+  "desc": "是否拥有组件",
+  "mark": "🟢"
+ },
+ "CheckCmpFunctionCallType": {
+  "desc": "检查组件函数调用类型",
+  "mark": "🟢"
+ },
+ "MakeSmoothMoveTo": {
+  "desc": "制作平滑移动动画",
+  "mark": "🟢"
+ },
+ "MakeSmoothRotateTo": {
+  "desc": "制作平滑旋转动画",
+  "mark": "🟢"
+ },
+ "MakeSmoothMoveBy": {
+  "desc": "制作平滑移动动画",
+  "mark": "🟢"
+ },
+ "MakeSmoothScaleTo": {
+  "desc": "制作平滑缩放动画",
+  "mark": "🟢"
+ },
+ "MakeSmoothScaleBy": {
+  "desc": "制作平滑缩放动画",
+  "mark": "🟢"
+ },
+ "MakeSmoothRotateBy": {
+  "desc": "制作平滑旋转动画",
+  "mark": "🟢"
+ },
+ "PlaySmoothAnim": {
+  "desc": "播放平滑动画",
+  "mark": "🟢"
+ },
+ "MakeElementAnim": {
+  "desc": "制作元素动画",
+  "mark": "🟢"
+ },
+ "MakeUITextAnim": {
+  "desc": "制作UI文本动画",
+  "mark": "🟢"
+ },
+ "SetBeaconBand": {
+  "desc": "设置信标绑定",
+  "mark": "🟢"
+ },
+ "PlayParticleEffect": {
+  "desc": "播放粒子特效",
+  "mark": "🟢"
+ },
+ "GetSpawnPoint": {
+  "desc": "获取出生点",
+  "mark": "🟢"
+ },
+ "XyzToPos": {
+  "desc": "XYZ坐标转位置",
+  "mark": "🟢"
+ },
+ "SetSkyBoxFilterColorAnim": {
+  "desc": "设置天空盒滤镜颜色动画",
+  "mark": "🟢"
+ },
+ "SetSkyBoxFilterColor": {
+  "desc": "设置天空盒滤镜颜色",
+  "mark": "🟢"
+ },
+ "SetSkyBoxFilterLUT": {
+  "desc": "设置天空盒滤镜LUT",
+  "mark": "🟢"
+ },
+ "GetDirRayDetection": {
+  "desc": "获取方向射线检测",
+  "mark": "🟢"
+ },
+ "SetSpawnPoint": {
+  "desc": "设置出生点",
+  "mark": "🟢"
+ },
+ "SetSkyBoxFilterTemplate": {
+  "desc": "设置天空盒滤镜模板",
+  "mark": "🟢"
+ },
+ "SpawnProjectileOnPos": {
+  "desc": "在坐标生成投射物",
+  "mark": "🟢"
+ },
+ "StopParticleEffectOnPos": {
+  "desc": "停止坐标处粒子特效",
+  "mark": "🟢"
+ },
+ "StopParticleOnPos": {
+  "desc": "停止坐标处粒子",
+  "mark": "🟢"
+ },
+ "DespawnActor": {
+  "desc": "移除角色",
+  "mark": "🟢"
+ },
+ "PauseSoundEffectOnPos": {
+  "desc": "暂停坐标处音效",
+  "mark": "🟢"
+ },
+ "ResumeSoundEffectOnPos": {
+  "desc": "恢复坐标处音效",
+  "mark": "🟢"
+ },
+ "PaseOrResumeSoundEffectOnPos": {
+  "desc": "暂停或恢复坐标处音效",
+  "mark": "🟢"
+ },
+ "OffsetPos": {
+  "desc": "偏移坐标",
+  "mark": "🟢"
+ },
+ "OffsetPosVal": {
+  "desc": "偏移坐标值",
+  "mark": "🟢"
+ },
+ "CalcHorizontalAngle": {
+  "desc": "计算水平角度",
+  "mark": "🟢"
+ },
+ "SpawnShooterProjectile": {
+  "desc": "生成发射器投射物",
+  "mark": "🟢"
+ },
+ "SpawnShooterProjectileByPos": {
+  "desc": "按坐标生成发射器投射物",
+  "mark": "🟢"
+ },
+ "CalcVerticalAngle": {
+  "desc": "计算垂直角度",
+  "mark": "🟢"
+ },
+ "CalcVectorDirectionAngle": {
+  "desc": "计算向量方向角度",
+  "mark": "🟢"
+ },
+ "SetStorageItem": {
+  "desc": "设置储物道具",
+  "mark": "🟢"
+ },
+ "SetParticleEffectScale": {
+  "desc": "设置粒子特效缩放",
+  "mark": "🟢"
+ },
+ "SetParticleTransform": {
+  "desc": "设置粒子变换",
+  "mark": "🟢"
+ },
+ "GetBiomeGroup": {
+  "desc": "获取生物群系组",
+  "mark": "🟢"
+ },
+ "GetRayLength": {
+  "desc": "获取射线长度",
+  "mark": "🟢"
+ },
+ "DespawnObject": {
+  "desc": "移除对象",
+  "mark": "🟢"
+ },
+ "GetRayBlock": {
+  "desc": "获取射线方块",
+  "mark": "🟢"
+ },
+ "CanMobSpawnOnPosXZ": {
+  "desc": "生物能否在该坐标生成",
+  "mark": "🟢"
+ },
+ "GetCoord": {
+  "desc": "获取坐标",
+  "mark": "🟢"
+ },
+ "CalcDirectionByPos2Pos": {
+  "desc": "计算两点间方向",
+  "mark": "🟢"
+ },
+ "PlayParticle": {
+  "desc": "播放粒子",
+  "mark": "🟢"
+ },
+ "CompareBiomeGroup": {
+  "desc": "比较生物群系组",
+  "mark": "🟢"
+ },
+ "CompareGameMode": {
+  "desc": "比较游戏模式",
+  "mark": "🟢"
+ },
+ "GetContainerGridAttr": {
+  "desc": "获取容器格子属性",
+  "mark": "🟢"
+ },
+ "GetContainerStorageItem": {
+  "desc": "获取容器储物道具",
+  "mark": "🟢"
+ },
+ "SetContainerGridAttr": {
+  "desc": "设置容器格子属性",
+  "mark": "🟢"
+ },
+ "GetLightByPos": {
+  "desc": "获取坐标光照",
+  "mark": "🟢"
+ },
+ "GetRayDetectionPos": {
+  "desc": "获取射线检测位置",
+  "mark": "🟢"
+ },
+ "IsChunkLoaded": {
+  "desc": "区块是否已加载",
+  "mark": "🟢"
+ },
+ "DespawnAreas": {
+  "desc": "移除区域",
+  "mark": "🟢"
+ },
+ "GetBackPackGridID": {
+  "desc": "获取背包格子ID",
+  "mark": "🟢"
+ },
+ "GetShortCutGridID": {
+  "desc": "获取快捷栏格子ID",
+  "mark": "🟢"
+ },
+ "GetEquipGridID": {
+  "desc": "获取装备格子ID",
+  "mark": "🟢"
+ },
+ "GetAimPoint": {
+  "desc": "获取瞄准点",
+  "mark": "🟢"
+ },
+ "GetBackpackItemNum": {
+  "desc": "获取背包道具数量",
+  "mark": "🟢"
+ },
+ "MoveGridItem": {
+  "desc": "移动格子道具",
+  "mark": "🟢"
+ },
+ "GetGridItemNum": {
+  "desc": "获取格子道具数量",
+  "mark": "🟢"
+ },
+ "MakeCamerRotAttr": {
+  "desc": "制作相机旋转属性",
+  "mark": "🟢"
+ },
+ "MakeCamerPosAttr": {
+  "desc": "制作相机位置属性",
+  "mark": "🟢"
+ },
+ "IsMiniVip": {
+  "desc": "是否为迷你VIP",
+  "mark": "🟢"
+ },
+ "MakeCamerFvoAttr": {
+  "desc": "制作相机视野属性",
+  "mark": "🟢"
+ },
+ "NotifyGameInfo2Self": {
+  "desc": "通知游戏信息给自己",
+  "mark": "🟢"
+ },
+ "SetItemDropAttAction": {
+  "desc": "设置道具掉落附加动作",
+  "mark": "🟢"
+ },
+ "ShakeCamera": {
+  "desc": "震动相机",
+  "mark": "🟢"
+ },
+ "StopShakeCamera": {
+  "desc": "停止相机震动",
+  "mark": "🟢"
+ },
+ "SetCameraAnimPos": {
+  "desc": "设置相机动画位置",
+  "mark": "🟢"
+ },
+ "SetCameraAnimPosEx": {
+  "desc": "设置相机动画位置",
+  "mark": "🟢"
+ },
+ "SetCameraAnimRot": {
+  "desc": "设置相机动画旋转",
+  "mark": "🟢"
+ },
+ "SetCameraAnimFov": {
+  "desc": "设置相机动画视野",
+  "mark": "🟢"
+ },
+ "SetCameraAttrState": {
+  "desc": "设置相机属性状态",
+  "mark": "🟢"
+ },
+ "SetCameraRotMode": {
+  "desc": "设置相机旋转模式",
+  "mark": "🟢"
+ },
+ "ResetCameraAttr": {
+  "desc": "重置相机属性",
+  "mark": "🟢"
+ },
+ "SetJoinJudge": {
+  "desc": "设置加入判定",
+  "mark": "🟢"
+ },
+ "SetQuitJudge": {
+  "desc": "设置退出判定",
+  "mark": "🟢"
+ },
+ "OpenInnerView_FollowTheAuthor": {
+  "desc": "打开内部界面-关注作者",
+  "mark": "🟢"
+ },
+ "OpenInnerView_CollectMaps": {
+  "desc": "打开内部界面-收藏地图",
+  "mark": "🟢"
+ },
+ "OpenInnerView_EvaluateMaps": {
+  "desc": "打开内部界面-评价地图",
+  "mark": "🟢"
+ },
+ "OpenInnerView_InviteFriend": {
+  "desc": "打开内部界面-邀请好友",
+  "mark": "🟢"
+ },
+ "OpenInnerView_StorageBox": {
+  "desc": "打开内部界面-储物箱",
+  "mark": "🟢"
+ },
+ "OpenInnerView_ItemTips": {
+  "desc": "打开内部界面-道具提示",
+  "mark": "🟢"
+ },
+ "OpenInnerView_BuffStatus": {
+  "desc": "打开内部界面-状态效果",
+  "mark": "🟢"
+ },
+ "OpenInnerView_Specialty": {
+  "desc": "打开内部界面-特产",
+  "mark": "🟢"
+ },
+ "OpenInnerView_ItemProcessing": {
+  "desc": "打开内部界面-道具加工",
+  "mark": "🟢"
+ },
+ "OpenInnerView_BackPackTask": {
+  "desc": "打开内部界面-背包任务",
+  "mark": "🟢"
+ },
+ "OpenInnerView_BackPackRole": {
+  "desc": "打开内部界面-背包角色",
+  "mark": "🟢"
+ },
+ "OpenInnerView_BackPackEra": {
+  "desc": "打开内部界面-背包时代",
+  "mark": "🟢"
+ },
+ "OpenInnerView_AnimView": {
+  "desc": "打开内部界面-动画视图",
+  "mark": "🟢"
+ },
+ "OpenInnerView_MiniMap": {
+  "desc": "打开内部界面-小地图",
+  "mark": "🟢"
+ },
+ "OpenInnerView_MiniShop": {
+  "desc": "打开内部界面-迷你商店",
+  "mark": "🟢"
+ },
+ "SetGameDefeat": {
+  "desc": "设置游戏失败",
+  "mark": "🟢"
+ },
+ "SetGameWin": {
+  "desc": "设置游戏胜利",
+  "mark": "🟢"
+ },
+ "SetRevivePoint": {
+  "desc": "设置复活点",
+  "mark": "🟢"
+ },
+ "UseItem": {
+  "desc": "使用道具",
+  "mark": "🟢"
+ },
+ "SetCameraMountPos": {
+  "desc": "设置相机挂载位置",
+  "mark": "🟢"
+ },
+ "SetMobileVibrate": {
+  "desc": "设置手机震动",
+  "mark": "🟢"
+ },
+ "ChangeViewMode": {
+  "desc": "切换视角模式",
+  "mark": "🟢"
+ },
+ "NotifySystemMsg2Self": {
+  "desc": "通知系统消息给自己",
+  "mark": "🟢"
+ },
+ "SetItemThrowAttAction": {
+  "desc": "设置道具投掷附加动作",
+  "mark": "🟢"
+ },
+ "SetCameraMountObj": {
+  "desc": "设置相机挂载对象",
+  "mark": "🟢"
+ },
+ "StopMusic": {
+  "desc": "停止音乐",
+  "mark": "🟢"
+ },
+ "PauseMusic": {
+  "desc": "暂停音乐",
+  "mark": "🟢"
+ },
+ "ResumeMusic": {
+  "desc": "恢复音乐",
+  "mark": "🟢"
+ },
+ "PaseOrResumeMusic": {
+  "desc": "暂停或恢复音乐",
+  "mark": "🟢"
+ },
+ "PlayMusic": {
+  "desc": "播放音乐",
+  "mark": "🟢"
+ },
+ "ToBackPackGridID": {
+  "desc": "转换为背包格子ID",
+  "mark": "🟢"
+ },
+ "ToShortCutGridID": {
+  "desc": "转换为快捷栏格子ID",
+  "mark": "🟢"
+ },
+ "ToEquipGridID": {
+  "desc": "转换为装备格子ID",
+  "mark": "🟢"
+ },
+ "SetGunActionState": {
+  "desc": "设置枪械动作状态",
+  "mark": "🟢"
+ },
+ "GetRevivePoint": {
+  "desc": "获取复活点",
+  "mark": "🟢"
+ },
+ "GetRayOriginPos": {
+  "desc": "获取射线起点位置",
+  "mark": "🟢"
+ },
+ "GetGridItemID": {
+  "desc": "获取格子道具ID",
+  "mark": "🟢"
+ },
+ "EventGridID2GridEnum": {
+  "desc": "事件格子ID转格子枚举",
+  "mark": "🟢"
+ },
+ "OpenDevGoodsWearHouse": {
+  "desc": "打开开发者道具仓库",
+  "mark": "🟢"
+ },
+ "CompareItemid": {
+  "desc": "比较道具ID",
+  "mark": "🟢"
+ },
+ "GetBlockFacade": {
+  "desc": "获取方块外观",
+  "mark": "🟢"
+ },
+ "ClearStorageBox": {
+  "desc": "清空储物箱",
+  "mark": "🟢"
+ },
+ "DespawnItemFromStorageBox": {
+  "desc": "从储物箱移除道具",
+  "mark": "🟢"
+ },
+ "ToItemID": {
+  "desc": "转换为道具ID",
+  "mark": "🟢"
+ },
+ "CreateItemToStorageBox": {
+  "desc": "创建道具到储物箱",
+  "mark": "🟢"
+ },
+ "GetFacade": {
+  "desc": "获取外观",
+  "mark": "🟢"
+ },
+ "ReplaceBluePrint": {
+  "desc": "替换蓝图",
+  "mark": "🟢"
+ },
+ "CreateBlock": {
+  "desc": "创建方块",
+  "mark": "🟢"
+ },
+ "GetBlockID": {
+  "desc": "获取方块ID",
+  "mark": "🟢"
+ },
+ "CheckBlockDir": {
+  "desc": "检查方块朝向",
+  "mark": "🟢"
+ },
+ "DestroyBlockDrop": {
+  "desc": "销毁方块掉落物",
+  "mark": "🟢"
+ },
+ "DestroyBlock": {
+  "desc": "销毁方块",
+  "mark": "🟢"
+ },
+ "SetBlockSwichState": {
+  "desc": "设置方块开关状态",
+  "mark": "🟢"
+ },
+ "SetBlockColor": {
+  "desc": "设置方块颜色",
+  "mark": "🟢"
+ },
+ "SetBlockDir": {
+  "desc": "设置方块朝向",
+  "mark": "🟢"
+ },
+ "CreateSpcBlock": {
+  "desc": "创建特殊方块",
+  "mark": "🟢"
+ },
+ "GetBlockSwitchStatus": {
+  "desc": "获取方块开关状态",
+  "mark": "🟢"
+ },
+ "CompareBlockID": {
+  "desc": "比较方块ID",
+  "mark": "🟢"
+ },
+ "GetProjectileShootMob": {
+  "desc": "获取投射物发射生物",
+  "mark": "🟢"
+ },
+ "GetProjectileShootPlayer": {
+  "desc": "获取投射物发射玩家",
+  "mark": "🟢"
+ },
+ "PlayBodyEffectById": {
+  "desc": "按ID播放身体特效",
+  "mark": "🟢"
+ },
+ "PlayBodyParticleById": {
+  "desc": "按ID播放身体粒子",
+  "mark": "🟢"
+ },
+ "GetBoundSzie": {
+  "desc": "获取包围盒尺寸",
+  "mark": "🟢"
+ },
+ "RemoveImmuneAttackType": {
+  "desc": "移除免疫攻击类型",
+  "mark": "🟢"
+ },
+ "SetActorDir": {
+  "desc": "设置角色朝向",
+  "mark": "🟢"
+ },
+ "SetFaceDir": {
+  "desc": "设置面部朝向",
+  "mark": "🟢"
+ },
+ "KillSelf": {
+  "desc": "杀死自身",
+  "mark": "🟢"
+ },
+ "SetAttr": {
+  "desc": "设置属性",
+  "mark": "🟢"
+ },
+ "ChangActorMoveType": {
+  "desc": "改变角色移动类型",
+  "mark": "🟢"
+ },
+ "SetFaceYaw": {
+  "desc": "设置面部偏航角",
+  "mark": "🟢"
+ },
+ "ActorDoHurt": {
+  "desc": "角色受伤",
+  "mark": "🟢"
+ },
+ "SetImmuneAttackType": {
+  "desc": "设置免疫攻击类型",
+  "mark": "🟢"
+ },
+ "AppendSpeed": {
+  "desc": "追加速度",
+  "mark": "🟢"
+ },
+ "FindNearestBlock": {
+  "desc": "查找最近方块",
+  "mark": "🟢"
+ },
+ "ChangeCustomModel": {
+  "desc": "更换自定义模型",
+  "mark": "🟢"
+ },
+ "SetCmpBaseState": {
+  "desc": "设置组件基础状态",
+  "mark": "🟢"
+ },
+ "SetNickName": {
+  "desc": "设置昵称",
+  "mark": "🟢"
+ },
+ "SetTeam": {
+  "desc": "设置队伍",
+  "mark": "🟢"
+ },
+ "CompareTeam": {
+  "desc": "比较队伍",
+  "mark": "🟢"
+ },
+ "PlaySoundEffectById": {
+  "desc": "按ID播放音效",
+  "mark": "🟢"
+ },
+ "PauseSoundEffectById": {
+  "desc": "按ID暂停音效",
+  "mark": "🟢"
+ },
+ "SetBodyEffectScale": {
+  "desc": "设置身体特效缩放",
+  "mark": "🟢"
+ },
+ "SetBodyParticleTransform": {
+  "desc": "设置身体粒子变换",
+  "mark": "🟢"
+ },
+ "StopBodyEffectById": {
+  "desc": "按ID停止身体特效",
+  "mark": "🟢"
+ },
+ "StopSoundEffectById": {
+  "desc": "按ID停止音效",
+  "mark": "🟢"
+ },
+ "ResumeSoundEffectById": {
+  "desc": "按ID恢复音效",
+  "mark": "🟢"
+ },
+ "PaseOrResumeSoundEffectById": {
+  "desc": "按ID暂停或恢复音效",
+  "mark": "🟢"
+ },
+ "CheckTargetActorType": {
+  "desc": "检查目标角色类型",
+  "mark": "🟢"
+ },
+ "CheckActorType": {
+  "desc": "检查角色类型",
+  "mark": "🟢"
+ },
+ "GetPosition": {
+  "desc": "获取位置",
+  "mark": "🟢"
+ },
+ "TryMoveToPos": {
+  "desc": "尝试移动到坐标",
+  "mark": "🟢"
+ },
+ "ClearActorWithId": {
+  "desc": "清除指定ID角色",
+  "mark": "🟢"
+ },
+ "CompareMovementMode": {
+  "desc": "比较移动模式",
+  "mark": "🟢"
+ },
+ "TryInteractActor": {
+  "desc": "尝试交互角色",
+  "mark": "🟢"
+ },
+ "CheckPickupActionValid": {
+  "desc": "检查拾取动作是否有效",
+  "mark": "🟢"
+ },
+ "GetPickupActorID": {
+  "desc": "获取拾取角色ID",
+  "mark": "🟢"
+ },
+ "SetBtreeVarValue": {
+  "desc": "设置行为树变量值",
+  "mark": "🟢"
+ },
+ "GetBtreeVarValue": {
+  "desc": "获取行为树变量值",
+  "mark": "🟢"
+ },
+ "ObjToAnyObj": {
+  "desc": "对象转任意对象",
+  "mark": "🟢"
+ },
+ "RoleToAnyObj": {
+  "desc": "角色转任意对象",
+  "mark": "🟢"
+ },
+ "IncreasesAttr": {
+  "desc": "增加属性",
+  "mark": "🟢"
+ },
+ "AddOrRemoveTags": {
+  "desc": "添加或移除标签",
+  "mark": "🟢"
+ },
+ "GetMonsterFacade": {
+  "desc": "获取生物外观",
+  "mark": "🟢"
+ },
+ "BlockInArea": {
+  "desc": "方块是否在区域内",
+  "mark": "🟢"
+ },
+ "ReplaceAreaBlock": {
+  "desc": "替换区域方块",
+  "mark": "🟢"
+ },
+ "ObjInArea": {
+  "desc": "对象是否在区域内",
+  "mark": "🟢"
+ },
+ "GetCenterPos": {
+  "desc": "获取中心坐标",
+  "mark": "🟢"
+ },
+ "CloneArea": {
+  "desc": "克隆区域",
+  "mark": "🟢"
+ },
+ "GetRandomPos": {
+  "desc": "获取随机坐标",
+  "mark": "🟢"
+ },
+ "GetCenterFloatPos": {
+  "desc": "获取中心浮点坐标",
+  "mark": "🟢"
+ },
+ "GetRandomFloatPos": {
+  "desc": "获取随机浮点坐标",
+  "mark": "🟢"
+ },
+ "PosInArea": {
+  "desc": "坐标是否在区域内",
+  "mark": "🟢"
+ },
+ "FillBlock": {
+  "desc": "填充方块",
+  "mark": "🟢"
+ },
+ "ClearAllBlock": {
+  "desc": "清除区域内所有方块",
+  "mark": "🟢"
+ },
+ "DestroyAllBlock": {
+  "desc": "销毁区域内所有方块",
+  "mark": "🟢"
+ },
+ "CompareBuff": {
+  "desc": "比较状态效果",
+  "mark": "🟢"
+ },
+ "RemoveBuff": {
+  "desc": "移除状态效果",
+  "mark": "🟢"
+ },
+ "ReplaceBuff": {
+  "desc": "替换状态效果",
+  "mark": "🟢"
+ },
+ "AddBuff": {
+  "desc": "添加状态效果",
+  "mark": "🟢"
+ },
+ "HasBuff": {
+  "desc": "是否拥有状态效果",
+  "mark": "🟢"
+ },
+ "GetBuffLeftTime": {
+  "desc": "获取状态效果剩余时间",
+  "mark": "🟢"
+ },
+ "MakeGraphicsArrowToPos": {
+  "desc": "制作指向坐标的箭头图文",
+  "mark": "🟢"
+ },
+ "MakeGraphicsLineToPos": {
+  "desc": "制作指向坐标的线图文",
+  "mark": "🟢"
+ },
+ "MakeGraphicsSurfaceToPos": {
+  "desc": "制作指向坐标的面图文",
+  "mark": "🟢"
+ },
+ "CreateGraphicsByPos": {
+  "desc": "在坐标创建图文",
+  "mark": "🟢"
+ },
+ "CreateGraphicsByPos2": {
+  "desc": "在坐标创建图文V2",
+  "mark": "🟢"
+ },
+ "RemoveGraphicsByPos": {
+  "desc": "按坐标移除图文",
+  "mark": "🟢"
+ },
+ "GetInnerGraphicsOffset": {
+  "desc": "获取内部图文偏移",
+  "mark": "🟢"
+ },
+ "CreateGraphicsByActor": {
+  "desc": "在角色创建图文",
+  "mark": "🟢"
+ },
+ "CreateGraphicsByActor2": {
+  "desc": "在角色创建图文V2",
+  "mark": "🟢"
+ },
+ "MakeGraphicsNavPathToPos": {
+  "desc": "制作指向坐标的导航路径图文",
+  "mark": "🟢"
+ },
+ "RemoveGraphicsByObjID": {
+  "desc": "按对象ID移除图文",
+  "mark": "🟢"
+ },
+ "CreateItemID": {
+  "desc": "创建道具ID",
+  "mark": "🟢"
+ },
+ "DiscardItemByID": {
+  "desc": "按ID丢弃道具",
+  "mark": "🟢"
+ },
+ "AddItem": {
+  "desc": "添加道具",
+  "mark": "🟢"
+ },
+ "RemoveItem": {
+  "desc": "移除道具",
+  "mark": "🟢"
+ },
+ "SetGridItem": {
+  "desc": "设置格子道具",
+  "mark": "🟢"
+ },
+ "RemoveGridItem": {
+  "desc": "移除格子道具",
+  "mark": "🟢"
+ },
+ "EnoughSpaceForItem": {
+  "desc": "是否有足够空间放道具",
+  "mark": "🟢"
+ },
+ "ActEquipUpByResID": {
+  "desc": "按资源ID穿上装备",
+  "mark": "🟢"
+ },
+ "ActEquipOffByEquipID": {
+  "desc": "按装备ID卸下装备",
+  "mark": "🟢"
+ },
+ "ActDestructEquip": {
+  "desc": "销毁装备",
+  "mark": "🟢"
+ },
+ "GetShurtItemnum": {
+  "desc": "获取快捷栏道具数量",
+  "mark": "🟢"
+ },
+ "GetShurtItemid": {
+  "desc": "获取快捷栏道具ID",
+  "mark": "🟢"
+ },
+ "PlayShortCutIxEffect": {
+  "desc": "播放快捷栏索引特效",
+  "mark": "🟢"
+ },
+ "PlayShortCutIxParticle": {
+  "desc": "播放快捷栏索引粒子",
+  "mark": "🟢"
+ },
+ "StopShortCutIxEffect": {
+  "desc": "停止快捷栏索引特效",
+  "mark": "🟢"
+ },
+ "PlayShortCutItemEffect": {
+  "desc": "播放快捷栏道具特效",
+  "mark": "🟢"
+ },
+ "PlayShortCutItemParticle": {
+  "desc": "播放快捷栏道具粒子",
+  "mark": "🟢"
+ },
+ "StopShortCutItemEffect": {
+  "desc": "停止快捷栏道具特效",
+  "mark": "🟢"
+ },
+ "GetGridInfos": {
+  "desc": "获取格子信息",
+  "mark": "🟢"
+ },
+ "LoadGridInfos": {
+  "desc": "加载格子信息",
+  "mark": "🟢"
+ },
+ "DecodeGridInfo": {
+  "desc": "解码格子信息",
+  "mark": "🟢"
+ },
+ "EncodeTableGridInfo": {
+  "desc": "编码表格子信息",
+  "mark": "🟢"
+ },
+ "SetGridsLock": {
+  "desc": "设置格子锁定",
+  "mark": "🟢"
+ },
+ "ClearGrids": {
+  "desc": "清空格子",
+  "mark": "🟢"
+ },
+ "SetBackPackNum": {
+  "desc": "设置背包数量",
+  "mark": "🟢"
+ },
+ "CreatePrefabInstEx": {
+  "desc": "创建预制体实例",
+  "mark": "🟢"
+ },
+ "GetPrefabName": {
+  "desc": "获取预制体名称",
+  "mark": "🟢"
+ },
+ "GetPrefabDes": {
+  "desc": "获取预制体描述",
+  "mark": "🟢"
+ },
+ "CreateSinglePrefabInst": {
+  "desc": "创建单个预制体实例",
+  "mark": "🟢"
+ },
+ "SetOrderDataBykey": {
+  "desc": "按键设置有序数据",
+  "mark": "🟢"
+ },
+ "RemoveOrderDataByKey": {
+  "desc": "按键移除有序数据",
+  "mark": "🟢"
+ },
+ "GetOrderDataBykey": {
+  "desc": "按键获取有序数据",
+  "mark": "🟢"
+ },
+ "SetDataListBykey": {
+  "desc": "按键设置数据列表",
+  "mark": "🟢"
+ },
+ "GetDataListBykey": {
+  "desc": "按键获取数据列表",
+  "mark": "🟢"
+ },
+ "RemoveDataListBykey": {
+  "desc": "按键移除数据列表",
+  "mark": "🟢"
+ },
+ "PlayForPlayer": {
+  "desc": "为玩家播放",
+  "mark": "🟢"
+ },
+ "Pause": {
+  "desc": "暂停",
+  "mark": "🟢"
+ },
+ "Resume": {
+  "desc": "恢复",
+  "mark": "🟢"
+ },
+ "SkipForPlayer": {
+  "desc": "为玩家跳过",
+  "mark": "🟢"
+ },
+ "GetDisplayName": {
+  "desc": "获取显示名称",
+  "mark": "🟢"
+ },
+ "GetLastCreateCreatureObjId": {
+  "desc": "获取最后创建生物对象ID",
+  "mark": "🟢"
+ },
+ "Substring": {
+  "desc": "截取子串",
+  "mark": "🟢"
+ },
+ "GetLastCreateCreatureId": {
+  "desc": "获取最后创建生物ID",
+  "mark": "🟢"
+ },
+ "String2Playerid": {
+  "desc": "字符串转玩家ID",
+  "mark": "🟢"
+ },
+ "GetStringLength": {
+  "desc": "获取字符串长度",
+  "mark": "🟢"
+ },
+ "Wait": {
+  "desc": "等待",
+  "mark": "🟢"
+ },
+ "Str2Obj": {
+  "desc": "字符串转对象",
+  "mark": "🟢"
+ },
+ "AnyValue2Str": {
+  "desc": "任意值转字符串",
+  "mark": "🟢"
+ },
+ "GetElementID": {
+  "desc": "获取元素ID",
+  "mark": "🟢"
+ },
+ "GetRandomColor": {
+  "desc": "获取随机颜色",
+  "mark": "🟢"
+ },
+ "GetLastCreateBlockId": {
+  "desc": "获取最后创建方块ID",
+  "mark": "🟢"
+ },
+ "GetLastCreateEffectId": {
+  "desc": "获取最后创建特效ID",
+  "mark": "🟢"
+ },
+ "SetLastCreateEffectId": {
+  "desc": "设置最后创建特效ID",
+  "mark": "🟢"
+ },
+ "SetLastCreateItemId": {
+  "desc": "设置最后创建道具ID",
+  "mark": "🟢"
+ },
+ "GetLastCreateItemId": {
+  "desc": "获取最后创建道具ID",
+  "mark": "🟢"
+ },
+ "SplitStr": {
+  "desc": "分割字符串",
+  "mark": "🟢"
+ },
+ "DoObjOrArrayAction": {
+  "desc": "对对象或数组执行操作",
+  "mark": "🟢"
+ },
+ "GetPrefabIdStr": {
+  "desc": "获取预制体ID字符串",
+  "mark": "🟢"
+ },
+ "GetPrefabInfo": {
+  "desc": "获取预制体信息",
+  "mark": "🟢"
+ },
+ "AllSound": {
+  "desc": "所有音效",
+  "mark": "🟢"
+ },
+ "AllAttackType": {
+  "desc": "所有攻击类型",
+  "mark": "🟢"
+ },
+ "AllStatus": {
+  "desc": "所有状态",
+  "mark": "🟢"
+ },
+ "SetLastCreateCreatureId": {
+  "desc": "设置最后创建生物ID",
+  "mark": "🟢"
+ },
+ "SetLastCreateBlockId": {
+  "desc": "设置最后创建方块ID",
+  "mark": "🟢"
+ },
+ "GetPlayerId": {
+  "desc": "获取玩家ID",
+  "mark": "🟢"
+ },
+ "GetMobId": {
+  "desc": "获取生物ID",
+  "mark": "🟢"
+ },
+ "ToPlayerId": {
+  "desc": "转玩家ID",
+  "mark": "🟢"
+ },
+ "ToMobId": {
+  "desc": "转生物ID",
+  "mark": "🟢"
+ },
+ "PrintTag": {
+  "desc": "打印标签",
+  "mark": "🟢"
+ },
+ "GetWorld": {
+  "desc": "获取世界",
+  "mark": "🟢"
+ },
+ "GetUIObject": {
+  "desc": "获取UI对象",
+  "mark": "🟢"
+ },
+ "GetEffectParams": {
+  "desc": "获取特效参数",
+  "mark": "🟢"
+ },
+ "GetAttrVal": {
+  "desc": "获取属性值",
+  "mark": "🟢"
+ },
+ "GetAreaBlockTypes": {
+  "desc": "获取区域内方块类型",
+  "mark": "✅"
+ },
+ "GetAreaRectRange": {
+  "desc": "获取区域矩形范围",
+  "mark": "✅"
+ },
+ "CreateAreaRectByLen": {
+  "desc": "按长度创建矩形区域",
+  "mark": "🟢"
+ },
+ "FillBlockAreaRange": {
+  "desc": "填充区域范围方块",
+  "mark": "✅"
+ },
+ "CloneAreaRange": {
+  "desc": "克隆区域范围",
+  "mark": "✅"
+ },
+ "GetAllObjsInAreaRange": {
+  "desc": "获取区域范围内的所有对象",
+  "mark": "✅"
+ },
+ "GetRelativeActors": {
+  "desc": "获取相对角色",
+  "mark": "✅"
+ },
+ "GetBlockNum": {
+  "desc": "获取方块数量",
+  "mark": "✅"
+ },
+ "CreateAreaRectByRange": {
+  "desc": "按范围创建矩形区域",
+  "mark": "✅"
+ },
+ "CreateAreaPrefab": {
+  "desc": "创建区域预制体",
+  "mark": "✅"
+ },
+ "GetAreaUuidByObjId": {
+  "desc": "通过对象ID获取区域UUID",
+  "mark": "✅"
+ },
+ "DestroyArea": {
+  "desc": "销毁区域",
+  "mark": "✅"
+ },
+ "GetAreaCenter": {
+  "desc": "获取区域中心",
+  "mark": "✅"
+ },
+ "GetAreaRectLength": {
+  "desc": "获取区域矩形长度",
+  "mark": "✅"
+ },
+ "CloneAreaBlock": {
+  "desc": "克隆区域方块",
+  "mark": "✅"
+ },
+ "GetAllPlayersInAreaRange": {
+  "desc": "获取区域范围内所有玩家",
+  "mark": "✅"
+ },
+ "GetAllCreaturesInAreaRange": {
+  "desc": "获取区域范围内所有生物",
+  "mark": "✅"
+ },
+ "ClearAllBlockAreaRange": {
+  "desc": "清除区域范围内的所有方块",
+  "mark": "✅"
+ },
+ "ReplaceAreaRangeBlock": {
+  "desc": "替换区域范围方块",
+  "mark": "✅"
+ },
+ "GetRandomAirPos": {
+  "desc": "获取随机空气位置",
+  "mark": "✅"
+ },
+ "CheckRangeCanPlace": {
+  "desc": "检查范围是否可放置",
+  "mark": "✅"
+ },
+ "AddGraphicsListenParam": {
+  "desc": "添加图文信息监听参数",
+  "mark": "🟢"
+ },
+ "StartBackwardTimer": {
+  "desc": "开始倒计时器",
+  "mark": "✅"
+ },
+ "StartForwardTimer": {
+  "desc": "开始正计时器",
+  "mark": "✅"
+ },
+ "PauseTimer": {
+  "desc": "暂停计时器",
+  "mark": "✅"
+ },
+ "ResumeTimer": {
+  "desc": "恢复计时器",
+  "mark": "✅"
+ },
+ "ChangeTimerTime": {
+  "desc": "修改计时器时间",
+  "mark": "✅"
+ },
+ "ShowTimerWnd": {
+  "desc": "显示计时器窗口",
+  "mark": "✅"
+ },
+ "HideTimerWnd": {
+  "desc": "隐藏计时器窗口",
+  "mark": "✅"
+ },
+ "StopTimer": {
+  "desc": "停止计时器",
+  "mark": "✅"
+ },
+ "GetTimerTime": {
+  "desc": "获取计时器时间",
+  "mark": "✅"
+ },
+ "IsExist": {
+  "desc": "是否存在",
+  "mark": "✅"
+ },
+ "CreateTimer": {
+  "desc": "创建计时器",
+  "mark": "✅"
+ },
+ "DeleteTimer": {
+  "desc": "删除计时器",
+  "mark": "✅"
+ },
+ "GetAttr": {
+  "desc": "获取属性",
+  "mark": "✅"
+ },
+ "RandomProjectileID": {
+  "desc": "随机投射物ID",
+  "mark": "✅"
+ },
+ "GetItemDesc": {
+  "desc": "获取道具描述",
+  "mark": "✅"
+ },
+ "RandomItemID": {
+  "desc": "随机道具ID",
+  "mark": "✅"
+ },
+ "GetItemName": {
+  "desc": "获取道具名称",
+  "mark": "✅"
+ },
+ "GetCustomGunAttr": {
+  "desc": "获取自定义枪械属性",
+  "mark": "✅"
+ },
+ "CreateGunInWorld": {
+  "desc": "在世界中创建枪械",
+  "mark": "✅"
+ },
+ "CreateItemInstInWorld": {
+  "desc": "在世界中创建道具实例",
+  "mark": "✅"
+ },
+ "GetEquipItemGridID": {
+  "desc": "获取装备道具格子ID",
+  "mark": "✅"
+ },
+ "ModifyGunAttribute": {
+  "desc": "修改枪械属性",
+  "mark": "✅"
+ },
+ "GetGunAttribute": {
+  "desc": "获取枪械属性",
+  "mark": "✅"
+ },
+ "GetGunPrefabAttribute": {
+  "desc": "获取枪械预制体属性",
+  "mark": "✅"
+ },
+ "GetItemIdByInstanceId": {
+  "desc": "通过实例ID获取道具ID",
+  "mark": "✅"
+ },
+ "GetResIdByInstanceId": {
+  "desc": "通过实例ID获取资源ID",
+  "mark": "🟢"
+ },
+ "AddSubModelPart": {
+  "desc": "添加子模型部件",
+  "mark": "✅"
+ },
+ "DeleteSubModelPart": {
+  "desc": "删除子模型部件",
+  "mark": "✅"
+ },
+ "ReplaceSubModelPart": {
+  "desc": "替换子模型部件",
+  "mark": "✅"
+ },
+ "SetStringCustomData": {
+  "desc": "设置字符串自定义数据",
+  "mark": "✅"
+ },
+ "SetBoolCustomData": {
+  "desc": "设置布尔自定义数据",
+  "mark": "✅"
+ },
+ "SetNumberCustomData": {
+  "desc": "设置数字自定义数据",
+  "mark": "✅"
+ },
+ "SetObjCustomData": {
+  "desc": "设置对象自定义数据",
+  "mark": "✅"
+ },
+ "SetArrayCustomData": {
+  "desc": "设置数组自定义数据",
+  "mark": "✅"
+ },
+ "GetStringCustomData": {
+  "desc": "获取字符串自定义数据",
+  "mark": "✅"
+ },
+ "GetBoolCustomData": {
+  "desc": "获取布尔自定义数据",
+  "mark": "✅"
+ },
+ "GetNumberCustomData": {
+  "desc": "获取数字自定义数据",
+  "mark": "✅"
+ },
+ "GetObjCustomData": {
+  "desc": "获取对象自定义数据",
+  "mark": "✅"
+ },
+ "GetArrayCustomData": {
+  "desc": "获取数组自定义数据",
+  "mark": "✅"
+ },
+ "GetCraftIDNum": {
+  "desc": "获取合成配方ID数量",
+  "mark": "✅"
+ },
+ "GetCraftMaterialAndNum": {
+  "desc": "获取合成材料及数量",
+  "mark": "✅"
+ },
+ "GetGridAttr": {
+  "desc": "获取格子属性",
+  "mark": "✅"
+ },
+ "GetItemInstFacade": {
+  "desc": "获取道具实例外观",
+  "mark": "✅"
+ },
+ "GetTags": {
+  "desc": "获取标签",
+  "mark": "✅"
+ },
+ "GetBlockSettingAttState": {
+  "desc": "获取方块设置属性状态",
+  "mark": "✅"
+ },
+ "SetBlockSettingAttState": {
+  "desc": "设置方块设置属性状态",
+  "mark": "✅"
+ },
+ "SetBlockSwitchStatus": {
+  "desc": "设置方块开关状态",
+  "mark": "✅"
+ },
+ "RandomBlockID": {
+  "desc": "随机方块ID",
+  "mark": "✅"
+ },
+ "GetBlockDefName": {
+  "desc": "获取方块定义名称",
+  "mark": "✅"
+ },
+ "GetBlockDefDesc": {
+  "desc": "获取方块定义描述",
+  "mark": "✅"
+ },
+ "ReplaceBlock": {
+  "desc": "替换方块",
+  "mark": "✅"
+ },
+ "GetBlockDir": {
+  "desc": "获取方块朝向",
+  "mark": "✅"
+ },
+ "PlaceBlock": {
+  "desc": "放置方块",
+  "mark": "✅"
+ },
+ "IsSolidBlock": {
+  "desc": "是否为实心方块",
+  "mark": "✅"
+ },
+ "IsLiquidBlock": {
+  "desc": "是否为液体方块",
+  "mark": "✅"
+ },
+ "IsAirBlock": {
+  "desc": "是否为空气方块",
+  "mark": "✅"
+ },
+ "PlayCrackEffect": {
+  "desc": "播放裂纹特效",
+  "mark": "✅"
+ },
+ "PlayDestroyEffect": {
+  "desc": "播放销毁特效",
+  "mark": "✅"
+ },
+ "GetBlockDropItemType": {
+  "desc": "获取方块掉落物类型",
+  "mark": "✅"
+ },
+ "GetBlockDropExp": {
+  "desc": "获取方块掉落经验",
+  "mark": "✅"
+ },
+ "GetBlockPowerStatus": {
+  "desc": "获取方块电力状态",
+  "mark": "✅"
+ },
+ "MakeflotageText": {
+  "desc": "制作飘浮文字",
+  "mark": "✅"
+ },
+ "MakeGraphicsArrowToActor": {
+  "desc": "制作指向角色的箭头图文",
+  "mark": "✅"
+ },
+ "MakeGraphicsLineToActor": {
+  "desc": "制作指向角色的线图文",
+  "mark": "✅"
+ },
+ "MakeGraphicsSurfaceToActor": {
+  "desc": "制作指向角色的面图文",
+  "mark": "✅"
+ },
+ "MakeGraphicsImage": {
+  "desc": "制作图片图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsTxtByPos": {
+  "desc": "在坐标创建文字图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsArrowByPosToActor": {
+  "desc": "创建坐标指向角色的箭头图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsArrowByPosToPos": {
+  "desc": "创建坐标指向坐标的箭头图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsLineByPosToActor": {
+  "desc": "创建坐标指向角色的线图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsLineByPosToPos": {
+  "desc": "创建坐标指向坐标的线图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsSurfaceByPosToActor": {
+  "desc": "创建坐标指向角色的面图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsSurfaceByPosToPos": {
+  "desc": "创建坐标指向坐标的面图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsImageByPos": {
+  "desc": "在坐标创建图片图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsTxtByActor": {
+  "desc": "在角色创建文字图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsArrowByActorToActor": {
+  "desc": "创建角色指向角色的箭头图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsArrowByActorToPos": {
+  "desc": "创建角色指向坐标的箭头图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsLineByActorToActor": {
+  "desc": "创建角色指向角色的线图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsLineByActorToPos": {
+  "desc": "创建角色指向坐标的线图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsSurfaceByActorToActor": {
+  "desc": "创建角色指向角色的面图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsSurfaceByActorToPos": {
+  "desc": "创建角色指向坐标的面图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsImageByActor": {
+  "desc": "在角色创建图片图文",
+  "mark": "✅"
+ },
+ "CreateflotageTextByPos": {
+  "desc": "在坐标创建飘浮文字",
+  "mark": "✅"
+ },
+ "CreateflotageTextByActor": {
+  "desc": "在角色创建飘浮文字",
+  "mark": "✅"
+ },
+ "CreateGraphicsProgressByPos": {
+  "desc": "在坐标创建进度图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsProgressByActor": {
+  "desc": "在角色创建进度图文",
+  "mark": "✅"
+ },
+ "CreateGraphicsNavPathByActorToPos": {
+  "desc": "创建角色到坐标的导航路径图文",
+  "mark": "✅"
+ },
+ "MakeGraphicsText": {
+  "desc": "制作文字图文",
+  "mark": "✅"
+ },
+ "MakeGraphicsProgress": {
+  "desc": "制作进度图文",
+  "mark": "✅"
+ },
+ "UpdateGraphicsTextById": {
+  "desc": "按ID更新图文文字",
+  "mark": "✅"
+ },
+ "UpdateGraphicsProgressById": {
+  "desc": "按ID更新图文进度",
+  "mark": "✅"
+ },
+ "ReplaceAllGraphics": {
+  "desc": "替换所有图文",
+  "mark": "✅"
+ },
+ "CreateBrushByPos": {
+  "desc": "在坐标创建画笔",
+  "mark": "✅"
+ },
+ "GetItemIcon": {
+  "desc": "获取道具图标",
+  "mark": "✅"
+ },
+ "GetMonsterObjIcon": {
+  "desc": "获取生物对象图标",
+  "mark": "✅"
+ },
+ "GetMonsterIcon": {
+  "desc": "获取生物图标",
+  "mark": "✅"
+ },
+ "GetBlockIcon": {
+  "desc": "获取方块图标",
+  "mark": "✅"
+ },
+ "GetStatusIcon": {
+  "desc": "获取状态图标",
+  "mark": "✅"
+ },
+ "GetRoleIcon": {
+  "desc": "获取角色图标",
+  "mark": "✅"
+ },
+ "GetRoleHeadIcon": {
+  "desc": "获取角色头像图标",
+  "mark": "✅"
+ },
+ "GetShortcutIcon": {
+  "desc": "获取快捷栏图标",
+  "mark": "✅"
+ },
+ "SetBeaconMapType": {
+  "desc": "设置信标地图类型",
+  "mark": "🟢"
+ },
+ "SendChat": {
+  "desc": "发送聊天消息",
+  "mark": "🟢"
+ },
+ "SendSystemMsg": {
+  "desc": "发送系统消息",
+  "mark": "✅"
+ },
+ "GetRidingActorObjId": {
+  "desc": "获取骑乘角色对象ID",
+  "mark": "✅"
+ },
+ "GetFaceDirection": {
+  "desc": "获取面部朝向",
+  "mark": "✅"
+ },
+ "GetActionAttrState": {
+  "desc": "获取动作属性状态",
+  "mark": "🟢"
+ },
+ "RandomFacadeID": {
+  "desc": "随机外观ID",
+  "mark": "✅"
+ },
+ "GetItemId": {
+  "desc": "获取道具ID",
+  "mark": "✅"
+ },
+ "GetEyeHeight": {
+  "desc": "获取眼睛高度",
+  "mark": "✅"
+ },
+ "GetDropItemNum": {
+  "desc": "获取掉落物数量",
+  "mark": "✅"
+ },
+ "IsPlayer": {
+  "desc": "是否为玩家",
+  "mark": "✅"
+ },
+ "SetImmuneType": {
+  "desc": "设置免疫类型",
+  "mark": "✅"
+ },
+ "GetCmpBaseState": {
+  "desc": "获取组件基础状态",
+  "mark": "🟢"
+ },
+ "SetActorPermissions": {
+  "desc": "设置角色权限",
+  "mark": "✅"
+ },
+ "GetActorPermissions": {
+  "desc": "获取角色权限",
+  "mark": "✅"
+ },
+ "SetActionAttrState": {
+  "desc": "设置动作属性状态",
+  "mark": "🟢"
+ },
+ "GetNickName": {
+  "desc": "获取昵称",
+  "mark": "✅"
+ },
+ "GetActorDir": {
+  "desc": "获取角色朝向",
+  "mark": "🟢"
+ },
+ "GetFaceYaw": {
+  "desc": "获取面部偏航角",
+  "mark": "✅"
+ },
+ "GetActorFacade": {
+  "desc": "获取角色外观",
+  "mark": "✅"
+ },
+ "ActorHurt": {
+  "desc": "角色受伤",
+  "mark": "✅"
+ },
+ "GetTeam": {
+  "desc": "获取队伍",
+  "mark": "✅"
+ },
+ "GetDefID": {
+  "desc": "获取定义ID",
+  "mark": "🟢"
+ },
+ "SetFacePitch": {
+  "desc": "设置面部俯仰角",
+  "mark": "✅"
+ },
+ "GetFacePitch": {
+  "desc": "获取面部俯仰角",
+  "mark": "✅"
+ },
+ "TryMoveToActor": {
+  "desc": "尝试移动到角色",
+  "mark": "✅"
+ },
+ "SetFaceDirection": {
+  "desc": "设置面部朝向",
+  "mark": "✅"
+ },
+ "GetActorMovementMode": {
+  "desc": "获取角色移动模式",
+  "mark": "✅"
+ },
+ "MountActor": {
+  "desc": "骑乘角色",
+  "mark": "✅"
+ },
+ "DisMountActor": {
+  "desc": "解除骑乘",
+  "mark": "✅"
+ },
+ "SetMountActorAttr": {
+  "desc": "设置骑乘角色属性",
+  "mark": "🟢"
+ },
+ "PickupActor": {
+  "desc": "拾取角色",
+  "mark": "✅"
+ },
+ "TryPickupActorForward": {
+  "desc": "尝试向前拾取角色",
+  "mark": "✅"
+ },
+ "DropActor": {
+  "desc": "放下角色",
+  "mark": "✅"
+ },
+ "EscapePickup": {
+  "desc": "逃脱拾取",
+  "mark": "✅"
+ },
+ "AddHp": {
+  "desc": "增加生命值",
+  "mark": "✅"
+ },
+ "GetMaxHP": {
+  "desc": "获取最大生命值",
+  "mark": "✅"
+ },
+ "RotateFaceToActor": {
+  "desc": "面部转向角色",
+  "mark": "✅"
+ },
+ "GetCurMapId": {
+  "desc": "获取当前地图ID",
+  "mark": "🟢"
+ },
+ "GetObjWorldId": {
+  "desc": "获取对象世界ID",
+  "mark": "✅"
+ },
+ "SetBtreeBBvalue": {
+  "desc": "设置行为树黑板值",
+  "mark": "🟢"
+ },
+ "GetBtreeBBvalue": {
+  "desc": "获取行为树黑板值",
+  "mark": "🟢"
+ },
+ "GetDropItemInstanceId": {
+  "desc": "获取掉落物实例ID",
+  "mark": "✅"
+ },
+ "SetAblePick": {
+  "desc": "设置可拾取",
+  "mark": "✅"
+ },
+ "GetEntityFacade": {
+  "desc": "获取实体外观",
+  "mark": "✅"
+ },
+ "GetMotion": {
+  "desc": "获取动作",
+  "mark": "✅"
+ },
+ "HasActor": {
+  "desc": "是否有角色",
+  "mark": "🟢"
+ },
+ "SetBeHurtTarget": {
+  "desc": "设置受伤目标",
+  "mark": "✅"
+ },
+ "Jump": {
+  "desc": "跳跃",
+  "mark": "✅"
+ },
+ "PickupItem": {
+  "desc": "拾取道具",
+  "mark": "✅"
+ },
+ "CompareMainModel": {
+  "desc": "比较主模型",
+  "mark": "✅"
+ },
+ "GetPickupObjID": {
+  "desc": "获取拾取对象ID",
+  "mark": "✅"
+ },
+ "HasTags": {
+  "desc": "是否拥有标签",
+  "mark": "✅"
+ },
+ "AddTags": {
+  "desc": "添加标签",
+  "mark": "✅"
+ },
+ "RemoveTags": {
+  "desc": "移除标签",
+  "mark": "✅"
+ },
+ "ClearTags": {
+  "desc": "清除标签",
+  "mark": "✅"
+ },
+ "EmitByShooter": {
+  "desc": "由发射者发射",
+  "mark": "🟢"
+ },
+ "EmitByShooterTarget": {
+  "desc": "由发射者向目标发射",
+  "mark": "🟢"
+ },
+ "EmitByShooterTargetPos": {
+  "desc": "由发射者向目标坐标发射",
+  "mark": "🟢"
+ },
+ "TriggerSkillCall": {
+  "desc": "触发技能调用",
+  "mark": "🟢"
+ },
+ "RandomActorID": {
+  "desc": "随机角色ID",
+  "mark": "✅"
+ },
+ "SetTameTarget": {
+  "desc": "设置驯服目标",
+  "mark": "✅"
+ },
+ "GetActorID": {
+  "desc": "获取角色ID",
+  "mark": "✅"
+ },
+ "ReplaceActor": {
+  "desc": "替换角色",
+  "mark": "✅"
+ },
+ "GetTamedOwnerID": {
+  "desc": "获取驯服者ID",
+  "mark": "✅"
+ },
+ "SetAIActive": {
+  "desc": "设置AI激活",
+  "mark": "🟢"
+ },
+ "ChangeAI": {
+  "desc": "更换AI",
+  "mark": "✅"
+ },
+ "GetActorName": {
+  "desc": "获取角色名称",
+  "mark": "✅"
+ },
+ "GetMonsterDefLevelExp": {
+  "desc": "获取生物定义等级经验",
+  "mark": "✅"
+ },
+ "SetMonsterDefLevelExp": {
+  "desc": "设置生物定义等级经验",
+  "mark": "✅"
+ },
+ "CanSee": {
+  "desc": "能否看见",
+  "mark": "✅"
+ },
+ "GetDropItemInfo": {
+  "desc": "获取掉落物信息",
+  "mark": "✅"
+ },
+ "GetMonsterDefName": {
+  "desc": "获取生物定义名称",
+  "mark": "✅"
+ },
+ "StandReportEvent": {
+  "desc": "上报事件",
+  "mark": "✅"
+ },
+ "ReviveToPos": {
+  "desc": "复活到坐标",
+  "mark": "✅"
+ },
+ "GetAimPos": {
+  "desc": "获取瞄准位置",
+  "mark": "✅"
+ },
+ "OpenUIView": {
+  "desc": "打开UI界面",
+  "mark": "✅"
+ },
+ "OpenBoxByPos": {
+  "desc": "在坐标处打开箱子",
+  "mark": "✅"
+ },
+ "GetCurToolID": {
+  "desc": "获取当前工具ID",
+  "mark": "✅"
+ },
+ "GetHostUin": {
+  "desc": "获取主机QQ号",
+  "mark": "✅"
+ },
+ "SetCameraPosTransformTo": {
+  "desc": "设置相机位置变换到",
+  "mark": "✅"
+ },
+ "SetCameraRotTransformTo": {
+  "desc": "设置相机旋转变换到",
+  "mark": "✅"
+ },
+ "CheckActionAttrState": {
+  "desc": "检查动作属性状态",
+  "mark": "🟢"
+ },
+ "IsEquipByResID": {
+  "desc": "是否装备该资源ID",
+  "mark": "✅"
+ },
+ "IsHandWeaponSpellEnhancementActive": {
+  "desc": "手持武器法术强化是否激活",
+  "mark": "✅"
+ },
+ "SetCameraRotTransformBy": {
+  "desc": "设置相机旋转变换",
+  "mark": "✅"
+ },
+ "SetCameraFovTransformBy": {
+  "desc": "设置相机视野变换",
+  "mark": "✅"
+ },
+ "HideUIView": {
+  "desc": "隐藏UI界面",
+  "mark": "✅"
+ },
+ "SetCameraPosTransformBy": {
+  "desc": "设置相机位置变换",
+  "mark": "✅"
+ },
+ "SetCameraFovTransformTo": {
+  "desc": "设置相机视野变换到",
+  "mark": "✅"
+ },
+ "GetNickname": {
+  "desc": "获取昵称",
+  "mark": "✅"
+ },
+ "ItemSkillCDEnter": {
+  "desc": "道具技能冷却开始",
+  "mark": "✅"
+ },
+ "ItemSkillCDDone": {
+  "desc": "道具技能冷却结束",
+  "mark": "✅"
+ },
+ "SetGameResults": {
+  "desc": "设置游戏结果",
+  "mark": "✅"
+ },
+ "ForceOpenBoxUI": {
+  "desc": "强制打开箱子界面",
+  "mark": "✅"
+ },
+ "GetCurShotcut": {
+  "desc": "获取当前快捷栏",
+  "mark": "🟢"
+ },
+ "GetShotcutIndex": {
+  "desc": "获取快捷栏索引",
+  "mark": "✅"
+ },
+ "SetItemAttAction": {
+  "desc": "设置道具附加动作",
+  "mark": "✅"
+ },
+ "GetAimDir": {
+  "desc": "获取瞄准方向",
+  "mark": "✅"
+ },
+ "GetRentCloudServerOwner": {
+  "desc": "获取租用云服务器所有者",
+  "mark": "✅"
+ },
+ "RotateCameraToActor": {
+  "desc": "旋转相机朝向角色",
+  "mark": "✅"
+ },
+ "ChangPlayerMoveType": {
+  "desc": "改变玩家移动类型",
+  "mark": "✅"
+ },
+ "RemovePlayer": {
+  "desc": "移除玩家",
+  "mark": "✅"
+ },
+ "GetBuffDefName": {
+  "desc": "获取状态效果定义名称",
+  "mark": "✅"
+ },
+ "GetBuffDefDesc": {
+  "desc": "获取状态效果定义描述",
+  "mark": "✅"
+ },
+ "ClearAllGoodBuff": {
+  "desc": "清除所有增益状态",
+  "mark": "✅"
+ },
+ "ClearAllBadBuff": {
+  "desc": "清除所有减益状态",
+  "mark": "✅"
+ },
+ "ClearAllBuff": {
+  "desc": "清除所有状态",
+  "mark": "✅"
+ },
+ "GetBuffList": {
+  "desc": "获取状态效果列表",
+  "mark": "✅"
+ },
+ "GetBuffNumByBuffid": {
+  "desc": "按状态ID获取状态数量",
+  "mark": "✅"
+ },
+ "CalcDirectionByYawAngle": {
+  "desc": "通过偏航角计算方向",
+  "mark": "✅"
+ },
+ "CalcDirectionByCoord": {
+  "desc": "通过坐标计算方向",
+  "mark": "✅"
+ },
+ "GetHours": {
+  "desc": "获取小时",
+  "mark": "✅"
+ },
+ "RandomParticleEffectID": {
+  "desc": "随机粒子特效ID",
+  "mark": "✅"
+ },
+ "RandomSoundID": {
+  "desc": "随机音效ID",
+  "mark": "✅"
+ },
+ "GetDateFromTime": {
+  "desc": "从时间获取日期",
+  "mark": "✅"
+ },
+ "GetPlayerTotal": {
+  "desc": "获取玩家总数",
+  "mark": "✅"
+ },
+ "GetTimeFromDateString": {
+  "desc": "从日期字符串获取时间",
+  "mark": "🟢"
+ },
+ "GetDateStringFromTime": {
+  "desc": "从时间获取日期字符串",
+  "mark": "🟢"
+ },
+ "CalcDirectionByAngle": {
+  "desc": "通过角度计算方向",
+  "mark": "✅"
+ },
+ "CalcDirectionByYawDirection": {
+  "desc": "通过偏航方向计算方向",
+  "mark": "✅"
+ },
+ "GetGravity": {
+  "desc": "获取重力",
+  "mark": "✅"
+ },
+ "RandomWeatherID": {
+  "desc": "随机天气ID",
+  "mark": "✅"
+ },
+ "CalcDistance": {
+  "desc": "计算距离",
+  "mark": "✅"
+ },
+ "StopSoundEffectOnPos": {
+  "desc": "停止坐标处音效",
+  "mark": "✅"
+ },
+ "SpawnProjectile": {
+  "desc": "生成投射物",
+  "mark": "✅"
+ },
+ "GetLocalDate": {
+  "desc": "获取本地日期",
+  "mark": "✅"
+ },
+ "SpawnCreature": {
+  "desc": "生成生物",
+  "mark": "✅"
+ },
+ "PlaySoundEffectOnPos": {
+  "desc": "在坐标处播放音效",
+  "mark": "✅"
+ },
+ "GetGroupWeather": {
+  "desc": "获取群组天气",
+  "mark": "✅"
+ },
+ "GetLocalDateString": {
+  "desc": "获取本地日期字符串",
+  "mark": "✅"
+ },
+ "GetServerDate": {
+  "desc": "获取服务器日期",
+  "mark": "✅"
+ },
+ "GetServerDateString": {
+  "desc": "获取服务器日期字符串",
+  "mark": "🟢"
+ },
+ "SetGroupWeather": {
+  "desc": "设置群组天气",
+  "mark": "✅"
+ },
+ "GetDay": {
+  "desc": "获取白天",
+  "mark": "✅"
+ },
+ "SpawnProjectileByDir": {
+  "desc": "按方向生成投射物",
+  "mark": "✅"
+ },
+ "SetWorldCreateMobRule": {
+  "desc": "设置世界生成生物规则",
+  "mark": "✅"
+ },
+ "GetWorldCreateMobRule": {
+  "desc": "获取世界生成生物规则",
+  "mark": "✅"
+ },
+ "SetMobSpawnDensity": {
+  "desc": "设置生物生成密度",
+  "mark": "✅"
+ },
+ "SetPlantGrowRate": {
+  "desc": "设置植物生长速度",
+  "mark": "✅"
+ },
+ "SetMidJoin": {
+  "desc": "设置中途加入",
+  "mark": "✅"
+ },
+ "GetGameMode": {
+  "desc": "获取游戏模式",
+  "mark": "✅"
+ },
+ "FindCanSpawnMobPosList": {
+  "desc": "查找可生成生物坐标列表",
+  "mark": "✅"
+ },
+ "FindNearestPlayerByPos": {
+  "desc": "查找最近玩家",
+  "mark": "✅"
+ },
+ "IsDaytime": {
+  "desc": "是否为白天",
+  "mark": "✅"
+ },
+ "GetBiomeType": {
+  "desc": "获取生物群系类型",
+  "mark": "✅"
+ },
+ "FindEcosystem": {
+  "desc": "查找生态系统",
+  "mark": "✅"
+ },
+ "GetHostWorldId": {
+  "desc": "获取主机世界ID",
+  "mark": "✅"
+ },
+ "AddGravity": {
+  "desc": "增加重力",
+  "mark": "✅"
+ },
+ "EmitByPosition": {
+  "desc": "按位置发射",
+  "mark": "🟢"
+ },
+ "EmitByPositionTargetPos": {
+  "desc": "按位置发射到目标坐标",
+  "mark": "🟢"
+ },
+ "EmitByPositionTarget": {
+  "desc": "按位置发射到目标",
+  "mark": "🟢"
+ },
+ "CreatePlanet": {
+  "desc": "创建星球",
+  "mark": "🟢"
+ },
+ "PreloadPlanet": {
+  "desc": "预加载星球",
+  "mark": "🟢"
+ },
+ "TeleportToPlanet": {
+  "desc": "传送到星球",
+  "mark": "🟢"
+ },
+ "ReleasePreloadedPlanet": {
+  "desc": "释放预加载星球",
+  "mark": "🟢"
+ },
+ "ClearContainer": {
+  "desc": "清空容器",
+  "mark": "✅"
+ },
+ "AddItemToContainer": {
+  "desc": "添加道具到容器",
+  "mark": "✅"
+ },
+ "RemoveContainerItemByID": {
+  "desc": "按ID移除容器道具",
+  "mark": "✅"
+ },
+ "CheckStorage": {
+  "desc": "检查储物",
+  "mark": "✅"
+ },
+ "CheckStorageEmptyGrid": {
+  "desc": "检查储物空格子",
+  "mark": "✅"
+ },
+ "GetStorageItem": {
+  "desc": "获取储物道具",
+  "mark": "✅"
+ },
+ "AddStorageItem": {
+  "desc": "添加储物道具",
+  "mark": "✅"
+ },
+ "RemoveStorageItemByID": {
+  "desc": "按ID移除储物道具",
+  "mark": "✅"
+ },
+ "RemoveStorageItemByIndex": {
+  "desc": "按索引移除储物道具",
+  "mark": "✅"
+ },
+ "AddWorldStorageItems": {
+  "desc": "添加世界储物道具",
+  "mark": "✅"
+ },
+ "GetStorageItemInstanceId": {
+  "desc": "获取储物道具实例ID",
+  "mark": "✅"
+ },
+ "GetAllStorageItemInstanceIds": {
+  "desc": "获取所有储物道具实例ID",
+  "mark": "✅"
+ },
+ "SwapContainerItem": {
+  "desc": "交换容器道具",
+  "mark": "✅"
+ },
+ "GetGridItemName": {
+  "desc": "获取格子道具名称",
+  "mark": "✅"
+ },
+ "CalcSpaceNumForItem": {
+  "desc": "计算道具所需空间",
+  "mark": "✅"
+ },
+ "ClearPack": {
+  "desc": "清空背包",
+  "mark": "✅"
+ },
+ "SwapGridItem": {
+  "desc": "交换格子道具",
+  "mark": "✅"
+ },
+ "CreateItem": {
+  "desc": "创建道具",
+  "mark": "✅"
+ },
+ "DiscardItem": {
+  "desc": "丢弃道具",
+  "mark": "✅"
+ },
+ "GetItemNumByBackpackBar": {
+  "desc": "获取背包栏道具数量",
+  "mark": "✅"
+ },
+ "RemoveGridItemByItemID": {
+  "desc": "按道具ID移除格子道具",
+  "mark": "✅"
+ },
+ "HasItemByBackpackBar": {
+  "desc": "背包栏是否有道具",
+  "mark": "✅"
+ },
+ "GetItemNum": {
+  "desc": "获取道具数量",
+  "mark": "✅"
+ },
+ "ClearAllPack": {
+  "desc": "清空所有背包",
+  "mark": "✅"
+ },
+ "GetAllBackPackInstanceIds": {
+  "desc": "获取所有背包实例ID",
+  "mark": "✅"
+ },
+ "CreateGunInBackpack": {
+  "desc": "在背包创建枪械",
+  "mark": "✅"
+ },
+ "GetInstIdByGridIndex": {
+  "desc": "按格子索引获取实例ID",
+  "mark": "✅"
+ },
+ "GetGunInstIdInBackpack": {
+  "desc": "获取背包中枪械实例ID",
+  "mark": "✅"
+ },
+ "IsLock": {
+  "desc": "是否锁定",
+  "mark": "✅"
+ },
+ "SetGridAttr": {
+  "desc": "设置格子属性",
+  "mark": "✅"
+ },
+ "GetCfgIdByAssetId": {
+  "desc": "通过资源ID获取配置ID",
+  "mark": "✅"
+ },
+ "SetDataListValue": {
+  "desc": "设置数据列表值",
+  "mark": "🟢"
+ },
+ "GetDataListByKey": {
+  "desc": "按键获取数据列表",
+  "mark": "✅"
+ },
+ "GetRoomID": {
+  "desc": "获取房间ID",
+  "mark": "✅"
+ },
+ "GetShopItemInfo": {
+  "desc": "获取商店道具信息",
+  "mark": "🟢"
+ },
+ "PlayForAll": {
+  "desc": "为所有人播放",
+  "mark": "✅"
+ },
+ "GetPlayerState": {
+  "desc": "获取玩家状态",
+  "mark": "✅"
+ },
+ "IsAllFinished": {
+  "desc": "是否全部完成",
+  "mark": "✅"
+ }
+}

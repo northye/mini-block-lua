@@ -9,9 +9,11 @@
 ## ✨ 功能
 
 - 🧩 **积木式编程**：拖拽积木拼接，实时生成 Lua 代码
-- 📦 **迷你世界 API 全覆盖**：22 个服务模块（Block / Player / Actor / GameObject / World / Timer / Item / CustomUI / Data / Array / Map …），包含 600+ 个接口积木
-- 🗂️ **二级分类工具箱**：`事件`（游戏 / 玩家 / 方块 / 界面 / 特效 / 对象 / 角色 / 投掷物 / 掉落物…）与 `函数库`（按 22 个模块分组的子分类）
+- 📦 **迷你世界 API 全覆盖**：47 个模块、**897 个可用接口**（Player / Actor / World / CustomUI / Model / Block / Backpack / Item / Graphics / GameObject / Trigger / Area / BlockObject …），每个接口含**参数类型、返回类型、中文说明、用法示例**
+- 🗂️ **二级分类工具箱**：`事件`（游戏 / 玩家 / 方块 / 界面 / 特效 / 对象 / 角色 / 投掷物 / 掉落物…）与 `函数库`（按 47 个模块分组的子分类，标注 服务/组件/对象 类型）
 - 🇨🇳 **全中文界面**：所有积木、模块、函数、事件、参数、枚举均翻译为中文标签（鼠标悬停可查看完整中文说明）
+- 🛡️ **权限标注**：接口权限一目了然 —— ✅/🟢 全员可用、⚠️🟡 权限不足（普通地图可能失败）、🚫 受限/禁用
+- 📖 **官方文档标注**：W=官方文档收录、H=解析补充（悬停可见）
 - ⚡ **触发器事件**：172 个 TriggerEvent 事件积木（玩家点击方块、进入游戏、按键、方块事件、UI 事件…），自动生成 `self:AddTriggerEvent(...)`
 - 🔢 **101 个枚举**：FaceDir、WorldType、KeyCode、RoleAttr、BiomeType… 以下拉框选择（显示中文说明）
 - 🔍 **迷你世界 ID 库**：27,466 个官方 ID（道具/方块、生物、状态、皮肤、附魔、动作、特效、坐骑技能、模型、法术…），按 13 个分类，可搜索名称或 ID，一键复制 ID 或 名称(ID)（数据来自 [sjy1218.com ID 查询](https://www.sjy1218.com/idqianru)）
@@ -54,11 +56,14 @@ npm run dist
 
 ```
 mini-block-lua/
-├─ docs/                 # 从迷你世界Wiki下载的API文档 + api_data.json（解析后的API数据）
+├─ docs/                 # 从迷你世界Wiki下载的API文档 + 解析后的API数据
 ├─ tools/
 │  ├─ parse_api.py       # 解析Wiki HTML -> api_data.json
 │  ├─ api_zh.py          # API 中英文翻译词库（模块/函数/参数/事件）
-│  ├─ gen_blocks.py      # api_data.json -> app/custom.js（积木定义 + 二级工具箱）
+│  ├─ parse_api_v2.py    # 解析 迷你世界API全集.txt -> api_v2.json（897接口/47模块）
+│  ├─ parse_api_v2_perm.py  # 解析接口权限 -> api_v2_perm.json
+│  ├─ build_api_v2.py    # 合并 v2接口+权限+事件+枚举 -> api_data_v2.json
+│  ├─ gen_blocks.py      # api_data_v2.json -> app/custom.js（积木定义 + 二级工具箱）
 │  ├─ combine_id_library.py  # 13 个 ID JSON -> docs/id_library.json
 │  └─ gen_id_library_js.py   # docs/id_library.json -> app/id_library.js
 └─ app/                  # Electron 桌面应用
@@ -105,5 +110,6 @@ return Script
 
 - [Google Blockly](https://github.com/google/blockly) — 开源积木编辑器
 - [迷你世界UGC3.0脚本Wiki](https://dev-wiki.mini1.cn/ugc-wiki/) — API 数据来源
+- [8848-009 Mini-World-AI-Assisted-Development-Documentation](https://github.com/8848-009/Mini-World-AI-Assisted-Development-Documentation) — 接口/权限/枚举资料（v1.2）
 - [迷你世界触发器文档](https://dev-wiki.mini1.cn/wiki/683568439e5be60034fc169b) — 积木分类参考
 - [sjy1218.com 迷你世界ID查询](https://www.sjy1218.com/idqianru) — ID 库数据来源
