@@ -15,7 +15,7 @@ from api_zh import (
 )
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(BASE, "docs", "api_data_v2.json")
+DATA = os.path.join(BASE, "docs", "api_data.json")   # 规范文件（8848-009 v1.2 + Wiki）
 OUT = os.path.join(BASE, "app", "custom.js")
 
 # 权限标注 -> 显示前缀 / 提示
@@ -189,7 +189,7 @@ def main():
 
     # ---------- Emit ----------
     out = []
-    out.append("/* AUTO-GENERATED from docs/api_data_v2.json. Do not edit by hand. */")
+    out.append("/* AUTO-GENERATED from docs/api_data.json. Do not edit by hand. */")
     out.append("(function (root) {")
     out.append("  'use strict';")
     out.append("  const eventParams = %s;" % js_str(eventParamOptions))

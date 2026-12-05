@@ -15,7 +15,7 @@
 - 🛡️ **权限标注**：接口权限一目了然 —— ✅/🟢 全员可用、⚠️🟡 权限不足（普通地图可能失败）、🚫 受限/禁用
 - 📖 **官方文档标注**：W=官方文档收录、H=解析补充（悬停可见）
 - ⚡ **触发器事件**：172 个 TriggerEvent 事件积木（玩家点击方块、进入游戏、按键、方块事件、UI 事件…），自动生成 `self:AddTriggerEvent(...)`
-- 🔢 **101 个枚举**：FaceDir、WorldType、KeyCode、RoleAttr、BiomeType… 以下拉框选择（显示中文说明）
+- 🔢 **184 个枚举 / 2534 个常量**：FaceDir、WorldType、KeyCode、RoleAttr、BiomeType、AliveState、AnimMode… 以下拉框选择（显示中文说明，来自 8848-009 v1.2 枚举参考）
 - 🔍 **迷你世界 ID 库**：27,466 个官方 ID（道具/方块、生物、状态、皮肤、附魔、动作、特效、坐骑技能、模型、法术…），按 13 个分类，可搜索名称或 ID，一键复制 ID 或 名称(ID)（数据来自 [sjy1218.com ID 查询](https://www.sjy1218.com/idqianru)）
 - 🔁 **控制流**：if / 循环 / 数学 / 文本 / 变量
 - 📤 **导出**：一键导出 `Script.lua`，直接放入迷你世界脚本组件即可运行
@@ -56,14 +56,15 @@ npm run dist
 
 ```
 mini-block-lua/
-├─ docs/                 # 从迷你世界Wiki下载的API文档 + 解析后的API数据
+├─ docs/                 # 解析后的 API 数据（规范文件 api_data.json + 中间产物）
 ├─ tools/
-│  ├─ parse_api.py       # 解析Wiki HTML -> api_data.json
 │  ├─ api_zh.py          # API 中英文翻译词库（模块/函数/参数/事件）
 │  ├─ parse_api_v2.py    # 解析 迷你世界API全集.txt -> api_v2.json（897接口/47模块）
-│  ├─ parse_api_v2_perm.py  # 解析接口权限 -> api_v2_perm.json
-│  ├─ build_api_v2.py    # 合并 v2接口+权限+事件+枚举 -> api_data_v2.json
-│  ├─ gen_blocks.py      # api_data_v2.json -> app/custom.js（积木定义 + 二级工具箱）
+│  ├─ parse_api_v2_perm.py  # 解析接口权限 -> api_v2_perm.json（1077 处标注）
+│  ├─ parse_api_v2_enums.py # 解析 接口的枚举参考.md -> enums_v2.json（184枚举/2534常量）
+│  ├─ build_api_v2.py    # 合并 接口+权限+事件+枚举 -> docs/api_data.json（规范文件）
+│  ├─ gen_blocks.py      # docs/api_data.json -> app/custom.js（积木定义 + 二级工具箱）
+│  ├─ download_api_v12.py  # 下载 8848-009 的 v1.2 资料压缩包（重试断点续传）
 │  ├─ combine_id_library.py  # 13 个 ID JSON -> docs/id_library.json
 │  └─ gen_id_library_js.py   # docs/id_library.json -> app/id_library.js
 └─ app/                  # Electron 桌面应用
@@ -80,8 +81,11 @@ mini-block-lua/
 ## 🔄 重新生成积木（升级API）
 
 ```bash
-python tools/parse_api.py     # 重新解析 docs/*.html
-python tools/gen_blocks.py    # 重新生成 app/custom.js
+python tools/parse_api_v2.py         # 解析接口全集 -> api_v2.json
+python tools/parse_api_v2_perm.py    # 解析权限标注 -> api_v2_perm.json
+python tools/parse_api_v2_enums.py   # 解析枚举参考 -> enums_v2.json
+python tools/build_api_v2.py         # 合并 -> docs/api_data.json（规范文件）
+python tools/gen_blocks.py           # 生成 app/custom.js
 ```
 
 ## 📜 生成示例
