@@ -150,8 +150,13 @@ function createWindow() {
                 out.varTop = ws.getTopBlocks(true).map(function (b) { return b.type; }).filter(function (t) { return t.indexOf('var') !== -1; });
               }
 
-              // 显式重新生成
+                // 显式重新生成
               if (typeof MiniGenerate === 'function') MiniGenerate();
+
+              // 打开变量模态框（验证 Electron 下可显示）
+              if (window.MiniVars && window.MiniVars.openDialog) window.MiniVars.openDialog('Data', null);
+              out.varModalOpen = !(document.getElementById('varModal') || {}).hidden;
+              out.varModalVisible = (document.getElementById('varModal') || { offsetParent: null }).offsetParent !== null;
 
               out.Blockly = true;
               out.MiniBlockData = true;
@@ -251,6 +256,18 @@ function createWindow() {
                 })()`
               );
               await new Promise(r => setTimeout(r, 500));
+            } catch (_) {}
+          }
+          // 可选：打开「新建变量」模态框（验证 Electron 下自定义对话框可用）
+          if (process.env.MINI_CAPTURE_VARDIALOG) {
+            try {
+              await win.webContents.executeJavaScript(
+                `(() => {
+                  if (window.MiniVars && window.MiniVars.openDialog) window.MiniVars.openDialog('Data.Array', null);
+                  return true;
+                })()`
+              );
+              await new Promise(r => setTimeout(r, 600));
             } catch (_) {}
           }
           const image = await win.webContents.capturePage();

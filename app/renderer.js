@@ -47,32 +47,88 @@
   }
 
   // 新建变量弹窗（默认类型由子分类推断；field 为触发下拉的字段，用于回填）
+  let varDialogCb = null;   // 创建成功后回调（回填下拉字段）
+  let varModalEl = null, varIdInput = null, varOkBtn = null, varCancelBtn = null, varCloseBtn = null;
+
   function openNewVarDialog(sub, field) {
     const defaultType = Object.keys(VAR_TYPE_SUB).find(function (k) { return VAR_TYPE_SUB[k] === sub; }) || '普通';
-    const vid = prompt('请输入变量ID（例如 myScore）：', 'myVar');
-    if (!vid) return;
-    const cleaned = String(vid).trim();
-    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(cleaned)) {
-      alert('变量ID只能使用字母、数字、下划线，且以字母或下划线开头');
+    // 初始化元素（懒加载）
+    if (!varModalEl) {
+      varModalEl = document.getElementById('varModal');
+      varIdInput = document.getElementById('varIdInput');
+      varOkBtn = document.getElementById('varOk');
+      varCancelBtn = document.getElementById('varCancel');
+      varCloseBtn = document.getElementById('varClose');
+    }
+    varDialogCb = field || null;
+    varIdInput.value = '';
+    // 默认选中类型（若子分类指定）
+    const typeRadio = varModalEl.querySelector('input[name="vartype"][value="' + defaultType + '"]');
+    if (typeRadio) typeRadio.checked = true;
+    varModalEl.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { varIdInput.focus(); }, 50);
+  }
+
+  function closeVarDialog() {
+    if (varModalEl) {
+      varModalEl.hidden = true;
+      document.body.classList.remove('modal-open');
+    }
+    varDialogCb = null;
+  }
+
+  function confirmVarDialog() {
+    const vid = (varIdInput.value || '').trim();
+    if (!vid) {
+      varIdInput.focus();
+      varIdInput.style.borderColor = '#ef4444';
+      setTimeout(function () { varIdInput.style.borderColor = ''; }, 1200);
       return;
     }
-    // 已存在则提示
-    if (varList.some(function (v) { return v.id === cleaned; })) {
-      alert('变量ID "' + cleaned + '" 已存在，请换一个');
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(vid)) {
+      alert('变量 ID 只能使用字母、数字、下划线，且以字母或下划线开头');
+      varIdInput.focus();
       return;
     }
-    const type = prompt('变量类型（普通 / 数组 / 二维表 / KV表）：', defaultType) || defaultType;
-    const t = ['普通', '数组', '二维表', 'KV表'].indexOf(type.trim()) !== -1 ? type.trim() : '普通';
-    const scope = prompt('作用域（全局 / 玩家）：', '全局') || '全局';
-    const sc = scope.trim() === '玩家' ? '玩家' : '全局';
-    varList.push({ id: cleaned, type: t, scope: sc });
+    if (varList.some(function (v) { return v.id === vid; })) {
+      alert('变量 ID "' + vid + '" 已存在，请换一个');
+      varIdInput.focus();
+      return;
+    }
+    const typeSel = varModalEl.querySelector('input[name="vartype"]:checked');
+    const scopeSel = varModalEl.querySelector('input[name="varscope"]:checked');
+    const t = typeSel ? typeSel.value : '普通';
+    const sc = scopeSel ? scopeSel.value : '全局';
+    varList.push({ id: vid, type: t, scope: sc });
     saveVars();
     // 回填下拉字段
-    if (field && field.setValue) {
-      try { field.setValue(cleaned); } catch (_) {}
+    if (varDialogCb && varDialogCb.setValue) {
+      try { varDialogCb.setValue(vid); } catch (_) {}
     }
-    // 刷新工作区（下拉选项动态，无需刷新；但触发代码生成）
+    closeVarDialog();
+    // 触发代码生成
     generateCode();
+  }
+
+  // 绑定变量模态框事件（在 DOM 就绪后）
+  function bindVarModal() {
+    const vm = document.getElementById('varModal');
+    if (!vm) return;
+    const ok = document.getElementById('varOk');
+    const cancel = document.getElementById('varCancel');
+    const close = document.getElementById('varClose');
+    const input = document.getElementById('varIdInput');
+    if (ok) ok.addEventListener('click', confirmVarDialog);
+    if (cancel) cancel.addEventListener('click', closeVarDialog);
+    if (close) close.addEventListener('click', closeVarDialog);
+    if (input) input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') confirmVarDialog();
+      if (e.key === 'Escape') closeVarDialog();
+    });
+    vm.addEventListener('mousedown', function (e) {
+      if (e.target === vm) closeVarDialog();
+    });
   }
 
   // ---------- 注册自定义积木定义 ----------
@@ -372,6 +428,7 @@
 
   registerBlocks();
   registerGenerators();
+  bindVarModal();
 
   const toolbox = buildToolbox();
 
@@ -468,7 +525,9 @@
     reload: function () {
       try { varList = JSON.parse(localStorage.getItem(VARS_KEY) || '[]'); } catch (_) { varList = []; }
       generateCode();
-    }
+    },
+    openDialog: function (sub, field) { openNewVarDialog(sub, field); },
+    confirmDialog: function () { confirmVarDialog(); }
   };
 
   // ========== 迷你世界 ID 库 查询面板 ==========

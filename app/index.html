@@ -64,6 +64,44 @@
     </div>
   </div>
 
+  <!-- 新建变量 面板 -->
+  <div id="varModal" class="modal-overlay" hidden>
+    <div class="modal-box var-modal">
+      <div class="modal-head">
+        <span class="modal-title">📦 新建迷你世界变量</span>
+        <span class="modal-sub">先填写变量 ID，调用时自动填入</span>
+        <button id="varClose" class="modal-close" title="关闭">✕</button>
+      </div>
+      <div class="var-body">
+        <div class="var-field">
+          <label>变量 ID（必填，如 myScore）</label>
+          <input id="varIdInput" type="text" placeholder="例如：score" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="var-field">
+          <label>变量类型</label>
+          <div class="var-type-group" id="varTypeGroup">
+            <label class="var-type"><input type="radio" name="vartype" value="普通" checked>普通</label>
+            <label class="var-type"><input type="radio" name="vartype" value="数组">数组</label>
+            <label class="var-type"><input type="radio" name="vartype" value="二维表">二维表</label>
+            <label class="var-type"><input type="radio" name="vartype" value="KV表">KV表</label>
+          </div>
+        </div>
+        <div class="var-field">
+          <label>作用域</label>
+          <div class="var-type-group" id="varScopeGroup">
+            <label class="var-type"><input type="radio" name="varscope" value="全局" checked>全局（所有玩家共享）</label>
+            <label class="var-type"><input type="radio" name="varscope" value="玩家">玩家（每个玩家独立）</label>
+          </div>
+        </div>
+        <div class="var-hint" id="varHint">提示：变量类型须与使用的接口匹配（普通用 Data，数组用 Data.Array，二维表用 Data.Table，KV表用 Data.Map）</div>
+        <div class="var-actions">
+          <button id="varCancel" class="var-btn secondary">取消</button>
+          <button id="varOk" class="var-btn primary">创建变量</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Blockly 核心库 -->
   <script src="node_modules/blockly/blockly_compressed.js"></script>
   <script src="node_modules/blockly/blocks_compressed.js"></script>
