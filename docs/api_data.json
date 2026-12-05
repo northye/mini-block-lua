@@ -1,5 +1,5 @@
 {
- "source": "8848-009 AI辅助开发文档 v1.2 + 官方Wiki",
+ "source": "8848-009 AI辅助开发文档 v1.2 + 官方Wiki + 官方变量API",
  "modules": {
   "Player": {
    "name": "Player",
@@ -45793,6 +45793,2454 @@
    {
     "value": "PlanetStatus.SUCCESS",
     "desc": "成功"
+   }
+  ]
+ },
+ "varApi": {
+  "functions": [
+   {
+    "name": "SetValue",
+    "module": "Variable",
+    "luaModule": "Data",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "设置变量值",
+    "desc": "设置变量值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家ID(全局变量传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "设置的值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否设置成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data"
+   },
+   {
+    "name": "GetValue",
+    "module": "Variable",
+    "luaModule": "Data",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取变量值",
+    "desc": "获取变量值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家ID(全局变量传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "变量值；失败或无值返回nil"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data"
+   },
+   {
+    "name": "IncreasesValue",
+    "module": "Variable",
+    "luaModule": "Data",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "数值变量增加值",
+    "desc": "数值变量增加值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家ID(全局变量传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "增加的量"
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "增加后的值；参数错误返回nil"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data"
+   },
+   {
+    "name": "SetValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "设置数组值",
+    "desc": "设置数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "索引"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否设置成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "InsertValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "插入数组值",
+    "desc": "插入数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "索引(可选，为空则添加到末尾)"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否插入成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "ReplaceValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "替换数组值",
+    "desc": "替换数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "新值"
+     },
+     {
+      "name": "oldValue",
+      "type": "any",
+      "desc": "旧值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否替换成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组值",
+    "desc": "获取数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "索引"
+     }
+    ],
+    "returns": [
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "数组值(失败返回nil)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetIndexByValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取值对应的索引位置",
+    "desc": "获取值对应的索引位置",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "索引位置(失败返回nil)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "RemoveByValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "删除数组值",
+    "desc": "删除数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否删除成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "Remove",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "删除数组值",
+    "desc": "删除数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "索引"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否删除成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "Clear",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "清空数组",
+    "desc": "清空数组",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否清空成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "Sort",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "数组排序",
+    "desc": "数组排序",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "isUp",
+      "type": "number",
+      "desc": "排序方式(SortType)SortType"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否排序成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetSize",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组长度",
+    "desc": "获取数组长度",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "数组元素数量(失败返回0)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetAllValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组所有数据",
+    "desc": "获取数组所有数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "values",
+      "type": "table",
+      "desc": "数组所有值(失败返回空表{})"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetMax",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组最大值",
+    "desc": "获取数组最大值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "最大值(失败返回nil)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetMin",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组最小值",
+    "desc": "获取数组最小值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "最小值(失败返回nil)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "RandomValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取数组随机值",
+    "desc": "获取数组随机值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "随机元素值(失败返回nil)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "HasValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "数组是否有值",
+    "desc": "数组是否有值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否包含该值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "HasValueByNo",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "数组索引是否有值",
+    "desc": "数组索引是否有值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "ix",
+      "type": "number",
+      "desc": "索引"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "该索引位置是否有值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "InsertValues",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "数组合并插入",
+    "desc": "数组合并插入",
+    "params": [
+     {
+      "name": "varId1",
+      "type": "string",
+      "desc": "目标数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId1",
+      "type": "number",
+      "desc": "目标数组玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "插入索引(可选，为空则添加到末尾)"
+     },
+     {
+      "name": "varId2",
+      "type": "string",
+      "desc": "源数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId2",
+      "type": "number",
+      "desc": "源数组玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否插入成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "RemoveByValues",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "删除数组中相同值",
+    "desc": "删除数组中相同值",
+    "params": [
+     {
+      "name": "varId1",
+      "type": "string",
+      "desc": "目标数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId1",
+      "type": "number",
+      "desc": "目标数组玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "varId2",
+      "type": "string",
+      "desc": "源数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId2",
+      "type": "number",
+      "desc": "源数组玩家uin(全局数组传nil)",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否删除成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "GetCountByValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取值出现次数",
+    "desc": "获取值出现次数",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "值出现的次数(失败返回0)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "IncreasesValue",
+    "module": "Variable",
+    "luaModule": "Data.Array",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "增加数组值",
+    "desc": "增加数组值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "数组ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin(全局数组传nil)",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "增加值"
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "索引"
+     }
+    ],
+    "returns": [
+     {
+      "name": "bool",
+      "type": "boolean",
+      "desc": "是否增加成功"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Array"
+   },
+   {
+    "name": "UpdateAllValue",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "更新整个表的数据信息",
+    "desc": "更新整个表的数据信息",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "table",
+      "desc": "表内的值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "Clear",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "清理表格数据",
+    "desc": "清理表格数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "InsertValue",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "在末尾插入一行数据",
+    "desc": "在末尾插入一行数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "InsertValueByRow",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "在某行插入一行数据",
+    "desc": "在某行插入一行数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "value",
+      "type": "table",
+      "desc": "插入的值{[1] = xx"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetValue",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取表格数据",
+    "desc": "获取表格数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "row",
+      "type": "number",
+      "desc": "行索引"
+     },
+     {
+      "name": "col",
+      "type": "number",
+      "desc": "列索引或列名"
+     }
+    ],
+    "returns": [
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "返回的值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetAllValue",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取表格数据",
+    "desc": "获取表格数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "value",
+      "type": "table",
+      "desc": "返回的值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "SetValue",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "设置表格数据",
+    "desc": "设置表格数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "row",
+      "type": "number",
+      "desc": ",array行索引或行索引数组"
+     },
+     {
+      "name": "col",
+      "type": "number",
+      "desc": "列索引或列名"
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "设置的值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool成功(true)",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "RemoveRow",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "删除序列号的值",
+    "desc": "删除序列号的值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "row",
+      "type": "number",
+      "desc": ",array行索引或索引组"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool成功(true)",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetValuesByCol",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取某列的所有值",
+    "desc": "获取某列的所有值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "col",
+      "type": "number",
+      "desc": "列索引或列名"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool成功(true)",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetRows",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取行数",
+    "desc": "获取行数",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "size",
+      "type": "number",
+      "desc": "行数"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetCols",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取列数",
+    "desc": "获取列数",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "size",
+      "type": "number",
+      "desc": "列数"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetColIndex",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取列索引",
+    "desc": "获取列索引",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "size",
+      "type": "number",
+      "desc": "列索引"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetRowIndex",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取指定列和值的行索引（默认判断值相等）",
+    "desc": "获取指定列和值的行索引（默认判断值相等）",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "col",
+      "type": "number",
+      "desc": "列索引或列名"
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "查询的值"
+     },
+     {
+      "name": "cmp",
+      "type": "function",
+      "desc": "筛选函数（可为nil，function(action"
+     }
+    ],
+    "returns": [
+     {
+      "name": "size",
+      "type": "number",
+      "desc": "行数"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetRowIndexs",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取指定列和值的所有行索引（默认判断值相等）",
+    "desc": "获取指定列和值的所有行索引（默认判断值相等）",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin（全局变量传nil）",
+      "playerRef": true
+     },
+     {
+      "name": "col",
+      "type": "number",
+      "desc": "列索引或列名"
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "查询的值"
+     },
+     {
+      "name": "cmp",
+      "type": "function",
+      "desc": "筛选函数（可为nil，function(action"
+     }
+    ],
+    "returns": [
+     {
+      "name": "size",
+      "type": "number",
+      "desc": "行数"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "GetTableColKeys",
+    "module": "Variable",
+    "luaModule": "Data.Table",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取表格列的key",
+    "desc": "获取表格列的key",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "table",
+      "desc": "列的key(nil失败)"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Table"
+   },
+   {
+    "name": "SetValueAndCallBack",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "回调设置kv数据",
+    "desc": "回调设置kv数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值key会转换成字符串）"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "desc": ",number,boolean具体值"
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "SetValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "阻塞设置kv数据",
+    "desc": "阻塞设置kv数据",
+    "params": [
+     {
+      "name": "call_back",
+      "type": "function",
+      "desc": "内部回调(缺省参数)"
+     },
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值key会转换成字符串）"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "desc": ",number,boolean具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "desc": ",number,boolean具体值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "RemoveValueAndCallBack",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "回调删除指定key的数据",
+    "desc": "回调删除指定key的数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值会转换成字符串）"
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "RemoveValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "阻塞删除指定key的数据",
+    "desc": "阻塞删除指定key的数据",
+    "params": [
+     {
+      "name": "call_back",
+      "type": "function",
+      "desc": "内部回调(缺省参数)"
+     },
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "UpdateValueAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "更新指定key的数据",
+    "desc": "更新指定key的数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "kv表变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值会转换成字符串）"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "desc": ",number,boolean具体值"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功 (全局云KV变量可用)",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetValueAndCallBack",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "回调获取kv数据",
+    "desc": "回调获取kv数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "kv/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值会转换成字符串）"
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "阻塞获取kv数据",
+    "desc": "阻塞获取kv数据",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "kv/排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（数值会转换成字符串）"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "string",
+      "desc": ",number,boolean具体值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetIndexValueAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取排行榜指定排名索引的值",
+    "desc": "获取排行榜指定排名索引的值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "排名索引"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetIndexValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取排行榜指定排名索引的值",
+    "desc": "获取排行榜指定排名索引的值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "排名索引"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "any",
+      "desc": "具体值"
+     },
+     {
+      "name": "index",
+      "type": "number",
+      "desc": "排名索引"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetNumValuesAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取排行榜指定前num个值",
+    "desc": "获取排行榜指定前num个值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "num",
+      "type": "number",
+      "desc": "数量"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否调用成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetRangeValuesAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取排行榜值为min~max区间的所有值",
+    "desc": "获取排行榜值为min~max区间的所有值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "min",
+      "type": "number",
+      "desc": "最小值"
+     },
+     {
+      "name": "max",
+      "type": "number",
+      "desc": "最大值"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     },
+     {
+      "name": "pagesize",
+      "type": "number",
+      "desc": "单次返回数量"
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否调用成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "SetRankValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "阻塞设置排行榜的值",
+    "desc": "阻塞设置排行榜的值",
+    "params": [
+     {
+      "name": "call_back",
+      "type": "function",
+      "desc": "内部回调(缺省参数)"
+     },
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     },
+     {
+      "name": "extendvalue",
+      "type": "string",
+      "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "ClearData",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "清空kv表/排行榜",
+    "desc": "清空kv表/排行榜",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "表ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "IncreasesRankValueAndBlock",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "阻塞增加排行榜的值",
+    "desc": "阻塞增加排行榜的值",
+    "params": [
+     {
+      "name": "call_back",
+      "type": "function",
+      "desc": "内部回调(缺省参数)"
+     },
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     },
+     {
+      "name": "extendvalue",
+      "type": "string",
+      "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "IncreasesRankValueAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "回调增加排行榜的值",
+    "desc": "回调增加排行榜的值",
+    "params": [
+     {
+      "name": "call_back",
+      "type": "function",
+      "desc": "内部回调(缺省参数)"
+     },
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     },
+     {
+      "name": "extendvalue",
+      "type": "string",
+      "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+     }
+    ],
+    "returns": [
+     {
+      "name": "code",
+      "type": "number",
+      "desc": "错误码（ErrorCode）ErrorCode"
+     },
+     {
+      "name": "key",
+      "type": "string",
+      "desc": "键值"
+     },
+     {
+      "name": "value",
+      "type": "number",
+      "desc": "数值"
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   },
+   {
+    "name": "GetRangeIndexsAndCallback",
+    "module": "Variable",
+    "luaModule": "Data.Map",
+    "moduleZh": "变量",
+    "type": "变量",
+    "reach": "服务",
+    "tag": "W",
+    "zh": "获取排行榜排名为min~max区间的所有值",
+    "desc": "获取排行榜排名为min~max区间的所有值",
+    "params": [
+     {
+      "name": "varId",
+      "type": "string",
+      "desc": "排行榜变量ID",
+      "varRef": true
+     },
+     {
+      "name": "playerId",
+      "type": "number",
+      "desc": "玩家uin",
+      "playerRef": true
+     },
+     {
+      "name": "min",
+      "type": "number",
+      "desc": "最小排名"
+     },
+     {
+      "name": "max",
+      "type": "number",
+      "desc": "最大排名"
+     },
+     {
+      "name": "ascending",
+      "type": "bool是否升序",
+      "desc": ""
+     },
+     {
+      "name": "pagesize",
+      "type": "number",
+      "desc": "单次返回数量"
+     },
+     {
+      "name": "callback",
+      "type": "function",
+      "desc": "回调函数"
+     }
+    ],
+    "returns": [
+     {
+      "name": "ret",
+      "type": "bool是否调用成功",
+      "desc": ""
+     }
+    ],
+    "example": "",
+    "perm": "✅",
+    "isVar": true,
+    "varSub": "Data.Map"
+   }
+  ],
+  "subcats": [
+   {
+    "name": "Data",
+    "zh": "普通变量数据管理接口"
+   },
+   {
+    "name": "Data.Array",
+    "zh": "数组变量数据管理接口"
+   },
+   {
+    "name": "Data.Table",
+    "zh": "二维表变量数据管理接口"
+   },
+   {
+    "name": "Data.Map",
+    "zh": "kv表变量数据管理接口"
    }
   ]
  }

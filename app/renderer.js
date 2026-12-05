@@ -8,6 +8,72 @@
   const eventParams = data.eventParams;
   const enumData = data.enumData;
   const eventsByType = data.eventsByType;
+  const varApi = data.varApi || { functions: [], subcats: [] };
+  const varBlockTypes = data.varBlockTypes || [];
+
+  // ========== 迷你世界变量管理 ==========
+  // 变量列表: [{id, type(普通/数组/二维表/KV表), scope(全局/玩家)}]
+  // 存储在 localStorage，供「新建变量」与 varId 下拉使用
+  const VARS_KEY = 'miniBlockVars';
+  let varList = [];
+  try {
+    varList = JSON.parse(localStorage.getItem(VARS_KEY) || '[]');
+  } catch (_) { varList = []; }
+
+  function saveVars() {
+    localStorage.setItem(VARS_KEY, JSON.stringify(varList));
+  }
+
+  // 变量类型中文 -> 匹配的子分类名（Data / Data.Array / Data.Table / Data.Map）
+  const VAR_TYPE_SUB = {
+    '普通': 'Data',
+    '数组': 'Data.Array',
+    '二维表': 'Data.Table',
+    'KV表': 'Data.Map'
+  };
+
+  // 获取某子分类可用的变量ID列表（用于下拉）
+  function varsForSub(sub) {
+    return varList.filter(function (v) { return VAR_TYPE_SUB[v.type] === sub; });
+  }
+
+  // 变量ID下拉选项（动态生成，含「新建变量」选项）
+  function varDropdown(sub) {
+    const list = varsForSub(sub).map(function (v) {
+      return [(v.scope === '玩家' ? '玩家·' : '全局·') + v.id + ' (' + v.type + ')', v.id];
+    });
+    list.push(['＋ 新建变量...', '__NEW__']);
+    return list;
+  }
+
+  // 新建变量弹窗（默认类型由子分类推断；field 为触发下拉的字段，用于回填）
+  function openNewVarDialog(sub, field) {
+    const defaultType = Object.keys(VAR_TYPE_SUB).find(function (k) { return VAR_TYPE_SUB[k] === sub; }) || '普通';
+    const vid = prompt('请输入变量ID（例如 myScore）：', 'myVar');
+    if (!vid) return;
+    const cleaned = String(vid).trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(cleaned)) {
+      alert('变量ID只能使用字母、数字、下划线，且以字母或下划线开头');
+      return;
+    }
+    // 已存在则提示
+    if (varList.some(function (v) { return v.id === cleaned; })) {
+      alert('变量ID "' + cleaned + '" 已存在，请换一个');
+      return;
+    }
+    const type = prompt('变量类型（普通 / 数组 / 二维表 / KV表）：', defaultType) || defaultType;
+    const t = ['普通', '数组', '二维表', 'KV表'].indexOf(type.trim()) !== -1 ? type.trim() : '普通';
+    const scope = prompt('作用域（全局 / 玩家）：', '全局') || '全局';
+    const sc = scope.trim() === '玩家' ? '玩家' : '全局';
+    varList.push({ id: cleaned, type: t, scope: sc });
+    saveVars();
+    // 回填下拉字段
+    if (field && field.setValue) {
+      try { field.setValue(cleaned); } catch (_) {}
+    }
+    // 刷新工作区（下拉选项动态，无需刷新；但触发代码生成）
+    generateCode();
+  }
 
   // ---------- 注册自定义积木定义 ----------
   function registerBlocks() {
@@ -44,18 +110,56 @@
             this.setNextStatement(true);
             this.appendDummyInput().appendField(new Blockly.FieldLabel('▶ ' + label));
             for (const p of (d.params || [])) {
-              const inp = this.appendValueInput('A_' + p.name);
-              inp.setCheck(null);
-              inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+              if (p.varRef) {
+                // 变量ID：下拉选择已创建变量（动态，含新建变量选项）
+                const dd = new Blockly.FieldDropdown(function () {
+                  return varDropdown(d.varSub);
+                });
+                dd.setValue = (function (orig) {
+                  return function (val) {
+                    if (val === '__NEW__') {
+                      // 触发新建变量弹窗
+                      openNewVarDialog(d.varSub, this);
+                      return;
+                    }
+                    return orig.call(this, val);
+                  };
+                })(dd.setValue);
+                this.appendDummyInput()
+                  .appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '))
+                  .appendField(dd, 'V_' + p.name);
+              } else {
+                const inp = this.appendValueInput('A_' + p.name);
+                inp.setCheck(null);
+                inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+              }
             }
             this.setTooltip(d.desc || '');
           } else if (d.kind === 'expr' || d.kind === 'value') {
             this.setOutput(true, null);
             this.appendDummyInput().appendField(new Blockly.FieldLabel('◯ ' + label));
             for (const p of (d.params || [])) {
-              const inp = this.appendValueInput('A_' + p.name);
-              inp.setCheck(null);
-              inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+              if (p.varRef) {
+                const dd = new Blockly.FieldDropdown(function () {
+                  return varDropdown(d.varSub);
+                });
+                dd.setValue = (function (orig) {
+                  return function (val) {
+                    if (val === '__NEW__') {
+                      openNewVarDialog(d.varSub, this);
+                      return;
+                    }
+                    return orig.call(this, val);
+                  };
+                })(dd.setValue);
+                this.appendDummyInput()
+                  .appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '))
+                  .appendField(dd, 'V_' + p.name);
+              } else {
+                const inp = this.appendValueInput('A_' + p.name);
+                inp.setCheck(null);
+                inp.appendField(new Blockly.FieldLabel((p.zh || p.name) + ': '));
+              }
             }
             this.setTooltip(d.desc || '');
           }
@@ -153,6 +257,62 @@
           }), 'NAME');
         this.setColour(260);
         this.setTooltip('调用一个已定义的函数 self:MyFunc()');
+      }
+    };
+    // 新建变量（点击弹窗）
+    Blockly.Blocks['mini_var_new'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        // 变量选择下拉：选择已有变量或新建
+        const dd = new Blockly.FieldDropdown(function () {
+          const list = varList.map(function (v) {
+            return [(v.scope === '玩家' ? '玩家·' : '全局·') + v.id + ' (' + v.type + ')', v.id];
+          });
+          list.push(['＋ 新建变量...', '__NEW__']);
+          if (!varList.length) list.unshift(['（未创建变量，点＋新建）', '__NEW__']);
+          return list;
+        });
+        dd.setValue = (function (orig) {
+          return function (val) {
+            if (val === '__NEW__') {
+              openNewVarDialog(null, this);
+              return;
+            }
+            this.setFieldValue(val, 'VARID');
+            return orig.call(this, val);
+          };
+        })(dd.setValue);
+        this.appendDummyInput().appendField('📦 新建变量')
+          .appendField(dd, 'VARID');
+        this.setColour(330);
+        this.setTooltip('新建迷你世界变量（普通/数组/二维表/KV表），先填写变量ID');
+      }
+    };
+    // 变量ID取值（下拉选择已创建变量）
+    Blockly.Blocks['mini_var_id'] = {
+      init: function () {
+        this.setOutput(true, null);
+        const dd = new Blockly.FieldDropdown(function () {
+          // 所有变量（不限类型）
+          const list = varList.map(function (v) {
+            return [(v.scope === '玩家' ? '玩家·' : '全局·') + v.id + ' (' + v.type + ')', v.id];
+          });
+          list.push(['＋ 新建变量...', '__NEW__']);
+          return list;
+        });
+        dd.setValue = (function (orig) {
+          return function (val) {
+            if (val === '__NEW__') {
+              openNewVarDialog(null, this);
+              return;
+            }
+            return orig.call(this, val);
+          };
+        })(dd.setValue);
+        this.appendDummyInput().appendField('变量ID').appendField(dd, 'VARID');
+        this.setColour(330);
+        this.setTooltip('选择已创建的变量ID');
       }
     };
   }
@@ -296,6 +456,20 @@
 
   // 暴露生成函数（供测试/外部调用）
   window.MiniGenerate = generateCode;
+
+  // 暴露变量管理（供测试/外部调用）
+  window.MiniVars = {
+    list: function () { return varList; },
+    find: function (id) { return varList.find(function (v) { return v.id === id; }) || null; },
+    add: function (id, type, scope) {
+      varList.push({ id: id, type: type, scope: scope });
+      saveVars();
+    },
+    reload: function () {
+      try { varList = JSON.parse(localStorage.getItem(VARS_KEY) || '[]'); } catch (_) { varList = []; }
+      generateCode();
+    }
+  };
 
   // ========== 迷你世界 ID 库 查询面板 ==========
   const ID_LIB = window.MiniIDLibrary || { categories: [] };

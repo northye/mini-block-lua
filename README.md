@@ -16,6 +16,7 @@
 - 📖 **官方文档标注**：W=官方文档收录、H=解析补充（悬停可见）
 - ⚡ **触发器事件**：172 个 TriggerEvent 事件积木（玩家点击方块、进入游戏、按键、方块事件、UI 事件…），自动生成 `self:AddTriggerEvent(...)`
 - 🔢 **184 个枚举 / 2534 个常量**：FaceDir、WorldType、KeyCode、RoleAttr、BiomeType、AliveState、AnimMode… 以下拉框选择（显示中文说明，来自 8848-009 v1.2 枚举参考）
+- 📦 **迷你世界变量 API**：普通变量（`Data`）、数组（`Data.Array`）、二维表（`Data.Table`）、KV表/排行榜（`Data.Map`）共 **54 个接口**；「新建变量」先填写变量 ID，调用时自动填入变量 ID 与作用域（全局 `nil` / 玩家 `Player:GetHostUin()`）
 - 🔍 **迷你世界 ID 库**：27,466 个官方 ID（道具/方块、生物、状态、皮肤、附魔、动作、特效、坐骑技能、模型、法术…），按 13 个分类，可搜索名称或 ID，一键复制 ID 或 名称(ID)（数据来自 [sjy1218.com ID 查询](https://www.sjy1218.com/idqianru)）
 - 🔁 **控制流**：if / 循环 / 数学 / 文本 / 变量
 - 📤 **导出**：一键导出 `Script.lua`，直接放入迷你世界脚本组件即可运行

@@ -106,6 +106,57 @@ def main():
 
     allEventParams = sorted(allEventParams)
 
+    # ---------- 变量 API 积木（Data / Data.Array / Data.Table / Data.Map） ----------
+    # varId 参数标记为变量选择（renderer 里用下拉选已创建变量，自动填 ID）
+    varApi = data.get("varApi", {"functions": [], "subcats": []})
+    varSubMeta = {}
+    for sc in varApi.get("subcats", []):
+        varSubMeta[sc["name"]] = sc
+    var_block_types = []   # 每个变量函数积木类型，供 renderer 判断
+    for fn in varApi.get("functions", []):
+        name = fn["name"]
+        luaMod = fn.get("luaModule", "Data")   # Data / Data.Array / ...
+        fzh = fn.get("zh") or name
+        subkey = fn.get("varSub", "Data")
+        subzh = varSubMeta.get(subkey, {}).get("zh", subkey)
+        zh = "变量·" + subzh + "·" + fzh
+        # 参数：varId 特殊标记
+        params_zh = []
+        for p in fn.get("params", []):
+            pp = {"name": p["name"], "type": p.get("type", ""), "desc": p.get("desc", "")}
+            if p.get("varRef"):
+                pp["varRef"] = True
+            if p.get("playerRef"):
+                pp["playerRef"] = True
+            pp["zh"] = param_zh(p["name"])
+            params_zh.append(pp)
+        has_ret = any(r.get("name") not in ("", "none", "nil") and
+                      r.get("type") not in ("", "void", "nil") for r in fn.get("returns", []))
+        desc = fn.get("desc", "")
+        if fn.get("example"):
+            desc += "\n用法: " + fn["example"]
+        base = {"module": "Variable", "luaModule": luaMod, "moduleZh": "变量",
+                "moduleType": "变量", "func": name, "funcZh": fzh, "params": params_zh,
+                "desc": desc, "perm": "✅", "isVar": True, "varSub": subkey}
+        ct = "mini_var_%s_%s" % (slug(luaMod), slug(name))
+        blockDefs[ct] = dict(base, kind="cmd",
+                             label="%s:%s" % (luaMod, name),
+                             zh=zh, colour=210)
+        var_block_types.append(ct)
+        if has_ret:
+            et = "mini_var_expr_%s_%s" % (slug(luaMod), slug(name))
+            blockDefs[et] = dict(base, kind="expr",
+                                 label="%s:%s" % (luaMod, name),
+                                 zh=zh, returns=fn.get("returns", []), colour=120)
+            var_block_types.append(et)
+    # 新建变量积木（点击弹出变量ID输入）
+    blockDefs["mini_var_new"] = {"kind": "hat", "label": "新建变量", "zh": "新建变量",
+                                 "params": [], "desc": "新建一个变量（填写变量ID和类型）",
+                                 "colour": 330, "isVarNew": True}
+    blockDefs["mini_var_id"] = {"kind": "value", "label": "变量ID", "zh": "变量ID",
+                                "params": [], "desc": "选择已创建的变量ID", "colour": 330,
+                                "isVarId": True}
+
     # ---------- 事件积木 ----------
     for t, ev in events_by_type.items():
         zh = event_zh(ev["desc"], ev["name"].replace("TriggerEvent.", ""))
@@ -163,6 +214,22 @@ def main():
                                               "text_indexOf", "text_substring"])))
     toolbox.append(cat("变量", "330", blocks(["variables_get", "variables_set"])))
 
+    # 迷你世界变量 API：父级 + 子级（普通/数组/二维表/KV表）
+    var_subs = []
+    for sc in varApi.get("subcats", []):
+        subkey = sc["name"]
+        contents = blocks(["mini_var_%s_%s" % (slug(subkey), slug(f["name"]))
+                           for f in varApi.get("functions", [])
+                           if f.get("varSub") == subkey])
+        contents += blocks(["mini_var_expr_%s_%s" % (slug(subkey), slug(f["name"]))
+                            for f in varApi.get("functions", [])
+                            if f.get("varSub") == subkey and
+                            any(r.get("name") not in ("", "none", "nil") and
+                                r.get("type") not in ("", "void", "nil") for r in f.get("returns", []))])
+        var_subs.append(cat(sc["zh"], "330", contents))
+    toolbox.append({"kind": "category", "name": "迷你变量", "colour": "330",
+                    "contents": [cat("新建变量", "330", blocks(["mini_var_new"]))] + var_subs})
+
     # 函数库：父级 + 子级（按模块）
     func_subs = []
     for mod_name in order:
@@ -197,7 +264,9 @@ def main():
     out.append("  const eventsByType = %s;" % js_str({k: {"type": k, "def": v} for k, v in events_by_type.items()}))
     out.append("  const BLOCKS = %s;" % js_str({t: {"type": t, "def": d} for t, d in blockDefs.items()}))
     out.append("  const TOOLBOX = %s;" % js_str(toolbox))
-    out.append("  root.MiniBlockData = { BLOCKS: BLOCKS, TOOLBOX: TOOLBOX, eventParams: eventParams, enumData: enumData, eventsByType: eventsByType };")
+    out.append("  const varApi = %s;" % js_str(varApi))
+    out.append("  const varBlockTypes = %s;" % js_str(var_block_types))
+    out.append("  root.MiniBlockData = { BLOCKS: BLOCKS, TOOLBOX: TOOLBOX, eventParams: eventParams, enumData: enumData, eventsByType: eventsByType, varApi: varApi, varBlockTypes: varBlockTypes };")
     out.append("})(typeof window !== 'undefined' ? window : globalThis);")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

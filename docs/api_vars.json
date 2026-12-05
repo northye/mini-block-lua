@@ -1,0 +1,1918 @@
+{
+ "source": "C:\\Users\\user\\Documents\\默认项目\\mini-block-lua\\docs\\api_extra\\v1.2\\api30\\迷你世界3.0_api_1.54.txt",
+ "modules": {
+  "Data": {
+   "name": "Data",
+   "zh": "普通变量数据管理接口",
+   "functions": {
+    "SetValue": {
+     "name": "SetValue",
+     "desc": "设置变量值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家ID(全局变量传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "设置的值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否设置成功"
+      }
+     ],
+     "example": "",
+     "note": "# 设置指定变量的值（支持全局变量或玩家变量）",
+     "zh": "设置变量值"
+    },
+    "GetValue": {
+     "name": "GetValue",
+     "desc": "获取变量值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家ID(全局变量传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "变量值；失败或无值返回nil"
+      }
+     ],
+     "example": "",
+     "note": "# 获取指定变量的值（支持全局变量或玩家变量）",
+     "zh": "获取变量值"
+    },
+    "IncreasesValue": {
+     "name": "IncreasesValue",
+     "desc": "数值变量增加值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家ID(全局变量传nil)"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "增加的量"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "增加后的值；参数错误返回nil"
+      }
+     ],
+     "example": "",
+     "note": "# 对数值变量增加指定增量",
+     "zh": "数值变量增加值"
+    }
+   }
+  },
+  "Data.Array": {
+   "name": "Data.Array",
+   "zh": "数组变量数据管理接口",
+   "functions": {
+    "SetValue": {
+     "name": "SetValue",
+     "desc": "设置数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "索引"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否设置成功"
+      }
+     ],
+     "example": "",
+     "note": "# 设置数组指定索引位置的值，索引值不允许大于数组当前大小",
+     "zh": "设置数组值"
+    },
+    "InsertValue": {
+     "name": "InsertValue",
+     "desc": "插入数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "索引(可选，为空则添加到末尾)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否插入成功"
+      }
+     ],
+     "example": "",
+     "note": "# 在数组指定索引位置插入数据，如果索引为空则添加到数组末尾",
+     "zh": "插入数组值"
+    },
+    "ReplaceValue": {
+     "name": "ReplaceValue",
+     "desc": "替换数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "新值"
+      },
+      {
+       "name": "oldValue",
+       "type": "any",
+       "desc": "旧值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否替换成功"
+      }
+     ],
+     "example": "",
+     "note": "# 在数组中查找并替换指定旧值为新值",
+     "zh": "替换数组值"
+    },
+    "GetValue": {
+     "name": "GetValue",
+     "desc": "获取数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "索引"
+      }
+     ],
+     "returns": [
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "数组值(失败返回nil)"
+      }
+     ],
+     "example": "",
+     "note": "# 获取数组指定索引位置的值",
+     "zh": "获取数组值"
+    },
+    "GetIndexByValue": {
+     "name": "GetIndexByValue",
+     "desc": "获取值对应的索引位置",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "索引位置(失败返回nil)"
+      }
+     ],
+     "example": "",
+     "note": "# 在数组中查找指定值的索引位置，如果有多个则返回第一个",
+     "zh": "获取值对应的索引位置"
+    },
+    "RemoveByValue": {
+     "name": "RemoveByValue",
+     "desc": "删除数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否删除成功"
+      }
+     ],
+     "example": "",
+     "note": "# 删除数组中所有匹配指定值的元素",
+     "zh": "删除数组值"
+    },
+    "Remove": {
+     "name": "Remove",
+     "desc": "删除数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "索引"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否删除成功"
+      }
+     ],
+     "example": "",
+     "note": "# 删除数组指定索引位置的值",
+     "zh": "删除数组值"
+    },
+    "Clear": {
+     "name": "Clear",
+     "desc": "清空数组",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否清空成功"
+      }
+     ],
+     "example": "",
+     "note": "# 清空数组中的所有数据",
+     "zh": "清空数组"
+    },
+    "Sort": {
+     "name": "Sort",
+     "desc": "数组排序",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "isUp",
+       "type": "number",
+       "desc": "排序方式(SortType)SortType"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否排序成功"
+      }
+     ],
+     "example": "",
+     "note": "# 对数组进行排序，支持升序和降序",
+     "zh": "数组排序"
+    },
+    "GetSize": {
+     "name": "GetSize",
+     "desc": "获取数组长度",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "数组元素数量(失败返回0)"
+      }
+     ],
+     "example": "",
+     "note": "# 获取数组的元素数量",
+     "zh": "获取数组长度"
+    },
+    "GetAllValue": {
+     "name": "GetAllValue",
+     "desc": "获取数组所有数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "values",
+       "type": "table",
+       "desc": "数组所有值(失败返回空表{})"
+      }
+     ],
+     "example": "",
+     "note": "# 获取数组中的所有元素，返回完整的数组数据",
+     "zh": "获取数组所有数据"
+    },
+    "GetMax": {
+     "name": "GetMax",
+     "desc": "获取数组最大值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "最大值(失败返回nil)"
+      }
+     ],
+     "example": "",
+     "note": "# 获取数组中的最大值，仅适用于数值类型数组",
+     "zh": "获取数组最大值"
+    },
+    "GetMin": {
+     "name": "GetMin",
+     "desc": "获取数组最小值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "最小值(失败返回nil)"
+      }
+     ],
+     "example": "",
+     "note": "# 获取数组中的最小值，仅适用于数值类型数组，其它类型的数组返回nil",
+     "zh": "获取数组最小值"
+    },
+    "RandomValue": {
+     "name": "RandomValue",
+     "desc": "获取数组随机值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "随机元素值(失败返回nil)"
+      }
+     ],
+     "example": "",
+     "note": "# 从数组中随机获取一个数值",
+     "zh": "获取数组随机值"
+    },
+    "HasValue": {
+     "name": "HasValue",
+     "desc": "数组是否有值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否包含该值"
+      }
+     ],
+     "example": "",
+     "note": "# 检测数组中是否包含指定值",
+     "zh": "数组是否有值"
+    },
+    "HasValueByNo": {
+     "name": "HasValueByNo",
+     "desc": "数组索引是否有值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "ix",
+       "type": "number",
+       "desc": "索引"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "该索引位置是否有值"
+      }
+     ],
+     "example": "",
+     "note": "# 检测数组指定索引位置是否有值",
+     "zh": "数组索引是否有值"
+    },
+    "InsertValues": {
+     "name": "InsertValues",
+     "desc": "数组合并插入",
+     "params": [
+      {
+       "name": "varId1",
+       "type": "string",
+       "desc": "目标数组ID"
+      },
+      {
+       "name": "playerId1",
+       "type": "number",
+       "desc": "目标数组玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "插入索引(可选，为空则添加到末尾)"
+      },
+      {
+       "name": "varId2",
+       "type": "string",
+       "desc": "源数组ID"
+      },
+      {
+       "name": "playerId2",
+       "type": "number",
+       "desc": "源数组玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否插入成功"
+      }
+     ],
+     "example": "",
+     "note": "# 将源数组的所有元素插入到目标数组的指定索引位置，如果索引为空则添加到末尾",
+     "zh": "数组合并插入"
+    },
+    "RemoveByValues": {
+     "name": "RemoveByValues",
+     "desc": "删除数组中相同值",
+     "params": [
+      {
+       "name": "varId1",
+       "type": "string",
+       "desc": "目标数组ID"
+      },
+      {
+       "name": "playerId1",
+       "type": "number",
+       "desc": "目标数组玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "varId2",
+       "type": "string",
+       "desc": "源数组ID"
+      },
+      {
+       "name": "playerId2",
+       "type": "number",
+       "desc": "源数组玩家uin(全局数组传nil)"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否删除成功"
+      }
+     ],
+     "example": "",
+     "note": "# 根据目标数组的值删除源数组中出现的相同值",
+     "zh": "删除数组中相同值"
+    },
+    "GetCountByValue": {
+     "name": "GetCountByValue",
+     "desc": "获取值出现次数",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "值出现的次数(失败返回0)"
+      }
+     ],
+     "example": "",
+     "note": "# 统计数组中指定值出现的次数",
+     "zh": "获取值出现次数"
+    },
+    "IncreasesValue": {
+     "name": "IncreasesValue",
+     "desc": "增加数组值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "数组ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin(全局数组传nil)"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "增加值"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "索引"
+      }
+     ],
+     "returns": [
+      {
+       "name": "bool",
+       "type": "boolean",
+       "desc": "是否增加成功"
+      }
+     ],
+     "example": "",
+     "note": "# 将数组指定索引位置的数值增加指定值，仅适用于数值类型数组，其它类型的数组返回false",
+     "zh": "增加数组值"
+    }
+   }
+  },
+  "Data.Table": {
+   "name": "Data.Table",
+   "zh": "二维表变量数据管理接口",
+   "functions": {
+    "UpdateAllValue": {
+     "name": "UpdateAllValue",
+     "desc": "更新整个表的数据信息",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "value",
+       "type": "table",
+       "desc": "表内的值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "更新整个表的数据信息",
+     "zh": "更新整个表的数据信息"
+    },
+    "Clear": {
+     "name": "Clear",
+     "desc": "清理表格数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "清理表格数据",
+     "zh": "清理表格数据"
+    },
+    "InsertValue": {
+     "name": "InsertValue",
+     "desc": "在末尾插入一行数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "在末尾插入一行数据",
+     "zh": "在末尾插入一行数据"
+    },
+    "InsertValueByRow": {
+     "name": "InsertValueByRow",
+     "desc": "在某行插入一行数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "value",
+       "type": "table",
+       "desc": "插入的值{[1] = xx"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "在某行插入一行数据",
+     "zh": "在某行插入一行数据"
+    },
+    "GetValue": {
+     "name": "GetValue",
+     "desc": "获取表格数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "row",
+       "type": "number",
+       "desc": "行索引"
+      },
+      {
+       "name": "col",
+       "type": "number",
+       "desc": "列索引或列名"
+      }
+     ],
+     "returns": [
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "返回的值"
+      }
+     ],
+     "example": "",
+     "note": "获取表格数据",
+     "zh": "获取表格数据"
+    },
+    "GetAllValue": {
+     "name": "GetAllValue",
+     "desc": "获取表格数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "value",
+       "type": "table",
+       "desc": "返回的值"
+      }
+     ],
+     "example": "",
+     "note": "获取表格数据",
+     "zh": "获取表格数据"
+    },
+    "SetValue": {
+     "name": "SetValue",
+     "desc": "设置表格数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "row",
+       "type": "number",
+       "desc": ",array行索引或行索引数组"
+      },
+      {
+       "name": "col",
+       "type": "number",
+       "desc": "列索引或列名"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "设置的值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool成功(true)",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "设置表格数据",
+     "zh": "设置表格数据"
+    },
+    "RemoveRow": {
+     "name": "RemoveRow",
+     "desc": "删除序列号的值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "row",
+       "type": "number",
+       "desc": ",array行索引或索引组"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool成功(true)",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "删除序列号的值",
+     "zh": "删除序列号的值"
+    },
+    "GetValuesByCol": {
+     "name": "GetValuesByCol",
+     "desc": "获取某列的所有值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "col",
+       "type": "number",
+       "desc": "列索引或列名"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool成功(true)",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "获取某列的所有值",
+     "zh": "获取某列的所有值"
+    },
+    "GetRows": {
+     "name": "GetRows",
+     "desc": "获取行数",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "size",
+       "type": "number",
+       "desc": "行数"
+      }
+     ],
+     "example": "",
+     "note": "获取行数",
+     "zh": "获取行数"
+    },
+    "GetCols": {
+     "name": "GetCols",
+     "desc": "获取列数",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "size",
+       "type": "number",
+       "desc": "列数"
+      }
+     ],
+     "example": "",
+     "note": "获取列数",
+     "zh": "获取列数"
+    },
+    "GetColIndex": {
+     "name": "GetColIndex",
+     "desc": "获取列索引",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "size",
+       "type": "number",
+       "desc": "列索引"
+      }
+     ],
+     "example": "",
+     "note": "获取列索引",
+     "zh": "获取列索引"
+    },
+    "GetRowIndex": {
+     "name": "GetRowIndex",
+     "desc": "获取指定列和值的行索引（默认判断值相等）",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "col",
+       "type": "number",
+       "desc": "列索引或列名"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "查询的值"
+      },
+      {
+       "name": "cmp",
+       "type": "function",
+       "desc": "筛选函数（可为nil，function(action"
+      }
+     ],
+     "returns": [
+      {
+       "name": "size",
+       "type": "number",
+       "desc": "行数"
+      }
+     ],
+     "example": "",
+     "note": "获取指定列和值的行索引（默认判断值相等）",
+     "zh": "获取指定列和值的行索引（默认判断值相等）"
+    },
+    "GetRowIndexs": {
+     "name": "GetRowIndexs",
+     "desc": "获取指定列和值的所有行索引（默认判断值相等）",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin（全局变量传nil）"
+      },
+      {
+       "name": "col",
+       "type": "number",
+       "desc": "列索引或列名"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "查询的值"
+      },
+      {
+       "name": "cmp",
+       "type": "function",
+       "desc": "筛选函数（可为nil，function(action"
+      }
+     ],
+     "returns": [
+      {
+       "name": "size",
+       "type": "number",
+       "desc": "行数"
+      }
+     ],
+     "example": "",
+     "note": "获取指定列和值的所有行索引（默认判断值相等）",
+     "zh": "获取指定列和值的所有行索引（默认判断值相等）"
+    },
+    "GetTableColKeys": {
+     "name": "GetTableColKeys",
+     "desc": "获取表格列的key",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "table",
+       "desc": "列的key(nil失败)"
+      }
+     ],
+     "example": "",
+     "note": "获取表格列的key",
+     "zh": "获取表格列的key"
+    }
+   }
+  },
+  "Data.Map": {
+   "name": "Data.Map",
+   "zh": "kv表变量数据管理接口",
+   "functions": {
+    "SetValueAndCallBack": {
+     "name": "SetValueAndCallBack",
+     "desc": "回调设置kv数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值key会转换成字符串）"
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "desc": ",number,boolean具体值"
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "回调设置kv数据",
+     "zh": "回调设置kv数据"
+    },
+    "SetValueAndBlock": {
+     "name": "SetValueAndBlock",
+     "desc": "阻塞设置kv数据",
+     "params": [
+      {
+       "name": "call_back",
+       "type": "function",
+       "desc": "内部回调(缺省参数)"
+      },
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值key会转换成字符串）"
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "desc": ",number,boolean具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "desc": ",number,boolean具体值"
+      }
+     ],
+     "example": "",
+     "note": "阻塞设置kv数据",
+     "zh": "阻塞设置kv数据"
+    },
+    "RemoveValueAndCallBack": {
+     "name": "RemoveValueAndCallBack",
+     "desc": "回调删除指定key的数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值会转换成字符串）"
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "回调删除指定key的数据",
+     "zh": "回调删除指定key的数据"
+    },
+    "RemoveValueAndBlock": {
+     "name": "RemoveValueAndBlock",
+     "desc": "阻塞删除指定key的数据",
+     "params": [
+      {
+       "name": "call_back",
+       "type": "function",
+       "desc": "内部回调(缺省参数)"
+      },
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      }
+     ],
+     "example": "",
+     "note": "阻塞删除指定key的数据",
+     "zh": "阻塞删除指定key的数据"
+    },
+    "UpdateValueAndCallback": {
+     "name": "UpdateValueAndCallback",
+     "desc": "更新指定key的数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "kv表变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值会转换成字符串）"
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "desc": ",number,boolean具体值"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功 (全局云KV变量可用)",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "更新指定key的数据",
+     "zh": "更新指定key的数据"
+    },
+    "GetValueAndCallBack": {
+     "name": "GetValueAndCallBack",
+     "desc": "回调获取kv数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "kv/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值会转换成字符串）"
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否调用成功 非全局云变量建议使用阻塞接口",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "回调获取kv数据",
+     "zh": "回调获取kv数据"
+    },
+    "GetValueAndBlock": {
+     "name": "GetValueAndBlock",
+     "desc": "阻塞获取kv数据",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "kv/排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（数值会转换成字符串）"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "desc": ",number,boolean具体值"
+      }
+     ],
+     "example": "",
+     "note": "阻塞获取kv数据",
+     "zh": "阻塞获取kv数据"
+    },
+    "GetIndexValueAndCallback": {
+     "name": "GetIndexValueAndCallback",
+     "desc": "获取排行榜指定排名索引的值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "排名索引"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [],
+     "example": "",
+     "note": "获取排行榜指定排名索引的值",
+     "zh": "获取排行榜指定排名索引的值"
+    },
+    "GetIndexValueAndBlock": {
+     "name": "GetIndexValueAndBlock",
+     "desc": "获取排行榜指定排名索引的值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "排名索引"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "any",
+       "desc": "具体值"
+      },
+      {
+       "name": "index",
+       "type": "number",
+       "desc": "排名索引"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "获取排行榜指定排名索引的值",
+     "zh": "获取排行榜指定排名索引的值"
+    },
+    "GetNumValuesAndCallback": {
+     "name": "GetNumValuesAndCallback",
+     "desc": "获取排行榜指定前num个值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "num",
+       "type": "number",
+       "desc": "数量"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否调用成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "获取排行榜指定前num个值",
+     "zh": "获取排行榜指定前num个值"
+    },
+    "GetRangeValuesAndCallback": {
+     "name": "GetRangeValuesAndCallback",
+     "desc": "获取排行榜值为min~max区间的所有值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "min",
+       "type": "number",
+       "desc": "最小值"
+      },
+      {
+       "name": "max",
+       "type": "number",
+       "desc": "最大值"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      },
+      {
+       "name": "pagesize",
+       "type": "number",
+       "desc": "单次返回数量"
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否调用成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "获取排行榜值为min~max区间的所有值",
+     "zh": "获取排行榜值为min~max区间的所有值"
+    },
+    "SetRankValueAndBlock": {
+     "name": "SetRankValueAndBlock",
+     "desc": "阻塞设置排行榜的值",
+     "params": [
+      {
+       "name": "call_back",
+       "type": "function",
+       "desc": "内部回调(缺省参数)"
+      },
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      },
+      {
+       "name": "extendvalue",
+       "type": "string",
+       "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      }
+     ],
+     "example": "",
+     "note": "阻塞设置排行榜的值",
+     "zh": "阻塞设置排行榜的值"
+    },
+    "ClearData": {
+     "name": "ClearData",
+     "desc": "清空kv表/排行榜",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "表ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "清空kv表/排行榜",
+     "zh": "清空kv表/排行榜"
+    },
+    "IncreasesRankValueAndBlock": {
+     "name": "IncreasesRankValueAndBlock",
+     "desc": "阻塞增加排行榜的值",
+     "params": [
+      {
+       "name": "call_back",
+       "type": "function",
+       "desc": "内部回调(缺省参数)"
+      },
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      },
+      {
+       "name": "extendvalue",
+       "type": "string",
+       "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      }
+     ],
+     "example": "",
+     "note": "阻塞增加排行榜的值",
+     "zh": "阻塞增加排行榜的值"
+    },
+    "IncreasesRankValueAndCallback": {
+     "name": "IncreasesRankValueAndCallback",
+     "desc": "回调增加排行榜的值",
+     "params": [
+      {
+       "name": "call_back",
+       "type": "function",
+       "desc": "内部回调(缺省参数)"
+      },
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值（小数会向下取整，科学计数法会返回失败）"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      },
+      {
+       "name": "extendvalue",
+       "type": "string",
+       "desc": ",number,boolean附带信息（附带信息只会更新不会删除，如果需要删除请使用RemoveValueAndBlock\\RemoveValueAndCallBack）Block"
+      }
+     ],
+     "returns": [
+      {
+       "name": "code",
+       "type": "number",
+       "desc": "错误码（ErrorCode）ErrorCode"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "desc": "键值"
+      },
+      {
+       "name": "value",
+       "type": "number",
+       "desc": "数值"
+      }
+     ],
+     "example": "",
+     "note": "回调增加排行榜的值",
+     "zh": "回调增加排行榜的值"
+    },
+    "GetRangeIndexsAndCallback": {
+     "name": "GetRangeIndexsAndCallback",
+     "desc": "获取排行榜排名为min~max区间的所有值",
+     "params": [
+      {
+       "name": "varId",
+       "type": "string",
+       "desc": "排行榜变量ID"
+      },
+      {
+       "name": "playerId",
+       "type": "number",
+       "desc": "玩家uin"
+      },
+      {
+       "name": "min",
+       "type": "number",
+       "desc": "最小排名"
+      },
+      {
+       "name": "max",
+       "type": "number",
+       "desc": "最大排名"
+      },
+      {
+       "name": "ascending",
+       "type": "bool是否升序",
+       "desc": ""
+      },
+      {
+       "name": "pagesize",
+       "type": "number",
+       "desc": "单次返回数量"
+      },
+      {
+       "name": "callback",
+       "type": "function",
+       "desc": "回调函数"
+      }
+     ],
+     "returns": [
+      {
+       "name": "ret",
+       "type": "bool是否调用成功",
+       "desc": ""
+      }
+     ],
+     "example": "",
+     "note": "获取排行榜排名为min~max区间的所有值",
+     "zh": "获取排行榜排名为min~max区间的所有值"
+    }
+   }
+  }
+ },
+ "order": [
+  "Data",
+  "Data.Array",
+  "Data.Table",
+  "Data.Map"
+ ]
+}

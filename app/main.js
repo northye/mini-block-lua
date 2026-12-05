@@ -94,6 +94,62 @@ function createWindow() {
               loop.getInput('DO').connection.connect(setv.previousConnection);
               ev2.getInput('DO').connection.connect(loop.previousConnection);
 
+              // ---- 变量 API 测试（迷你世界变量：新建+调用自动填ID） ----
+              if (${process.env.MINI_TEST_VAR ? 'true' : 'false'}) {
+                // 模拟已创建的变量（写 localStorage 供下拉使用）
+                localStorage.setItem('miniBlockVars', JSON.stringify([
+                  {id:'score', type:'普通', scope:'全局'},
+                  {id:'arr', type:'数组', scope:'全局'},
+                  {id:'tbl', type:'二维表', scope:'玩家'}
+                ]));
+                // 重新加载变量列表（renderer 已初始化，直接调用暴露的刷新）
+                if (window.MiniVars && window.MiniVars.reload) window.MiniVars.reload();
+
+                // 变量写入积木 Data:SetValue(score, nil, 100)
+                const vset = b('mini_var_Data_SetValue', 0, 660);
+                // varId 下拉字段设置
+                vset.setFieldValue('score', 'V_varId');
+                const v100 = b('math_number'); v100.setFieldValue(100, 'NUM');
+                vset.getInput('A_value').connection.connect(v100.outputConnection);
+
+                // 变量读取积木 Data:GetValue(score, nil) 作为表达式
+                const vget = b('mini_var_expr_Data_GetValue', 0, 700);
+
+                // 数组写入 Data.Array:SetValue(arr, nil, 44, 1)
+                const aset = b('mini_var_Data_Array_SetValue', 0, 740);
+                aset.setFieldValue('arr', 'V_varId');
+                const a44 = b('math_number'); a44.setFieldValue(44, 'NUM');
+                aset.getInput('A_value').connection.connect(a44.outputConnection);
+                const a1 = b('math_number'); a1.setFieldValue(1, 'NUM');
+                aset.getInput('A_index').connection.connect(a1.outputConnection);
+
+                // 二维表读取 Data.Table:GetValue(tbl, nil, 2, 2)
+                const tget = b('mini_var_expr_Data_Table_GetValue', 0, 780);
+                tget.setFieldValue('tbl', 'V_varId');
+                const t2 = b('math_number'); t2.setFieldValue(2, 'NUM');
+                tget.getInput('A_row').connection.connect(t2.outputConnection);
+                tget.getInput('A_col').connection.connect(t2.outputConnection);
+
+                // 变量ID取值积木
+                const vid = b('mini_var_id', 0, 820);
+                vid.setFieldValue('score', 'VARID');
+
+                // 玩家变量写入（tbl 是「玩家」作用域，playerId 应自动生成 Player:GetHostUin()）
+                const pset = b('mini_var_Data_Table_SetValue', 0, 880);
+                pset.setFieldValue('tbl', 'V_varId');
+                const row2 = b('math_number'); row2.setFieldValue(1, 'NUM');
+                pset.getInput('A_row').connection.connect(row2.outputConnection);
+                pset.getInput('A_col').connection.connect(row2.outputConnection);
+                const pv = b('math_number'); pv.setFieldValue(99, 'NUM');
+                pset.getInput('A_value').connection.connect(pv.outputConnection);
+
+                out.varBlocks = { set: vset.getFieldValue('V_varId'), get: vget.getFieldValue('V_varId'),
+                                  aset: aset.getFieldValue('V_varId'), tget: tget.getFieldValue('V_varId'),
+                                  pset: pset.getFieldValue('V_varId') };
+                // 调试：变量积木是否独立 top block
+                out.varTop = ws.getTopBlocks(true).map(function (b) { return b.type; }).filter(function (t) { return t.indexOf('var') !== -1; });
+              }
+
               // 显式重新生成
               if (typeof MiniGenerate === 'function') MiniGenerate();
 
@@ -171,6 +227,30 @@ function createWindow() {
                 await new Promise(r => setTimeout(r, 200));
               }
               await new Promise(r => setTimeout(r, 300));
+            } catch (_) {}
+          }
+          // 可选：预置变量并放置变量积木到画布（验证变量功能）
+          if (process.env.MINI_CAPTURE_VAR) {
+            try {
+              await win.webContents.executeJavaScript(
+                `(() => {
+                  if (window.MiniVars) {
+                    window.MiniVars.add('score', '普通', '全局');
+                    window.MiniVars.add('arr', '数组', '全局');
+                    window.MiniVars.add('tbl', '二维表', '玩家');
+                    window.MiniVars.reload();
+                  }
+                  const ws = Blockly.getMainWorkspace();
+                  // 变量写入积木
+                  const set = ws.newBlock('mini_var_Data_SetValue'); set.initSvg(); set.render(); set.moveBy(120, 120);
+                  // 数组读取积木
+                  const aget = ws.newBlock('mini_var_expr_Data_Array_GetValue'); aget.initSvg(); aget.render(); aget.moveBy(120, 240);
+                  const vid = ws.newBlock('mini_var_id'); vid.initSvg(); vid.render(); vid.moveBy(120, 360);
+                  if (typeof MiniGenerate === 'function') MiniGenerate();
+                  return true;
+                })()`
+              );
+              await new Promise(r => setTimeout(r, 500));
             } catch (_) {}
           }
           const image = await win.webContents.capturePage();

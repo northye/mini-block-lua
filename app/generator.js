@@ -41,6 +41,44 @@
     for (const type of Object.keys(BLOCKS)) {
       const d = BLOCKS[type].def;
       if (d.kind === 'cmd' || d.kind === 'expr') {
+        if (d.isVar) {
+          // 变量 API 积木：varId 从字段读取，playerId 自动填充
+          Blockly.Lua.forBlock[type] = function (block) {
+            const args = [];
+            for (const p of (d.params || [])) {
+              if (p.varRef) {
+                // 变量ID：从字段（下拉选择）读取
+                const vid = block.getFieldValue('V_' + p.name) || 'nil';
+                args.push(vid === 'nil' || vid === '' ? 'nil' : luaString(vid));
+              } else if (p.playerRef) {
+                // playerId：根据变量作用域自动填充（全局 nil / 玩家 GetHostUin）
+                // 读取第一个 varId 字段来确定作用域
+                const firstVar = (d.params || []).find(function (pp) { return pp.varRef; });
+                let scope = '全局';
+                if (firstVar) {
+                  const vid = block.getFieldValue('V_' + firstVar.name) || '';
+                  const vinfo = (root.MiniVars && root.MiniVars.find) ? root.MiniVars.find(vid) : null;
+                  if (vinfo) scope = vinfo.scope || '全局';
+                }
+                args.push(scope === '玩家' ? 'Player:GetHostUin()' : 'nil');
+              } else {
+                const input = block.getInput('A_' + p.name);
+                if (input && input.connection && input.connection.targetBlock()) {
+                  const code = Blockly.Lua.valueToCode(block, 'A_' + p.name, Blockly.Lua.ORDER_NONE) || 'nil';
+                  args.push(code);
+                } else {
+                  args.push('nil');
+                }
+              }
+            }
+            const call = d.luaModule + ':' + d.func + '(' + args.join(', ') + ')';
+            if (d.kind === 'expr') {
+              return [call, Blockly.Lua.ORDER_NONE];
+            }
+            return call + '\n';
+          };
+          continue;
+        }
         // generator function
         Blockly.Lua.forBlock[type] = function (block) {
           const call = d.module + ':' + d.func + '(' + argsFromInputs(block) + ')';
@@ -99,6 +137,16 @@
       const txt = block.getFieldValue('TEXT') || '';
       return '-- ' + txt + '\n';
     };
+    // 变量ID取值（下拉选择已创建变量，自动填充）
+    Blockly.Lua.forBlock['mini_var_id'] = function (block) {
+      const vid = block.getFieldValue('VARID') || 'nil';
+      return [vid === '' ? 'nil' : luaString(vid), Blockly.Lua.ORDER_NONE];
+    };
+    // 新建变量积木：生成注释（实际创建逻辑在 UI）
+    Blockly.Lua.forBlock['mini_var_new'] = function (block) {
+      const vid = block.getFieldValue('VARID') || '';
+      return '-- [变量] ' + (vid || '未命名') + '\n';
+    };
   }
 
   // ---------- workspace → Mini World Lua ----------
@@ -147,7 +195,10 @@
         const body = indentBody(Blockly.Lua.statementToCode(block, 'DO'));
         eventFuncs.push({ funcName: funcName, body: body });
       } else if (block.type === 'mini_start') {
-        startBody += indentBody(Blockly.Lua.statementToCode(block, 'DO'));
+        const doCode = Blockly.Lua.statementToCode(block, 'DO');
+        // indentBody 去尾换行；这里补回以分隔后续 loose 块
+        const indented = indentBody(doCode);
+        if (indented.trim()) startBody += indented + '\n';
       } else if (d.kind === 'hat' && block.type === 'mini_def') {
         const fname = (block.getFieldValue('NAME') || 'Func').replace(/[^A-Za-z0-9_]/g, '_');
         const body = indentBody(Blockly.Lua.statementToCode(block, 'DO'));
@@ -158,7 +209,11 @@
         if (block.outputConnection && !block.previousConnection) {
           continue;
         }
-        startBody += indentBody(Blockly.Lua.blockToCode(block));
+        const looseCode = Blockly.Lua.blockToCode(block);
+        // 确保以换行结尾（独立块可能不带尾换行，导致拼接丢行）
+        let s = (typeof looseCode === 'string') ? looseCode : (looseCode ? looseCode[0] : '');
+        // indentBody 会去掉尾换行，这里手动补回以分隔独立语句
+        if (s && s.trim()) startBody += indentBody(s) + '\n';
       }
     }
 
