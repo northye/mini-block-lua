@@ -177,6 +177,7 @@ def main():
     blockDefs["mini_start"] = {"kind": "event", "label": "OnStart", "zh": "当组件启动时", "desc": "组件启动时执行", "category": "组件", "params": [], "colour": 160}
     blockDefs["mini_def"] = {"kind": "hat", "label": "自定义函数", "zh": "定义函数", "params": [], "desc": "定义一个可调用的函数", "colour": 260}
     blockDefs["mini_call"] = {"kind": "cmd", "label": "调用函数", "zh": "调用函数", "params": [], "desc": "调用一个已定义的函数", "colour": 260}
+    blockDefs["mini_local_var"] = {"kind": "hat", "label": "新建变量", "zh": "新建变量", "params": [], "desc": "新建一个局部变量（local a），点击输入变量名", "colour": 330, "isLocalVar": True}
 
     # ---------- 事件参数下拉（中文显示，英文值） ----------
     eventParamOptions = [[event_param_zh(p), p] for p in allEventParams]
@@ -212,7 +213,7 @@ def main():
     toolbox.append(cat("文本", "160", blocks(["text", "text_join", "text_length",
                                               "text_append", "text_change",
                                               "text_indexOf", "text_substring"])))
-    toolbox.append(cat("变量", "330", blocks(["variables_get", "variables_set"])))
+    toolbox.append(cat("变量", "330", blocks(["mini_local_var", "variables_get", "variables_set"])))
 
     # 迷你世界变量 API：父级 + 子级（普通/数组/二维表/KV表）
     var_subs = []

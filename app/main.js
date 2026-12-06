@@ -94,6 +94,27 @@ function createWindow() {
               loop.getInput('DO').connection.connect(setv.previousConnection);
               ev2.getInput('DO').connection.connect(loop.previousConnection);
 
+              // 局部变量 a（英文）：首次赋值应生成 local a = ...
+              const seta = b('variables_set', 0, 560);
+              const vfa = ws.getVariableMap().createVariable('a');
+              seta.setFieldValue(vfa.getId(), 'VAR');
+              const numa = b('math_number'); numa.setFieldValue(10, 'NUM');
+              seta.getInput('VALUE').connection.connect(numa.outputConnection);
+              // 再次赋值 a（应为 a = ...，不再 local）
+              const seta2 = b('variables_set', 0, 600);
+              seta2.setFieldValue(vfa.getId(), 'VAR');
+              const numa2 = b('math_number'); numa2.setFieldValue(20, 'NUM');
+              seta2.getInput('VALUE').connection.connect(numa2.outputConnection);
+
+              // mini_local_var 积木：声明局部变量 b（顶部统一 local 声明）
+              const lv = b('mini_local_var', 0, 640);
+              lv.setFieldValue('b', 'NAME');
+              // 调试：验证字段值和变量映射
+              out.debugLV = {
+                fieldVal: lv.getFieldValue('NAME'),
+                mapVars: ws.getVariableMap().getAllVariables().map(function (v) { return v.name; })
+              };
+
               // ---- 变量 API 测试（迷你世界变量：新建+调用自动填ID） ----
               if (${process.env.MINI_TEST_VAR ? 'true' : 'false'}) {
                 // 模拟已创建的变量（写 localStorage 供下拉使用）
@@ -264,6 +285,31 @@ function createWindow() {
               await win.webContents.executeJavaScript(
                 `(() => {
                   if (window.MiniVars && window.MiniVars.openDialog) window.MiniVars.openDialog('Data.Array', null);
+                  return true;
+                })()`
+              );
+              await new Promise(r => setTimeout(r, 600));
+            } catch (_) {}
+          }
+          // 可选：放置局部变量积木（local a）验证
+          if (process.env.MINI_CAPTURE_LOCALVAR) {
+            try {
+              await win.webContents.executeJavaScript(
+                `(() => {
+                  const ws = Blockly.getMainWorkspace();
+                  const mk = (t,x,y) => { const b = ws.newBlock(t); b.initSvg(); b.render(); b.moveBy(x,y); return b; };
+                  // 新建变量积木（local a）
+                  const lv = mk('mini_local_var', 120, 100); lv.setFieldValue('score', 'NAME');
+                  // 变量赋值 a = 10
+                  const seta = mk('variables_set', 120, 200);
+                  const va = ws.getVariableMap().createVariable('score');
+                  seta.setFieldValue(va.getId(), 'VAR');
+                  const num10 = mk('math_number'); num10.setFieldValue(10, 'NUM');
+                  seta.getInput('VALUE').connection.connect(num10.outputConnection);
+                  // 变量读取 a
+                  const geta = mk('variables_get', 120, 300);
+                  geta.setFieldValue(va.getId(), 'VAR');
+                  if (typeof MiniGenerate === 'function') MiniGenerate();
                   return true;
                 })()`
               );

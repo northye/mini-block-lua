@@ -46,6 +46,34 @@
     return list;
   }
 
+  // 新建局部变量（local a）：用变量模态框输入变量名
+  let localVarDialog = false;   // true = 局部变量模式（只填名字）
+  let localVarFieldCb = null;
+
+  function openLocalVarDialog(field) {
+    localVarDialog = true;
+    localVarFieldCb = field || null;
+    // 初始化元素
+    if (!varModalEl) {
+      varModalEl = document.getElementById('varModal');
+      varIdInput = document.getElementById('varIdInput');
+      varOkBtn = document.getElementById('varOk');
+      varCancelBtn = document.getElementById('varCancel');
+      varCloseBtn = document.getElementById('varClose');
+    }
+    // 隐藏类型/作用域（局部变量不需要）
+    varModalEl.querySelector('.var-type-block').style.display = 'none';
+    varModalEl.querySelector('.var-scope-block').style.display = 'none';
+    varModalEl.querySelector('.var-title').textContent = '📦 新建局部变量 (local a)';
+    varModalEl.querySelector('.var-sub').textContent = '输入变量名，生成 local 声明';
+    varModalEl.querySelector('.var-hint').textContent = '提示：变量名只能用字母、数字、下划线（如 a、score、count）';
+    varIdInput.value = '';
+    varIdInput.placeholder = '例如：a';
+    varModalEl.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { varIdInput.focus(); }, 50);
+  }
+
   // 新建变量弹窗（默认类型由子分类推断；field 为触发下拉的字段，用于回填）
   let varDialogCb = null;   // 创建成功后回调（回填下拉字段）
   let varModalEl = null, varIdInput = null, varOkBtn = null, varCancelBtn = null, varCloseBtn = null;
@@ -60,8 +88,17 @@
       varCancelBtn = document.getElementById('varCancel');
       varCloseBtn = document.getElementById('varClose');
     }
+    localVarDialog = false;
+    localVarFieldCb = null;
     varDialogCb = field || null;
     varIdInput.value = '';
+    varIdInput.placeholder = '例如：score';
+    // 恢复显示类型/作用域
+    varModalEl.querySelector('.var-type-block').style.display = '';
+    varModalEl.querySelector('.var-scope-block').style.display = '';
+    varModalEl.querySelector('.var-title').textContent = '📦 新建迷你世界变量';
+    varModalEl.querySelector('.var-sub').textContent = '先填写变量 ID，调用时自动填入';
+    varModalEl.querySelector('.var-hint').textContent = '提示：变量类型须与使用的接口匹配（普通用 Data，数组用 Data.Array，二维表用 Data.Table，KV表用 Data.Map）';
     // 默认选中类型（若子分类指定）
     const typeRadio = varModalEl.querySelector('input[name="vartype"][value="' + defaultType + '"]');
     if (typeRadio) typeRadio.checked = true;
@@ -87,8 +124,30 @@
       return;
     }
     if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(vid)) {
-      alert('变量 ID 只能使用字母、数字、下划线，且以字母或下划线开头');
+      alert('变量名只能使用字母、数字、下划线，且以字母或下划线开头');
       varIdInput.focus();
+      return;
+    }
+    if (localVarDialog) {
+      // 局部变量模式：创建 Blockly 变量
+      let varId = null;
+      try {
+        const ws = Blockly.getMainWorkspace();
+        const map = ws.getVariableMap();
+        let v = map.getVariable(vid);
+        if (!v) v = map.createVariable(vid);
+        varId = v.getId();
+      } catch (e) {
+        alert('创建变量失败：' + e.message);
+        return;
+      }
+      if (localVarFieldCb && localVarFieldCb.setValue && varId) {
+        try { localVarFieldCb.setValue(varId); } catch (_) {}
+      }
+      localVarDialog = false;
+      localVarFieldCb = null;
+      closeVarDialog();
+      generateCode();
       return;
     }
     if (varList.some(function (v) { return v.id === vid; })) {
@@ -309,10 +368,32 @@
         this.setNextStatement(true);
         this.appendDummyInput().appendField('调用函数')
           .appendField(new Blockly.FieldTextInput('MyFunc', function (v) {
-            return /^[A-Za-z_][A-Za-z0-9_]*$/.test(v) ? null : '只能使用字母数字和下划线';
+            return /^[A-Za-z_][A-Za-z0-9_]*$/.test(v) ? v : null;   // 有效返回值，无效返回 null（拒绝）
           }), 'NAME');
         this.setColour(260);
         this.setTooltip('调用一个已定义的函数 self:MyFunc()');
+      }
+    };
+    // 新建局部变量（local a）：文本输入变量名，生成顶部 local 声明
+    Blockly.Blocks['mini_local_var'] = {
+      init: function () {
+        this.setPreviousStatement(true);
+        this.setNextStatement(true);
+        this.appendDummyInput()
+          .appendField('新建变量')
+          .appendField(new Blockly.FieldTextInput('a', function (v) {
+            // 校验器：有效返回值，无效返回 null（拒绝）；提交时自动创建 Blockly 变量
+            if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(v)) return null;
+            try {
+              const blk = this.getSourceBlock();
+              const ws = blk && blk.workspace;
+              const map = ws && ws.getVariableMap ? ws.getVariableMap() : null;
+              if (map && !map.getVariable(v)) map.createVariable(v);
+            } catch (_) {}
+            return v;
+          }), 'NAME');
+        this.setColour(330);
+        this.setTooltip('新建一个局部变量（生成 local a），在文本框输入变量名');
       }
     };
     // 新建变量（点击弹窗）
@@ -527,6 +608,7 @@
       generateCode();
     },
     openDialog: function (sub, field) { openNewVarDialog(sub, field); },
+    openLocalVar: function (field) { openLocalVarDialog(field); },
     confirmDialog: function () { confirmVarDialog(); }
   };
 

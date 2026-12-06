@@ -36,6 +36,55 @@
     return args.join(', ');
   }
 
+  // ---------- 局部变量（local a）支持 ----------
+  // 覆盖 Blockly 标准变量生成器：变量在生成文件顶部统一声明为 local，
+  // 赋值生成 a = ...（已声明）。变量名保留原始中文（不转义为十六进制）。
+  let topLocalVars = [];   // generate 时收集的变量名，在文件顶部声明
+
+  function rawVarName(block, fieldName) {
+    const fname = fieldName || 'VAR';
+    try {
+      const id = block.getFieldValue(fname);
+      const map = block.workspace && block.workspace.getVariableMap ? block.workspace.getVariableMap() : null;
+      if (map && map.getVariableById) {
+        const v = map.getVariableById(id);
+        if (v && v.name) return v.name;
+      }
+    } catch (_) {}
+    try { return block.getVariableName ? block.getVariableName(id) : 'var'; } catch (_) { return 'var'; }
+  }
+
+  // 扫描 workspace 中所有变量积木，收集变量名（用于顶部声明）
+  function collectLocalVars(workspace) {
+    const names = [];
+    const seen = new Set();
+    const blocks = workspace.getAllBlocks ? workspace.getAllBlocks(false) : [];
+    for (const b of blocks) {
+      if (b.type === 'variables_set' || b.type === 'variables_get') {
+        const n = rawVarName(b);
+        if (n && !seen.has(n)) { seen.add(n); names.push(n); }
+      } else if (b.type === 'mini_local_var') {
+        const n = b.getFieldValue('NAME');
+        if (n && !seen.has(n)) { seen.add(n); names.push(n); }
+      }
+    }
+    return names;
+  }
+
+  function registerLocalVars(Blockly) {
+    // 变量赋值：a = ...（顶部已 local 声明）
+    Blockly.Lua.forBlock['variables_set'] = function (block) {
+      const name = rawVarName(block);
+      const value = Blockly.Lua.valueToCode(block, 'VALUE', Blockly.Lua.ORDER_NONE) || '0';
+      return name + ' = ' + value + '\n';
+    };
+    // 变量读取
+    Blockly.Lua.forBlock['variables_get'] = function (block) {
+      const name = rawVarName(block);
+      return [name, Blockly.Lua.ORDER_ATOMIC];
+    };
+  }
+
   // ---------- module command blocks ----------
   function registerModuleBlocks(Blockly) {
     for (const type of Object.keys(BLOCKS)) {
@@ -147,6 +196,10 @@
       const vid = block.getFieldValue('VARID') || '';
       return '-- [变量] ' + (vid || '未命名') + '\n';
     };
+    // 新建局部变量（local a）积木：声明由顶部统一处理，此处不生成代码
+    Blockly.Lua.forBlock['mini_local_var'] = function (block) {
+      return '';
+    };
   }
 
   // ---------- workspace → Mini World Lua ----------
@@ -179,6 +232,7 @@
 
   function generate(Blockly, workspace) {
     Blockly.Lua.init(workspace);
+    topLocalVars = collectLocalVars(workspace);   // 收集所有变量名（顶部声明）
     const topBlocks = workspace.getTopBlocks(true);
     const eventRegs = [];  // {eventType, funcName}
     const eventFuncs = []; // {eventType, funcName, body}
@@ -221,6 +275,10 @@
     const out = [];
     out.push('-- 迷你世界积木编程 生成脚本 (Mini Block Lua)');
     out.push('local Script = {}');
+    // 顶部声明所有局部变量（local a, b, c）——函数间可共享
+    if (topLocalVars.length) {
+      out.push('local ' + topLocalVars.join(', '));
+    }
     out.push('');
 
     // OnStart
@@ -277,6 +335,7 @@
 
   root.MiniLua = {
     register: function (Blockly) {
+      registerLocalVars(Blockly);
       registerModuleBlocks(Blockly);
       registerSpecial(Blockly);
     },
