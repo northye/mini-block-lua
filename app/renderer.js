@@ -46,6 +46,48 @@
     return list;
   }
 
+  // 工具：slug（同 gen_blocks.py，把非字母数字下划线转下划线）
+  function slug(s) {
+    return String(s).replace(/[^A-Za-z0-9_]/g, '_');
+  }
+
+  // ========== 「迷你变量」分类内容（积木框） ==========
+  // 「新建变量」按钮 + 每个变量的分组积木（预填 varId，可直接拖出）
+  // 返回 flyout items 数组（含 kind:button/label/separator/block）
+  function buildMiniVarCategory() {
+    const items = [];
+    // 顶部「新建变量」按钮（在积木框里，不拖到画布）
+    items.push({ kind: 'button', text: '＋ 新建变量', callbackKey: 'CREATE_MINI_VAR' });
+    items.push({ kind: 'separator' });
+    // 每个变量：分组标题 + 该类型的所有 API 积木（预填 varId）
+    if (!varList.length) {
+      items.push({ kind: 'label', text: '尚无变量，点上方「＋ 新建变量」创建' });
+      return items;
+    }
+    varList.forEach(function (v, idx) {
+      const sub = VAR_TYPE_SUB[v.type] || 'Data';
+      // 分组标题
+      items.push({ kind: 'label', text: '📦 ' + v.id + '（' + v.type + (v.scope === '玩家' ? '·玩家' : '·全局') + '）' });
+      // 该类型的 API 积木（cmd + expr），预填 varRef 字段为当前变量
+      varApi.functions.forEach(function (fn) {
+        if (fn.varSub !== sub) return;
+        const luaMod = fn.luaModule || sub;
+        const fields = {};
+        (fn.params || []).forEach(function (p) {
+          if (p.varRef) fields['V_' + p.name] = v.id;
+        });
+        // cmd 版
+        const cmdType = 'mini_var_' + slug(luaMod) + '_' + slug(fn.name);
+        if (BLOCKS[cmdType]) items.push({ kind: 'block', type: cmdType, fields: fields });
+        // expr 版（有返回值才生成）
+        const exprType = 'mini_var_expr_' + slug(luaMod) + '_' + slug(fn.name);
+        if (BLOCKS[exprType]) items.push({ kind: 'block', type: exprType, fields: fields });
+      });
+      if (idx < varList.length - 1) items.push({ kind: 'separator' });
+    });
+    return items;
+  }
+
   // 新建局部变量（local a）：用变量模态框输入变量名
   let localVarDialog = false;   // true = 局部变量模式（只填名字）
   let localVarFieldCb = null;
@@ -166,8 +208,50 @@
       try { varDialogCb.setValue(vid); } catch (_) {}
     }
     closeVarDialog();
+    // 刷新「迷你变量」积木框（新变量出现在分组里）
+    refreshMiniVarFlyout();
     // 触发代码生成
     generateCode();
+  }
+
+  // 刷新「迷你变量」分类的积木框（新变量后更新积木框）
+  // 不用 workspace.updateToolbox()（稳定挂起），也不用 refreshToolboxSelection()
+  // （重显 flyout 时会触发递归导致挂起）。改为：
+  //   1) 更新 Category 的 contents（updateFlyoutContents）
+  //   2) 若当前正显示「迷你变量」，直接 fly.show(contents) 重显
+  // 用 __mvRefreshing 防递归。
+  let __mvRefreshing = false;
+  function refreshMiniVarFlyout() {
+    if (__mvRefreshing) return;
+    __mvRefreshing = true;
+    try {
+      const tb = workspace && workspace.getToolbox ? workspace.getToolbox() : null;
+      if (!tb) return;
+      const items = tb.getToolboxItems ? tb.getToolboxItems() : [];
+      let mvItem = null;
+      for (const item of items) {
+        if (item.getName && item.getName() === '迷你变量') { mvItem = item; break; }
+      }
+      if (!mvItem) return;
+      const contents = buildMiniVarCategory();
+      if (typeof mvItem.updateFlyoutContents === 'function') {
+        // 重建 Category 的 flyoutItems_（解析按钮/标签/分隔线/积木）
+        mvItem.updateFlyoutContents(contents);
+      } else if (mvItem.toolboxItemDef_) {
+        // 兜底：直接改定义
+        mvItem.toolboxItemDef_.contents = contents;
+      }
+      // 若当前正显示「迷你变量」分类，直接重显 flyout
+      const fly = workspace.getFlyout ? workspace.getFlyout() : null;
+      const sel = tb.getSelectedItem ? tb.getSelectedItem() : null;
+      if (fly && sel && sel.getName && sel.getName() === '迷你变量') {
+        fly.show(contents);
+      }
+    } catch (e) {
+      console.error('[refreshMiniVarFlyout] ERR ' + (e && e.message));
+    } finally {
+      __mvRefreshing = false;
+    }
   }
 
   // 绑定变量模态框事件（在 DOM 就绪后）
@@ -482,6 +566,10 @@
       ]
     };
     const toolbox = [common].concat(TOOLBOX);
+    // 填充「迷你变量」分类内容（新建变量按钮 + 变量分组积木）
+    for (const cat of toolbox) {
+      if (cat.name === '迷你变量') cat.contents = buildMiniVarCategory();
+    }
     return {
       kind: 'categoryToolbox',
       contents: toolbox
@@ -522,6 +610,17 @@
     trashcan: true,
     sounds: false
   });
+
+  // 注册「新建变量」按钮回调（积木框「＋ 新建变量」点击时弹窗）
+  try {
+    if (workspace && workspace.registerButtonCallback) {
+      workspace.registerButtonCallback('CREATE_MINI_VAR', function () {
+        openNewVarDialog(null, null);
+      });
+    }
+  } catch (e) {
+    console.error('register CREATE_MINI_VAR failed:', e && e.message);
+  }
 
   // 默认放置一个启动积木
   workspace.addChangeListener(function (e) {
@@ -602,9 +701,11 @@
     add: function (id, type, scope) {
       varList.push({ id: id, type: type, scope: scope });
       saveVars();
+      refreshMiniVarFlyout();
     },
     reload: function () {
       try { varList = JSON.parse(localStorage.getItem(VARS_KEY) || '[]'); } catch (_) { varList = []; }
+      refreshMiniVarFlyout();
       generateCode();
     },
     openDialog: function (sub, field) { openNewVarDialog(sub, field); },

@@ -215,21 +215,9 @@ def main():
                                               "text_indexOf", "text_substring"])))
     toolbox.append(cat("变量", "330", blocks(["mini_local_var", "variables_get", "variables_set"])))
 
-    # 迷你世界变量 API：父级 + 子级（普通/数组/二维表/KV表）
-    var_subs = []
-    for sc in varApi.get("subcats", []):
-        subkey = sc["name"]
-        contents = blocks(["mini_var_%s_%s" % (slug(subkey), slug(f["name"]))
-                           for f in varApi.get("functions", [])
-                           if f.get("varSub") == subkey])
-        contents += blocks(["mini_var_expr_%s_%s" % (slug(subkey), slug(f["name"]))
-                            for f in varApi.get("functions", [])
-                            if f.get("varSub") == subkey and
-                            any(r.get("name") not in ("", "none", "nil") and
-                                r.get("type") not in ("", "void", "nil") for r in f.get("returns", []))])
-        var_subs.append(cat(sc["zh"], "330", contents))
+    # 迷你世界变量管理：扁平内容（无嵌套子分类），renderer 动态填充
     toolbox.append({"kind": "category", "name": "迷你变量", "colour": "330",
-                    "contents": [cat("新建变量", "330", blocks(["mini_var_new"]))] + var_subs})
+                    "contents": blocks(["mini_var_new"])})
 
     # 函数库：父级 + 子级（按模块）
     func_subs = []

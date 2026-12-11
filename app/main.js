@@ -198,11 +198,72 @@ function createWindow() {
     });
   }
 
+  // 迷你变量分类 flyout 测试：新建按钮 + 变量分组
+  if (process.env.MINI_TEST_MINIVAR) {
+    let done = false;
+    setTimeout(() => { try { if (!done) app.quit(); } catch (_) {} }, 90000);
+    const timer = setInterval(async () => {
+      if (done) return;
+      try {
+        const ready = await win.webContents.executeJavaScript(
+          '!!(window.MiniVars && Blockly.getMainWorkspace())'
+        );
+        if (!ready) return;
+        done = true;
+        clearInterval(timer);
+        win.show();   // Blockly 延迟渲染依赖 requestAnimationFrame，隐藏窗口不触发
+        await new Promise(r => setTimeout(r, 800));
+        const result = await win.webContents.executeJavaScript(
+          `(async () => {
+            const out = {};
+            try {
+              const ws = Blockly.getMainWorkspace();
+              // 预置变量（先清空 localStorage 避免跨运行累积）
+              localStorage.removeItem('miniBlockVars');
+              window.MiniVars.reload();
+              window.MiniVars.add('score', '普通', '全局');
+              window.MiniVars.add('arr', '数组', '玩家');
+              window.MiniVars.reload();
+              // 选中「迷你变量」分类
+              const tb = ws.getToolbox();
+              const items = tb.getToolboxItems();
+              const mvIdx = items.findIndex(function (i) { return i.getName && i.getName() === '迷你变量'; });
+              out.catFound = mvIdx >= 0;
+              if (mvIdx >= 0) tb.selectItemByPosition(mvIdx);
+              try { Blockly.renderManagement.finishQueuedRenders(); } catch (_) {}
+              await new Promise(r => setTimeout(r, 500));
+              // 读取 flyout 内容
+              const fly = ws.getFlyout();
+              const contents = fly ? fly.getContents() : [];
+              out.contentTypes = contents.map(function (c) {
+                if (c.type === 'button') return 'button:' + (c.button.text || '?');
+                if (c.type === 'block') return 'block:' + c.block.type;
+                return c.type;
+              });
+              out.buttons = contents.filter(function (c) { return c.type === 'button'; }).map(function (c) { return c.button.text || '?'; });
+              out.blockTypes = contents.filter(function (c) { return c.type === 'block'; }).map(function (c) { return c.block.type; });
+              // 检查预填的 varId
+              const setBlocks = contents.filter(function (c) { return c.type === 'block' && c.block.type === 'mini_var_Data_SetValue'; });
+              out.prefill = setBlocks.map(function (c) { return c.block.getFieldValue('V_varId'); });
+            } catch (e) { out.error = e.message + '\\n' + (e.stack || ''); }
+            return out;
+          })()`
+        );
+        fs.writeFileSync(path.join(__dirname, 'test-output.json'), JSON.stringify(result, null, 2), 'utf-8');
+        console.log('MINI_TEST_MINIVAR_RESULT', JSON.stringify(result).slice(0, 5000));
+      } catch (e) {
+        fs.writeFileSync(path.join(__dirname, 'test-output.json'), JSON.stringify({ error: e.message + '\\n' + (e.stack || '') }, null, 2), 'utf-8');
+        console.log('MINI_TEST_MINIVAR_ERROR', e.message);
+      }
+      app.quit();
+    }, 500);
+  }
+
   // 截图模式：加载完成后捕获窗口为 PNG 并退出（开发用）
   if (process.env.MINI_CAPTURE) {
     let capturing = false;
     // 看门狗：40 秒后强制退出
-    setTimeout(() => { try { app.quit(); } catch (_) {} }, 40000);
+    setTimeout(() => { try { app.quit(); } catch (_) {} }, 100000);
     const timer = setInterval(async () => {
       if (capturing) return;
       try {
@@ -213,19 +274,18 @@ function createWindow() {
           capturing = true;
           clearInterval(timer);
           win.show();
-          // 可选：展开指定工具箱分类（便于截图验证二级分类）
+          // 可选：展开指定工具箱分类（便于截图验证）
           const expandCat = process.env.MINI_CAPTURE_CAT;
           if (expandCat) {
             try {
               await win.webContents.executeJavaScript(
                 `(() => {
-                  const tb = Blockly.getMainWorkspace().getToolbox();
+                  const ws = Blockly.getMainWorkspace();
+                  const tb = ws.getToolbox();
                   const items = tb.getToolboxItems ? tb.getToolboxItems() : [];
-                  for (const i of items) {
-                    if ((i.getName ? i.getName() : i.content && i.content.name) === ${JSON.stringify(expandCat)} && i.setExpanded) {
-                      i.setExpanded(true);
-                    }
-                  }
+                  const idx = items.findIndex(function (i) { return i.getName && i.getName() === ${JSON.stringify(expandCat)}; });
+                  if (idx >= 0 && tb.selectItemByPosition) tb.selectItemByPosition(idx);
+                  return idx >= 0;
                 })()`
               );
               await new Promise(r => setTimeout(r, 1200));
@@ -314,6 +374,22 @@ function createWindow() {
                 })()`
               );
               await new Promise(r => setTimeout(r, 600));
+            } catch (_) {}
+          }
+          // 最后一步：选中「迷你变量」分类（截图时 flyout 已展开显示变量分组）
+          if (process.env.MINI_CAPTURE_SELECTCAT) {
+            try {
+              const selCat = process.env.MINI_CAPTURE_SELECTCAT;
+              await win.webContents.executeJavaScript(
+                `(() => {
+                  const tb = Blockly.getMainWorkspace().getToolbox();
+                  const items = tb.getToolboxItems ? tb.getToolboxItems() : [];
+                  const idx = items.findIndex(function (i) { return i.getName && i.getName() === ${JSON.stringify(selCat)}; });
+                  if (idx >= 0 && tb.selectItemByPosition) tb.selectItemByPosition(idx);
+                  return idx >= 0;
+                })()`
+              );
+              await new Promise(r => setTimeout(r, 1200));
             } catch (_) {}
           }
           const image = await win.webContents.capturePage();
